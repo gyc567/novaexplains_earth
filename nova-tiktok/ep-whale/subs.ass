@@ -1,0 +1,26 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: EN,Noto Sans CJK SC,28,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,3,1,2,30,30,120,1
+Style: ZH,Noto Sans CJK SC,34,&H00D9F2FF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,3,1,2,30,30,55,1
+Style: Title,Noto Sans CJK SC,52,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,4,2,8,30,30,60,1
+Style: AI,Noto Sans CJK SC,28,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,2,1,7,20,20,20,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.50,Title,,0,0,0,,Why Don't Whales Get Cancer?
+Dialogue: 0,0:00:00.00,0:01:00.00,AI,,0,0,0,,AI生成
+Dialogue: 0,0:00:00.00,0:00:10.00,EN,,0,0,0,,Earthling, you're doing it wrong. That's not a fish. / It's the biggest thing in the ocean! / A mammal. And it should be full of cancer. It isn't.
+Dialogue: 0,0:00:00.00,0:00:10.00,ZH,,0,0,0,,地球人，你搞错了。那不是鱼。它是\N海里最大的家伙！它是哺乳动物，本\N该满身癌症，却没有。
+Dialogue: 0,0:00:10.00,0:00:20.00,EN,,0,0,0,,A bowhead whale has a thousand times your cells. Every division buys a cancer lottery ticket. / A thousand times more tickets? / For two hundred years. No mammal lives longer. Yet cancer is rare.
+Dialogue: 0,0:00:10.00,0:00:20.00,ZH,,0,0,0,,弓头鲸的细胞是你的一千倍，每次分\N裂都买一张癌症彩票。一千倍的彩票\N？连买两百年，没有哺乳动物比它活\N得久，癌症却很少见。
+Dialogue: 0,0:00:20.00,0:00:30.00,EN,,0,0,0,,So its cells never break? / They break daily. Worse — whale cells need fewer hits to turn cancerous than yours. / Then it should be dead!
+Dialogue: 0,0:00:20.00,0:00:30.00,ZH,,0,0,0,,所以它的细胞从不损坏？每天都在坏\N。更糟的是，鲸鱼细胞变癌所需的打\N击比你的还少。那它早该死了！
+Dialogue: 0,0:00:30.00,0:00:40.00,EN,,0,0,0,,It doesn't kill damaged cells. It repairs them — faster, cleaner. / A repair crew in every cell? / CIRBP. Whales make a hundred times more. Put into human cells in 2025, repair improved.
+Dialogue: 0,0:00:30.00,0:00:40.00,ZH,,0,0,0,,它不杀死受损细胞，而是修复它们，\N更快更干净。每个细胞里都有维修队\N？CIRBP，鲸鱼造的量是一百倍\N，2025年放进人类细胞，修复真\N的变好了。
+Dialogue: 0,0:00:40.00,0:00:50.00,EN,,0,0,0,,Elephants kill bad cells. Whales fix them? / Elephants carry twenty copies of a guardian gene. Whales hired better repairmen. / Two hundred years. The crew never quits.
+Dialogue: 0,0:00:40.00,0:00:50.00,ZH,,0,0,0,,大象杀坏细胞，鲸鱼修坏细胞？大象\N有二十份守护基因，鲸鱼雇了更好的\N维修工。两百年，维修队从不下班。
+Dialogue: 0,0:00:50.00,0:01:00.00,EN,,0,0,0,,It survives two centuries not by being tougher — by fixing mistakes before they matter. / Nova knows. / Now you know too. Follow for the next micro-world.
+Dialogue: 0,0:00:50.00,0:01:00.00,ZH,,0,0,0,,它活两个世纪，靠的不是更强壮，而\N是赶在错误酿成大祸前修好它。No\Nva knows. Now yo\Nu know too. 关注下一\N个微观世界。

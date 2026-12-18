@@ -1,0 +1,48 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nova 工作流复盘与一键出片优化方案</title><style>body{font-family:-apple-system,'PingFang SC',sans-serif;max-width:900px;margin:0 auto;padding:24px;line-height:1.7;color:#1a1a2e;background:#f7f8fc}h1{font-size:26px}h2{font-size:20px;margin-top:36px;border-left:4px solid #4a6cf7;padding-left:10px}.card{background:#fff;border-radius:12px;padding:18px 22px;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #eee;padding:8px;text-align:left;vertical-align:top}.bad{color:#c0392b;font-weight:600}.good{color:#1e8449;font-weight:600}.tag{display:inline-block;background:#eef2ff;color:#4a6cf7;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:6px}code{background:#f0f0f5;padding:1px 6px;border-radius:4px;font-size:13px}.stat{display:flex;gap:14px;flex-wrap:wrap}.stat div{flex:1;min-width:150px;background:#fff;border-radius:12px;padding:16px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.06)}.stat b{font-size:28px;display:block;color:#4a6cf7}</style></head><body>
+<h1>👽 Nova Explains Earth 工作流复盘</h1>
+<p>目标：定一个选题 → 一键产出完整成片（脚本/首帧/视频/字幕/BGM/封面/文案/发布）。复盘样本：静电除尘掸中英两版 + 鲸鱼癌症集，共 3 条成片、4 版迭代。</p>
+<div class="stat"><div><b>3</b>条成片已发布</div><div><b>6×10s</b>固定骨架</div><div><b>0</b>段视频重抽（v4/鲸鱼）</div><div><b>7</b>个卡点待优化</div></div>
+
+<h2>一、已验证成立的骨架（不要动）</h2>
+<div class="card"><table>
+<tr><th>环节</th><th>定版做法</th><th>证据</th></tr>
+<tr><td>结构</td><td>冲突否定钩子 → 微观世界×2 → 50% 处反转/产品 → 对照 → 多场景收尾</td><td>3 条全用，X 中文版收藏率 2.10%</td></tr>
+<tr><td>顺序</td><td>配音文案先行 → 首帧图确认 → 按时间线生成视频</td><td>v1 先画面后文案翻车，v3 起零重抽</td></tr>
+<tr><td>角色锁定</td><td>三视图 + 每段三参考图（首帧+外星人+女主），提示词删外貌描述</td><td>18 段角色零漂移</td></tr>
+<tr><td>声音</td><td>原生对白生成，语速中文 3.9 字/秒、英文 2.6–3.1 词/秒</td><td>鲸鱼 v1 语速 3.5+ 被事实核查拦下</td></tr>
+<tr><td>包装</td><td>中英双字幕烧录 + AI 标注 + 免费 BGM 0.35 音量 -16 LUFS</td><td>TikTok 音乐/内容检查一次过</td></tr>
+</table></div>
+
+<h2>二、7 个卡点与优化（按收益排序）</h2>
+<div class="card"><table>
+<tr><th>#</th><th>卡点（实测）</th><th>优化动作</th><th>收益</th></tr>
+<tr><td>1</td><td><span class="bad">事实核查靠人工事后发现</span>：鲸鱼 v1 蓝鲸/弓头鲸混淆、语速过快，靠主动复查才拦下</td><td>脚本生成后自动跑核查清单：物种/数字/出处逐句标源 + 语速计算器（词数÷10s）超限自动改写</td><td>科普集零事实事故</td></tr>
+<tr><td>2</td><td><span class="bad">字幕溢出靠抽帧才发现</span>：鲸鱼集字幕重渲染 2 次（字号→手动断行）</td><td>字幕模板定版：英文 34pt/中文 42pt、中文每 16 字强制断行，生成 ASS 时自动套用</td><td>省 2 次重渲染</td></tr>
+<tr><td>3</td><td><span class="bad">发布靠接管 Mac 手点</span>：封面编辑器、AI 开关弹窗、全屏桌面共卡 4 次</td><td>发布 SOP 写死：先 Cmd+- 缩放 90% 再操作；文件先压到 ≤14MB；文案粘贴后删尾部文件名。长期：评估 TikTok 官方 API/定时发布工具</td><td>发布从 30 分钟→5 分钟</td></tr>
+<tr><td>4</td><td><span class="bad">文件传输通道不稳</span>：4MB 以上断、设备误判离线</td><td>成片统一压上传版（≤14MB）+ 分片备份；资产目录双写云端与 Mac</td><td>不再卡传输</td></tr>
+<tr><td>5</td><td><span class="bad">BGM 版权事后补救</span>：原曲 Tempt Scandal 查了半天才换免费曲</td><td>系列 BGM 已定版 Mixkit 候选二，写进 skill 模板（待你点头改 skill）；新集直接套用不再选曲</td><td>零版权风险</td></tr>
+<tr><td>6</td><td><span class="bad">段落偏差无自动检测</span>：鲸鱼 seg5 大象不明显，成片后才说</td><td>每段生成后自动抽中帧与首帧比对（主体是否在场），不合格只重抽该段</td><td>偏差前置拦截</td></tr>
+<tr><td>7</td><td><span class="bad">选题靠临时想</span>：鲸鱼集是临场定的</td><td>建选题库：微观世界可视化 + 反直觉数字 + 事实可核查，三筛打分；启动包已有 6 题待排</td><td>定题即开工</td></tr>
+</table></div>
+
+<h2>三、一键出片流水线（优化后）</h2>
+<div class="card">
+<p><span class="tag">你只做 3 次确认</span> ①选题+脚本 ②首帧图 ③成片发布。其余全自动。</p>
+<table>
+<tr><th>步</th><th>自动动作</th><th>门禁</th></tr>
+<tr><td>1 定题</td><td>选题库三筛打分出候选，你点选</td><td>确认点①</td></tr>
+<tr><td>2 脚本</td><td>6 段×10s 对白 + 事实逐句标源 + 语速校验 + validator</td><td>不通过自动改写</td></tr>
+<tr><td>3 首帧</td><td>4 张关键帧 → 你确认 → 补齐 6 张</td><td>确认点②</td></tr>
+<tr><td>4 生成</td><td>6 段顺序生成，三参考锁定，逐段抽帧比对</td><td>偏差段自动重抽 1 次</td></tr>
+<tr><td>5 组装</td><td>双字幕定版模板 + 定版 BGM + 响度 + 封面帧 + 上传压缩版</td><td>抽帧质检图</td></tr>
+<tr><td>6 发布</td><td>文案模板 + AI 标注 + Ego Lite SOP（90% 缩放）</td><td>确认点③</td></tr>
+<tr><td>7 复盘</td><td>24h 数据：3 秒留存/完播/收藏率，写回选题库打分</td><td>自动报告</td></tr>
+</table></div>
+
+<h2>四、复盘指导</h2>
+<div class="card">
+<p>· <b>先看数据再扩产</b>：12 月 16 日 X 中英对比 + TikTok 鲸鱼集首日数据，决定科普集与带货集的配比。</p>
+<p>· <b>完美 = 零返工</b>：这条流水线的核心不是生成质量（已够用），是把事实、字幕、版权、发布四个返工点全部前置成自动门禁。</p>
+<p>· <b>待你拍板</b>：①skill 的 BGM 段改成免费曲口径（补丁已备）；②下一集选题（启动包 6 题：海绵细菌城市/牙刷森林/洗衣凝珠/空调滤网/硅胶马桶刷/静电掸英文版）。</p>
+</div>
+</body></html>

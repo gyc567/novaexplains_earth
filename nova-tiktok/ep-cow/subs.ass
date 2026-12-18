@@ -1,0 +1,22 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: ZH,Noto Sans CJK SC,42,&H00D8F0FF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,3,1,2,30,30,150,1
+Style: Title,Noto Sans CJK SC,50,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,4,2,8,30,30,90,1
+Style: AI,Noto Sans CJK SC,24,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,2,0,7,20,20,24,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:01:00.00,AI,,0,0,0,,AI生成
+Dialogue: 0,0:00:00.00,0:00:03.50,Title,,0,0,0,,Cows eat grass — why so muscular?
+Dialogue: 0,0:00:00.00,0:00:10.00,ZH,,0,0,0,,{\fs30\c&HFFFFFF&}Nova, cows eat grass. Why do they\Ngrow such strong muscle?\NEarthling, you're doing it wrong.\NThey farm microbes, then eat them.\N{\fs38\c&HD8F0FF&}Nova，牛吃草，为什么长这么\N强壮的肌肉？地球人，你搞错了。\N它先养微生物，再吃掉微生物。
+Dialogue: 0,0:00:10.00,0:00:20.00,ZH,,0,0,0,,{\fs30\c&HFFFFFF&}Screenshot and save this chart.\NGrass feeds microbes first. Then they\Nbecome the cow's protein supply.\NA factory inside?\N{\fs38\c&HD8F0FF&}截图保存这张流程图。草先喂\N微生物，微生物再变成牛的蛋白质。\N肚子里有个工厂？
+Dialogue: 0,0:00:20.00,0:00:30.00,ZH,,0,0,0,,{\fs30\c&HFFFFFF&}Good pasture is not protein-free:\N12 to 18 percent crude protein,\Nand cattle eat huge amounts daily.\NGrass has protein?\N{\fs38\c&HD8F0FF&}好牧草并非没蛋白：干物质\N粗蛋白约 12–18%，每天吃量巨大。\N草里有蛋白？
+Dialogue: 0,0:00:30.00,0:00:40.00,ZH,,0,0,0,,{\fs30\c&HFFFFFF&}Microbes ferment tough fiber into\Nvolatile fatty acids, supplying about\N70 to 80 percent of energy absorbed.\NFiber becomes fuel?\N{\fs38\c&HD8F0FF&}微生物把纤维发酵成挥发性\N脂肪酸，约供 70–80% 吸收能量。\N纤维变成燃料？
+Dialogue: 0,0:00:40.00,0:00:50.00,ZH,,0,0,0,,{\fs30\c&HFFFFFF&}The most muscular cows are bred.\NBelgian Blues: myostatin mutation,\Nabout 20 percent more muscle.\NBred, not just fed?\N{\fs38\c&HD8F0FF&}最壮的牛是选育出来的。比利时蓝\N带 myostatin 突变，肌肉约多 20%。\N是育种，不只是吃？
+Dialogue: 0,0:00:50.00,0:01:00.00,ZH,,0,0,0,,{\fs30\c&HFFFFFF&}Save this chart: grass, microbes,\Nprotein, then muscle. Screenshot it.\NNova knows. Now you know too.\N{\fs38\c&HD8F0FF&}截图保存：草、微生物、蛋白、\N肌肉。Nova 知道了，\N现在你也知道了。关注下一集。

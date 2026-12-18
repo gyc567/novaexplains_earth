@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nova 外星人科普流程反思 v3 · 2026-12-17</title>
+<style>
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#0f1420;color:#e8ecf4;line-height:1.65}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:28px;margin:0 0 6px}h2{font-size:21px;margin:34px 0 10px;border-left:4px solid #57c7ff;padding-left:10px}
+.sub{color:#9fb0c9}.card{background:#171e2e;border:1px solid #26324c;border-radius:14px;padding:16px 18px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid #26324c;padding:8px;text-align:left;vertical-align:top}
+th{color:#9fd8ff}.bad{color:#ff8a8a}.ok{color:#8affc1}.warn{color:#ffd97a}
+.bar-row{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:13px}.bar-row span{width:170px;text-align:right;color:#c6d3e8}
+.bar{height:16px;border-radius:4px;background:linear-gradient(90deg,#57c7ff,#8affc1)}.bar.hot{background:linear-gradient(90deg,#ff8a8a,#ffd97a)}
+code{background:#0b0f18;padding:2px 6px;border-radius:5px;color:#9fd8ff}img{max-width:100%;border-radius:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.grid{grid-template-columns:1fr}}
+li{margin:4px 0}.big{font-size:17px}
+</style></head><body><div class="wrap">
+<h1>Nova 外星人科普流程反思 v3</h1>
+<p class="sub">2026-12-17 · 复盘四集：鲸鱼 / 恐龙 / 大猩猩 / 牛（首帧 + 成片中帧实测）· 结论已写进 alien-commerce skill，未生成新视频</p>
+
+<div class="card big"><b>一句话结论：</b>骨架（反问钩子→微观世界→收藏物→反转→固定收尾）成立，不推翻；要修的是三处没有写成硬规范的地方——<span class="bad">身高没有数值</span>、<span class="warn">钩子问答顺序不统一</span>、<span class="warn">宏观↔微观缩放时有时无</span>。本次全部固化为 v3 硬规范 + 校验器自动查。</div>
+
+<h2>1. 身高一致性：实测漂移 0.82–1.16</h2>
+<p>量测方法：同一地面平面、全身/四分之三身可见帧，量头顶→脚底像素高（举手不计），比值 = Nova ÷ 女主。特写/前景帧不量，单独标注。</p>
+<div class="card">
+<div class="bar-row"><span>恐龙 ff5</span><div class="bar hot" style="width:58%"></div><b>1.16</b></div>
+<div class="bar-row"><span>恐龙 ff6</span><div class="bar hot" style="width:57%"></div><b>1.15</b></div>
+<div class="bar-row"><span>牛 ff1（裁切可见段）</span><div class="bar hot" style="width:55%"></div><b>1.11</b></div>
+<div class="bar-row"><span>牛 ff6</span><div class="bar" style="width:46%"></div><b>0.93</b></div>
+<div class="bar-row"><span>大猩猩 ff2</span><div class="bar" style="width:45%"></div><b>0.90</b></div>
+<div class="bar-row"><span>牛 ff5</span><div class="bar hot" style="width:43%"></div><b>0.87</b></div>
+<div class="bar-row"><span>牛 ff4</span><div class="bar hot" style="width:41%"></div><b>0.82</b></div>
+<p class="sub">鲸鱼集全程近景、Nova 占前景，没有一帧两人同平面全身——身高锚从未建立，本身就是 QC 缺口。大猩猩 ff1 Nova 头顶明显更高但脚被植被遮挡，不报比值。</p>
+</div>
+<p><b>用户观察属实且可量化：</b>同一集（牛）内从 ff1 的 1.11 掉到 ff4 的 0.82，摆幅约 35%；跨集最大摆幅 0.82→1.16。观众不需要量尺，ff1 与 ff6 并排看就是两个人。</p>
+<div class="grid">
+<div class="card"><b>牛集首帧拼图（ff1 高 → ff4/ff5/ff6 矮）</b><img src="ep-cow/ff-sheet.jpg" alt="cow ff sheet"></div>
+<div class="card"><b>恐龙集首帧拼图（全程 Nova 更高）</b><img src="ep-dino/ff-sheet.jpg" alt="dino ff sheet"></div>
+</div>
+<h3>根因（五条，按责任排序）</h3>
+<ol>
+<li><b>全 skill 没有身高数值。</b>grep 全文：只有「比例匀称」「两人相对大小」这类定性词，没有任何一处写 Nova 该比女主高还是矮、差多少。模型每段自由发挥。</li>
+<li><b>三视图是两张独立图，没有共同标尺。</b>Nova 三视图本身是高挑长身比例、女主是普通比例，两张图各自锁定脸和服装，但相对身高从未被任何一张参考图定义过。</li>
+<li><b>提示词「删外貌描写」误删了相对身高。</b>原规范要求删长相描写防与参考图打架，但没有补一句相对身高锚，等于把身高完全交给模型先验——而先验在「外星权威」语境下偏高、在「角落指引/夕阳合影」构图下偏矮。</li>
+<li><b>构图位置在偷换身高。</b>前景大特写（鲸鱼）、角落小人指引（大猩猩/牛 Seg2）、夕阳合影（牛 ff6）每种构图模型都重新估一次比例；同一集内构图越丰富，漂移越大。</li>
+<li><b>QC 只查脸，不量身高。</b>四集 QC 结论都是「角色零漂移」，但清单里根本没有身高项——没查的项永远「通过」。同类漏检：恐龙成片 Seg2 女主明显变老、鲸鱼集字幕溢出、大猩猩 ff6 白框/牛 ff6 空白框残留。</li>
+</ol>
+<div class="card"><b>修复（已写入 skill v3）：</b>唯一标准 <code>Nova = 女主 × 0.90，容差 0.88–0.92</code>（约矮半个头，头顶约到女主眼睛高度，与牛集后段/大猩猩 Seg2 实际画面一致）；补双人同框身高标尺图；参考图固定顺序 标尺图→Nova三视图→女主三视图→首帧；每段提示词强制身高锚句（中英）；首帧+成片中帧逐张量测留记录，超差只重抽该段。<br>
+<span class="warn">待用户拍板一件事：</span>身高方向选「矮半个头（0.90）」还是回到早期「Nova 更高（约 1.12）」？本次先按 0.90 固化；若改选更高，只改 skill 里一个数字 + 重做标尺图，全线切换，绝不混用。</div>
+
+<h2>2. 钩子：反问先行才是标准式</h2>
+<table><tr><th>集</th><th>Seg1 结构</th><th>问题</th><th>评级</th></tr>
+<tr><td>鲸鱼</td><td>Nova 否定「That's not a fish」→ 女主感叹</td><td>无问句、无数字（1000 倍在 Seg2）</td><td class="warn">中</td></tr>
+<tr><td>恐龙</td><td>Nova 否定+76 million → 女主「Dinosaurs got cancer?」</td><td>答案揭晓后才发问，复读式、无悬念</td><td class="warn">中</td></tr>
+<tr><td>大猩猩</td><td>固定开场全念 + False + 67% → 女主复读发问</td><td>数字强，但 30 词塞满、问句仍是复读</td><td class="warn">中上</td></tr>
+<tr><td>牛</td><td>女主反问「Why do they grow such strong muscle?」→ Nova 否定+机制</td><td>问答顺序对；Seg1 无数字，靠标题+Seg2 补</td><td class="ok">最好，定为标准式</td></tr></table>
+<p><b>v3 钩子三件套：</b>0–3s 女主反问（替观众问悖论，问在答案前）→ 3–7s Nova 否定回答（保留品牌句 <i>Earthling, you're doing it wrong.</i>）→ 7–10s 数字或机制预告。<i>I'm Nova. Let me show you.</i> 不再每集全念，省下的词数给数字。每段结尾留一个小问句，把下一段观看理由写进台词。</p>
+
+<h2>3. 宏观↔微观缩放：招牌动作不能时有时无</h2>
+<table><tr><th>集</th><th>缩放链</th><th>判定</th></tr>
+<tr><td>鲸鱼</td><td>海面鲸跃 → 细胞城市 → DNA 断裂/修复 → 鲸尾夕阳</td><td class="ok">完整</td></tr>
+<tr><td>恐龙</td><td>博物馆骨架 → 腿骨内部肿瘤 → DNA → 草原恐龙 → 夕阳</td><td class="ok">完整</td></tr>
+<tr><td>大猩猩</td><td>丛林 → <span class="bad">表格大黑块</span> → 结肠微观（仅一处）→ 食盆 → 丛林</td><td class="bad">不足，黑块打断世界</td></tr>
+<tr><td>牛</td><td>草原 → 瘤胃微观全屏+半透明流程图 → 吃草特写 → 瘤胃微观 → 比利时蓝宏观尺度 → 夕阳</td><td class="ok">完整（ff2 黑块版已被用户否掉重做）</td></tr></table>
+<p><b>v3 缩放规范：</b>每集至少一次完整链 <code>Macro 建立 → Transition 推镜/穿透入口 → Micro 微观世界 → Return 拉回宏观</code>，分镜逐段标注尺度；同一视觉锚点贯穿内外（草叶→纤维束→微生物）；微观物体要有尺度参照（纤维如巨树、微生物如牛群），不只发光颗粒；微观里双人相对身高仍 0.90。<b>收藏物禁大黑块</b>：半透明叠在微观/主题图上，占屏 ≤65%，背景透出，双人角落指引——牛集终版为合格样例。</p>
+
+<h2>4. 本次已写入 skill 的改动</h2>
+<table><tr><th>文件</th><th>改动</th></tr>
+<tr><td><code>SKILL.md</code></td><td>新增「科普集流程迭代 v3」整节：身高锁定 0.90+容差+锚句+量测 QC、钩子三件套、缩放链+禁黑块、一致性 QC 清单扩展</td></tr>
+<tr><td><code>templates/character-sheet.md</code></td><td>新增双人同框身高标尺图（必做、量测合格才锁定、参考图固定顺序）</td></tr>
+<tr><td><code>templates/segment-prompt.md</code></td><td>风格前缀加入中英身高锚句；新增宏观↔微观缩放写法</td></tr>
+<tr><td><code>templates/firstframe-plan.md</code></td><td>新增尺度/身高比量测/收藏物叠加三列；禁黑块占位</td></tr>
+<tr><td><code>references/compliance-qc.md</code></td><td>QC 清单加身高量测、缩放链、收藏物叠加、年龄漂移四项</td></tr>
+<tr><td><code>references/production-playbook.md</code></td><td>追加四集复盘 v3 摘要</td></tr>
+<tr><td><code>scripts/alien_check.py</code></td><td>新增 <code>--nova</code> 模式：反问/否定/数字/缩放/收藏物/黑块/身高锁定六项自动查；测试 7/7 通过，牛集脚本实测 PASS（警告：无缩放标记、无身高锁定句，正是本次要补的）</td></tr></table>
+<p class="sub">注：本地 skill 已更新，GitHub 线上版仍为旧版，待用户在 Mac 推送后同步（与此前 15 文件 v2 包一并）。</p>
+
+<h2>5. 下一集开工前清单（复盘指导）</h2>
+<ol>
+<li>用户确认身高方向（0.90 矮半个头 / 1.12 更高，二选一）。</li>
+<li>生成双人标尺图并量测到容差内，入资产库。</li>
+<li>脚本过四门禁 + <code>alien_check.py --nova</code>，钩子三件套齐。</li>
+<li>首帧逐张量身高比写进 QC 记录，收藏物段用微观图全屏、无黑块。</li>
+<li>生成逐段中帧复量身高 + 查年龄/服装/空白框，超差只重抽该段。</li>
+<li>24h 数据（3 秒留存/完播/收藏率）写回选题库，验证反问钩子是否真比否定开场留人——目前只有结构判断，没有数据结论，不冒充已验证。</li>
+</ol>
+</div></body></html>

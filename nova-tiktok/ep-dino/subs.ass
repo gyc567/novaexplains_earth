@@ -1,0 +1,31 @@
+[Script Info]
+Title: Did Dinosaurs Get Cancer?
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: EN,Noto Sans CJK SC,32,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,3,1.5,2,40,40,250,1
+Style: ZH,Noto Sans CJK SC,42,&H00CCF2FF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,4,1.5,2,40,40,60,1
+Style: Title,Noto Sans CJK SC,48,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,4,2,8,40,40,90,1
+Style: AILabel,Noto Sans CJK SC,26,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,2,1,7,30,30,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:01:00.00,AILabel,,0,0,0,,AI生成
+Dialogue: 0,0:00:00.00,0:00:03.50,Title,,0,0,0,,Did Dinosaurs Get Cancer?\N恐龙会得癌症吗？
+Dialogue: 0,0:00:00.00,0:00:10.00,EN,,0,0,0,,Earthling, you're doing it wrong.\NCancer isn't a modern disease.\NThis dinosaur had it\N76 million years ago.\NWait — dinosaurs got cancer?
+Dialogue: 0,0:00:00.00,0:00:10.00,ZH,,0,0,0,,地球人，你搞错了。癌症不是现代病。\N这只恐龙7600万年前就得了。\N等等，恐龙也会得癌症？
+Dialogue: 0,0:00:10.00,0:00:20.00,EN,,0,0,0,,Scientists scanned its leg bone.\NInside: a malignant bone tumor,\nosteosarcoma — the same cancer\Nthat strikes human teenagers.\NThe same one?!
+Dialogue: 0,0:00:10.00,0:00:20.00,ZH,,0,0,0,,科学家扫描了它的腿骨。\N里面是恶性骨肿瘤，骨肉瘤\N——和人类青少年得的是同一种。
+Dialogue: 0,0:00:20.00,0:00:30.00,EN,,0,0,0,,Cancer is a copying error.\NEvery cell division risks a mutation.\NA giant body means trillions\Nmore lottery tickets.\N/ So bigger means more cancer?
+Dialogue: 0,0:00:20.00,0:00:30.00,ZH,,0,0,0,,癌症是复制错误。每次细胞分裂\N都有突变风险。体型越大，\N彩票张数越多。
+Dialogue: 0,0:00:30.00,0:00:40.00,EN,,0,0,0,,Dinosaurs grew fast — tons of new bone\Nin a few years. Fast growth, more errors.\NTheir defenses may never have caught up.\N/ Speed killed them?
+Dialogue: 0,0:00:30.00,0:00:40.00,ZH,,0,0,0,,恐龙长得极快，几年长出数吨骨头。\N长得快，错误多。\N它们的防御可能没跟上。
+Dialogue: 0,0:00:40.00,0:00:50.00,EN,,0,0,0,,Whales and elephants solved it later\N— better DNA repair, extra guardian genes.\NEvolution patched the giants. / And us?
+Dialogue: 0,0:00:40.00,0:00:50.00,ZH,,0,0,0,,鲸和象后来解决了——更强的DNA修复、\N更多的守护基因。\N进化给巨兽打了补丁。
+Dialogue: 0,0:00:50.00,0:01:00.00,EN,,0,0,0,,The lesson: cancer is ancient,\Nwritten into growth itself.\NStudy the giants, and we learn\Nto patch ourselves.\NNova knows. Now you know too.
+Dialogue: 0,0:00:50.00,0:01:00.00,ZH,,0,0,0,,启示是：癌症古老而至，写在生长本身里。\N研究巨兽，就是学着给自己打补丁。\NNova知道了，现在你也知道了。

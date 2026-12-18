@@ -1,0 +1,23 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: EN,Noto Sans CJK SC,34,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,3,1,2,30,30,60,1
+Style: ZH,Noto Sans CJK SC,42,&H00D8F0FF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,3,1,2,30,30,150,1
+Style: Title,Noto Sans CJK SC,52,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,4,2,8,30,30,90,1
+Style: AI,Noto Sans CJK SC,24,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,2,0,7,20,20,24,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:01:00.00,AI,,0,0,0,,AI生成
+Dialogue: 0,0:00:00.00,0:00:03.50,Title,,0,0,0,,Gorillas CAN get fat — 67%
+Dialogue: 0,0:00:00.00,0:00:10.00,ZH,,0,0,0,,{\fs30\c&HFFFFFF&}Earthling, you're doing it wrong. I'm Nova.\NGorillas can't get fat? False. In zoos, 67%\nof females were classed overweight or obese.\NGorillas get fat?\N{\fs38\c&HD8F0FF&}地球人，你搞错了。我是 Nova。\N大猩猩不会胖？假的。动物园里\N67% 雌性被判定超重或肥胖。\N大猩猩也会胖？
+Dialogue: 0,0:00:10.00,0:00:20.00,ZH,,0,0,0,,{\fs30\c&HFFFFFF&}Screenshot and save this comparison table.\NWild gorillas: 40 to 50 percent feeding;\nzoo gorillas, only 20 to 25.\NSame gorilla, different world?\N{\fs38\c&HD8F0FF&}截图保存这张对照表。\N野生大猩猩 40–50% 时间进食，\N动物园只有 20–25%。\N同一种大猩猩，不同的世界？
+Dialogue: 0,0:00:20.00,0:00:30.00,ZH,,0,0,0,,{\fs30\c&HFFFFFF&}A Bwindi male eats about 18.8 kilos daily.\NColon microbes ferment fiber into energy;\nprotein supplied roughly 30 percent.\NLeaves built that?\N{\fs38\c&HD8F0FF&}布温迪雄性每天约吃 18.8 公斤。\N结肠微生物把纤维发酵成能量，\N蛋白质约提供 30% 能量。\N叶子能长出那身肌肉？
+Dialogue: 0,0:00:30.00,0:00:40.00,ZH,,0,0,0,,{\fs30\c&HFFFFFF&}Dissected males: 51 to 80 kilos of muscle,\n34 to 46 percent of body weight,\nsimilar proportions to men.\NTen times stronger? No study measured that.\N{\fs38\c&HD8F0FF&}解剖雄性肌肉 51–80 公斤，\N占体重 34–46%，与人类男性相近。\N强十倍吗？没有研究测过。
+Dialogue: 0,0:00:40.00,0:00:50.00,ZH,,0,0,0,,{\fs30\c&HFFFFFF&}Zoo biscuits and cultivated fruit are\nenergy-dense, with far less foraging.\nMore fat: insulin resistance, thicker hearts.\NSame genes, new environment?\N{\fs38\c&HD8F0FF&}动物园饼干和栽培水果能量密度高，\N觅食又少得多。脂肪越多，\N越与胰岛素抵抗、心壁增厚相关。\N基因没变，环境变了？
+Dialogue: 0,0:00:50.00,0:01:00.00,ZH,,0,0,0,,{\fs30\c&HFFFFFF&}When zoos removed biscuits and raised fiber,\ninsulin and cholesterol fell.\NScreenshot and save this table.\NNova knows. Now you know too.\N{\fs38\c&HD8F0FF&}去掉饼干、提高纤维后，\N胰岛素和胆固醇下降了。\N截图保存这张表。\NNova 知道了，现在你也知道了。
