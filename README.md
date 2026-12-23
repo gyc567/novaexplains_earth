@@ -1,10 +1,13 @@
 # Nova Explains Earth — 外星人科普全资产
 
-同步日期：2026-12-17。来源：Muse VM ~/workspace/alien-commerce + ~/workspace/custom-skills/alien-commerce。
+> **规则唯一入口：先读根目录 `RULES.md`（P0 写死，2026-12-23），再读 `skill/alien-commerce/RUNBOOK.md` 与四卡（角色/场景/动作/声音）。** 双人均为女性禁男声；身高 Nova=女主×1.12（1.10–1.14）；地球人豆包 VV 原声、Nova 原女声 189Hz（180–198）；BGM 组装步才加 Mixkit 候选二 0.35/-16 LUFS；禁烧录「AI生成」只勾平台声明；八步门禁+三确认点+project.json 状态机。冲突时 RULES 优先于本 README 旧清单。
+
+同步日期：2026-12-23（规则 P0 同步；资产清单仍为 2026-12-17 基线，黑洞/鹅/声音样本等后续增量见各目录）。来源：Muse VM ~/workspace/alien-commerce + ~/workspace/custom-skills/alien-commerce。
 
 ## 目录结构
 
-- `skill/alien-commerce/` — alien-commerce skill 全量（v3：身高锁定 Nova=女主×1.12、反问钩子标准式、宏观↔微观缩放链、收藏物禁大黑块、校验器 --nova 模式）
+- `RULES.md` — 项目规则唯一入口（P0 写死，与 skill RUNBOOK 同源）
+- `skill/alien-commerce/` — alien-commerce skill 全量 P0 版（RUNBOOK+四卡+状态机+prompt_assemble/gate_check/alien_check 校验器；身高 1.12、双女声 VV+189Hz、BGM 组装步、禁烧录标注）
 - `memory/长期记忆摘录-外星人科普.md` — 长期记忆相关条目原文（收藏价值原则、平台分工、固定模板、项目状态）+ 四集 TikTok 链接
 - `prompts/` — 提示词模板（角色卡、首帧计划、段落提示词、49s/2min 脚本、字幕模板；与 skill/templates 相同，单独放一份方便取用）
 - `characters/` — 唯一固定模板：Nova 三视图、女主三视图、女主参考照、1.12 双人标尺图（干净版+标注版）。每集生成参考顺序：①标尺图 ②Nova 三视图 ③女主三视图 ④本段首帧

@@ -75,8 +75,15 @@ def check(text, product=None):
     for w in WARN_WORDS:
         if w in text:
             warnings.append("absolute claim word, verify basis: %s" % w)
-    if not re.search(r"AI生成|AI标识|内容由AI", text):
-        errors.append("missing AI label declaration")
+    # 2026-12-23 user rule: no burned-in AI label; platform declaration only.
+    if not re.search(r"勾选[^\n]{0,20}内容由\s*AI\s*生成|平台[^\n]{0,20}AI[^\n]{0,10}声明", text):
+        errors.append("missing platform AI declaration checkbox (burned-in label is banned)")
+    for line in text.splitlines():
+        if re.search(r"禁止|不得|不要|无烧录|不烧录|禁烧录", line):
+            continue
+        if re.search(r"AI\s*生成标注全程|AI\s*标注全程|画面加\s*AI\s*标识|左上角[^\n]{0,12}AI生成|AILabel", line):
+            errors.append("burned-in AI label banned (2026-12-23): " + line.strip()[:80])
+            break
     if "实拍" not in text:
         warnings.append("no real-shot demo segment")
     return errors, warnings, segs
@@ -103,6 +110,12 @@ def check_nova(text):
         warnings.append("nova overlay: black/blank panel mentioned - use translucent overlay on micro image instead")
     if not re.search(r"1\.12|身高锁定|高出约半个头|nose-to-eye level", text):
         warnings.append("nova height lock: script/plan does not state 1.12 height ratio, Nova taller (add anchor sentence)")
+    for line in text.splitlines():
+        if re.search(r"禁止|不得|不要|无烧录|不烧录|禁烧录", line):
+            continue
+        if re.search(r"AI\s*生成标注全程|AI\s*标注全程|画面加\s*AI\s*标识|左上角[^\n]{0,12}AI生成|AILabel", line):
+            errors.append("burned-in AI label banned (2026-12-23): " + line.strip()[:80])
+            break
     return errors, warnings
 
 

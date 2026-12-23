@@ -1,0 +1,131 @@
+{
+  "per_line": [
+    {
+      "id": "L01",
+      "seg": "Seg1",
+      "speaker": "Heroine",
+      "ref": "Nova, why do some cats get diabetes and others don't?",
+      "hyp": "Nova, why do some cats get diabetes and others don't?"
+    },
+    {
+      "id": "L02",
+      "seg": "Seg1",
+      "speaker": "Nova",
+      "ref": "Earthling, you're doing it wrong. Come in through the mouth. About one in four diabetic cats has a hidden cause.",
+      "hyp": "Earthling, you're doing it wrong. Coming through the mouth. About one in four diabetic cats has a hidden cause."
+    },
+    {
+      "id": "L03",
+      "seg": "Seg2",
+      "speaker": "Heroine",
+      "ref": "Screenshot and save this chart.",
+      "hyp": "screenshot and save this chart."
+    },
+    {
+      "id": "L04",
+      "seg": "Seg2",
+      "speaker": "Nova",
+      "ref": "Teeth tear the food. In the stomach, acid and enzymes split protein.",
+      "hyp": "teeth tear the food. In the stomach, acid and enzyme split protein."
+    },
+    {
+      "id": "L05",
+      "seg": "Seg2",
+      "speaker": "Heroine",
+      "ref": "What about starch?",
+      "hyp": "What about starch?"
+    },
+    {
+      "id": "L06",
+      "seg": "Seg2",
+      "speaker": "Nova",
+      "ref": "They can digest some. Cats are built for meat.",
+      "hyp": "They can digest some. Cats are built for meat."
+    },
+    {
+      "id": "L07",
+      "seg": "Seg3",
+      "speaker": "Nova",
+      "ref": "In the small intestine, food becomes amino acids, fats, and glucose, then enters the blood.",
+      "hyp": "In the small intestine, food becomes amino acids, fats, and glucose, then enters the blood."
+    },
+    {
+      "id": "L08",
+      "seg": "Seg3",
+      "speaker": "Heroine",
+      "ref": "Then where does the glucose go?",
+      "hyp": "Then where does the glucose go?"
+    },
+    {
+      "id": "L09",
+      "seg": "Seg3",
+      "speaker": "Nova",
+      "ref": "Insulin moves it from blood into cells.",
+      "hyp": "insulin moves it from blood into cells."
+    },
+    {
+      "id": "L10",
+      "seg": "Seg4",
+      "speaker": "Nova",
+      "ref": "Insulin helps glucose enter the cells. Body fat can make cells resist it.",
+      "hyp": "insulin helps glucose enter the cells. Body fat can make cells resist it."
+    },
+    {
+      "id": "L11",
+      "seg": "Seg4",
+      "speaker": "Heroine",
+      "ref": "And if beta cells fail?",
+      "hyp": "And if beta cells fail?"
+    },
+    {
+      "id": "L12",
+      "seg": "Seg4",
+      "speaker": "Nova",
+      "ref": "Glucose stays in the blood. That is diabetes.",
+      "hyp": "glucose stays in the blood. That is diabetes."
+    },
+    {
+      "id": "L13",
+      "seg": "Seg5",
+      "speaker": "Nova",
+      "ref": "About one in four diabetic cats has excess growth hormone. Some remit: US average about thirty percent.",
+      "hyp": "About 1 in 4 diabetic cats has access growth hormone. Some remit, U.S. average about 30%."
+    },
+    {
+      "id": "L14",
+      "seg": "Seg5",
+      "speaker": "Heroine",
+      "ref": "Cured?",
+      "hyp": "Cured."
+    },
+    {
+      "id": "L15",
+      "seg": "Seg5",
+      "speaker": "Nova",
+      "ref": "No. Beta cells stay limited, and relapse is common.",
+      "hyp": "No. Beta cell stay limited and relapse is common."
+    },
+    {
+      "id": "L16",
+      "seg": "Seg6",
+      "speaker": "Nova",
+      "ref": "Back outside: keep cats lean and active. Screenshot the chart.",
+      "hyp": "Back outside, keep gasoline and active. Screen shot the chart."
+    },
+    {
+      "id": "L17",
+      "seg": "Seg6",
+      "speaker": "Heroine",
+      "ref": "Risk isn't fate. Remission isn't a cure.",
+      "hyp": "Risk isn't fate Remission isn't a cure"
+    },
+    {
+      "id": "L18",
+      "seg": "Seg6",
+      "speaker": "Nova",
+      "ref": "Nova knows. Now you know too. Follow for the next micro-world.",
+      "hyp": "Nova knows. Now you know too. Follow for the next micro world."
+    }
+  ],
+  "full_track": "Nova, why do some cats get diabetes and others don't? Earthling, you're doing it wrong. Coming through the mouth. About one in four diabetic cats has a hidden cause. Screenshot and save this chart. Teeth tear the food. In the stomach, acid and enzyme split protein. What about starch? They can digest some. Cats are built for meat. In the small intestine, food becomes amino acids, fats, and glucose, then enters the blood. Then where does the glucose go? Insulin moves it from blood into cells. Insulin helps glucose enter the cells. Body fat can make cells resist it. And if beta cells fail, glucose stays in the blood. That is diabetes. About one in four diabetic cats has excess growth hormone. Some remit, US average about 30%, cured, no. Beta cells stay limited and relapse is common. Back outside, keep cats lean and active. Screenshot the chart. Risk isn't fate. Remission isn't a cure. Nova knows. Now you know too. Follow for the next micro world."
+}

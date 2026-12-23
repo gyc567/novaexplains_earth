@@ -1,0 +1,20 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: ZH,Noto Sans CJK SC,42,&H00D8F0FF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,3,1,2,30,30,150,1
+Style: Title,Noto Sans CJK SC,46,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,4,2,8,30,30,90,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.50,Title,,0,0,0,,Highest-protein plant? Wrong question
+Dialogue: 0,0:00:00.00,0:00:10.00,ZH,,0,0,0,,{\fs30\c&HFFFFFF&}Nova, what's the highest-protein\Nplant on Earth? Wrong question.\NDuckweed: fastest protein factory,\Nten times soy per hectare.\N{\fs38\c&HD8F0FF&}Nova，含量最高的植物是哪种？\N问错了。浮萍是最快的蛋白工厂，\N每公顷产量是大豆的10倍。
+Dialogue: 0,0:00:10.00,0:00:20.00,ZH,,0,0,0,,{\fs30\c&HFFFFFF&}Screenshot and save this chart.\N10 to 18 tonnes of protein\Nper hectare yearly. Ten times soy?\NSoy makes under one point two.\N{\fs38\c&HD8F0FF&}截图保存对照表。优化条件下\N每公顷每年10-18吨蛋白质。\N大豆不到1.2吨。
+Dialogue: 0,0:00:20.00,0:00:30.00,ZH,,0,0,0,,{\fs30\c&HFFFFFF&}It doubles in just a few days,\Nabsorbing nitrogen and phosphorus\Nthrough fronds and roots.\NNo soil, no plowing.\N{\fs38\c&HD8F0FF&}它几天翻一倍，靠叶状体和根须\N直接吸收氮和磷。\N不要土，不用耕地。
+Dialogue: 0,0:00:30.00,0:00:40.00,ZH,,0,0,0,,{\fs30\c&HFFFFFF&}Dried: 35 to 45 percent protein,\Nrich in RuBisCO. But fresh?\NFresh protein is only\Ntwo to four percent.\N{\fs38\c&HD8F0FF&}干重蛋白35-45%，富含RuBisCO。\N那新鲜浮萍呢？\N鲜重蛋白只有2-4%。
+Dialogue: 0,0:00:40.00,0:00:50.00,ZH,,0,0,0,,{\fs30\c&HFFFFFF&}Controlled farms turn wastewater\Nnitrogen into protein. Thailand\Nhas eaten Wolffia for generations.\NNever eat wild duckweed.\N{\fs38\c&HD8F0FF&}受控养殖把废水氮变成蛋白，\N泰国吃Wolffia好几代了。\N野外浮萍千万别吃，会富集重金属。
+Dialogue: 0,0:00:50.00,0:01:00.00,ZH,,0,0,0,,{\fs30\c&HFFFFFF&}Screenshot the chart: duckweed,\Nalfalfa, soy, beef.\NFastest factory, not richest plant.\NNova knows. Now you know too.\N{\fs38\c&HD8F0FF&}截图保存：浮萍、苜蓿、大豆、牛肉。\N是最快的工厂，不是含量最高。\NNova知道了，关注下一集微观世界。

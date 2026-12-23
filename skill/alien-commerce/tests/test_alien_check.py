@@ -25,10 +25,16 @@ def test_banned_word_fails():
     assert any("banned" in e for e in errors)
 
 
-def test_missing_ai_label_fails():
-    bad = GOOD.replace("内容由AI生成", "直接发布").replace("AI标识", "标识")
+def test_missing_platform_ai_declaration_fails():
+    bad = GOOD.replace("内容由AI生成", "直接发布")
     errors, _, _ = check(bad, "静电除尘掸")
-    assert any("AI label" in e for e in errors)
+    assert any("platform AI declaration" in e for e in errors)
+
+
+def test_burned_in_ai_label_fails():
+    bad = GOOD + "\n组装：AI生成标注全程（左上角）"
+    errors, _, _ = check(bad, "静电除尘掸")
+    assert any("burned-in AI label banned" in e for e in errors)
 
 
 def test_fast_dialogue_fails():
