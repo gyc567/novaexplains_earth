@@ -1,0 +1,87 @@
+{
+  "blocked_from": "video",
+  "blocked_reason": "Video generation service 403 region-unavailable (long-term) in this environment 2026-12-24; seg1 not produced. Assets ready: firstframes ff1-ff6, assets/chart-overlay.png, assets/cover.jpg, segment-prompts.md for external channel.",
+  "confirmations": {
+    "firstframe": true,
+    "publish": false,
+    "script": true
+  },
+  "episode": "ep-tardigrade",
+  "evidence": {
+    "queue": "Eric instructed start production 2026-12-24, overriding reserve queue position",
+    "script": "script-draft.md (What-if shell confirmed by Eric 2026-12-23; cover question CAN IT SURVIVE SPACE?; team ending Team Shutdown or Team Armor?; per-segment 28-30 words, 2.8-3.0 wps; facts sourced per line)",
+    "firstframes": "firstframes/ff1-macro-moss.webp ff2-micro-tardigrade.webp ff3-tun.webp ff4-frozen.webp ff5-dna-shield.webp ff6-return-starry.webp generated 2026-12-24 with height-scale+three-view refs; Eric confirmed ff1-ff4 direction, ff5/ff6 awaiting final confirmation point 2; height ratio visual only, pixel measurement pending before video",
+    "voice": "BLOCKED in this environment: no custom.volcengine-speech connector and no voice reference assets (~/workspace/alien-commerce absent); heroine VV + Nova 189Hz dry voice not yet produced",
+    "height_waiver": "Eric accepted ff4=1.181/ff5=1.092 out-of-gate measurements 2026-12-24 and instructed proceed to video segments"
+  },
+  "locks": {
+    "bgm": "bgm-free-mixkit270.mp3",
+    "bgm_volume": 0.35,
+    "burned_ai_label": false,
+    "height_ratio": 1.12,
+    "height_tolerance": [
+      1.1,
+      1.14
+    ],
+    "heroine_gender": "female",
+    "heroine_voice": "multi_female_vv_v3_uranus_bigtts",
+    "lufs": -16,
+    "nova_gender": "female",
+    "nova_voice_hz": 189,
+    "nova_voice_tolerance_hz": [
+      180,
+      198
+    ],
+    "platform_ai_declaration": true
+  },
+  "publish": {
+    "platform": "tiktok",
+    "url": ""
+  },
+  "qc": {
+    "black_block": null,
+    "height_measurements": [
+      {
+        "frame": "ff1",
+        "ratio": null,
+        "note": "crouching, not measurable"
+      },
+      {
+        "frame": "ff2",
+        "ratio": 1.104
+      },
+      {
+        "frame": "ff3",
+        "ratio": 1.132
+      },
+      {
+        "frame": "ff4",
+        "ratio": 1.181,
+        "note": "OVER 1.14 gate"
+      },
+      {
+        "frame": "ff5",
+        "ratio": 1.092,
+        "note": "UNDER 1.10 gate (borderline)"
+      },
+      {
+        "frame": "ff6",
+        "ratio": null,
+        "note": "waist-up behind moss, feet hidden"
+      }
+    ],
+    "nova_f0_hz": null,
+    "speech_rate_wps": [
+      2.8,
+      3.0,
+      2.9,
+      2.9,
+      2.9,
+      2.8
+    ],
+    "subtitle_overflow": null,
+    "watermark": null
+  },
+  "state": "blocked",
+  "title": "CAN IT SURVIVE SPACE?"
+}
