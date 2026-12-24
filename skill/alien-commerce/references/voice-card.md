@@ -1,4 +1,7 @@
-# 双人声资产卡（2026-12-23 用户定版，写死）
+# 双人声资产卡（女主 2026-12-24 改为 Aria；Nova 仍为 2026-12-23 定版）
+
+
+> 2026-12-24 Eric 决定：人类女主声音改为猫糖尿病成片中的 Aria（edge-tts `en-US-AriaNeural`）。此前豆包 VV 定版作废。参考样本：`assets/audio/voice/heroine-aria-reference.mp3`。
 
 > 优先级：本卡高于此前所有音色口径。任何 Agent 出 Nova 科普集/外星人带货集配音前先读本卡；与旧集 README、续跑包冲突时以本卡为准。两人均为女性，靠音高层级 + 语调区分，不靠降调科技处理。
 
@@ -6,7 +9,7 @@
 
 | 角色 | 定版 | 实现 | 参考样本（资产库） |
 |---|---|---|---|
-| 地球人女主 | 豆包 VV 原声 | 火山豆包 TTS `multi_female_vv_v3_uranus_bigtts`，原声不做变调/DSP | `~/workspace/alien-commerce/assets/audio/voice/heroine-vv-doubao-reference.mp3`（3.26s，用户 2026-12-23 选定） |
+| 地球人女主 | edge-tts Aria 原声（2026-12-24 改） | edge-tts `en-US-AriaNeural`，原声不做变调/DSP。豆包 VV 作废 | `assets/audio/voice/heroine-aria-reference.mp3`（14.3s，取自猫糖尿病成片女主 7 句，Eric 2026-12-24 定为以后人类女主音色） |
 | 外星人 Nova | 原来 Nova 女声底座，中位 189Hz | 见下方复刻路线；禁止 Dacey、禁止 -2/-3.5 半音科技版 | `~/workspace/alien-commerce/assets/audio/voice/nova-189hz-whale-reference.mp3`（鲸鱼集 Demucs 去 BGM 分离，43s）；备份 `nova-189hz-whale-prebgm-backup.mp3`（组装 BGM 前原始 segment 切分） |
 
 ## 声学锚点（量测口径）
@@ -35,7 +38,7 @@
 
 ## 配音 QC（组装前逐项打勾，记录进 QC 文件）
 
-- [ ] 女主全部台词为 VV（`multi_female_vv_v3_uranus_bigtts`）原声，无变调
+- [ ] 女主全部台词为 edge-tts `en-US-AriaNeural` 原声，无变调（2026-12-24 起，不再要求豆包 VV）
 - [ ] Nova 台词 F0 中位 180–198Hz（量测值记录），无 Dacey、无降调科技处理
 - [ ] 双声一耳可分（女主上扬发问 / Nova 平稳陈述），人工听 1 遍
 - [ ] 每句语速 2.6–3.1 词/秒（英文）实测达标，超标句已重合成/缩句

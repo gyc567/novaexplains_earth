@@ -1,0 +1,11 @@
+禁止背景音乐，禁止字幕，禁止烧录AI生成标注，100%电影实拍原生画面，严禁3D或CG塑料感。竖屏9:16。
+参考图顺序：①双人标尺图1.12 ②Nova三视图 ③女主三视图 ④本段首帧。
+Nova, an adult female alien science officer in a silver-grey uniform, original grey-blue alien design, same face and outfit in every shot.
+The Earth woman, an adult Asian woman in beige homewear, same face, hairstyle, age and outfit in every shot.
+Nova is noticeably taller than the woman: Nova's height is 1.12x hers, about half a head taller, the top of the woman's head reaches Nova's nose-to-eye level. Same ground plane, keep this height difference in every shot.
+Nova speaks in a calm adult female voice, steady declarative tone, medium-low pitch around 189 Hz, no echo, no robotic effect. The Earth woman speaks in a brighter Asian female voice with upward questioning intonation. Two clearly different female voices.
+【尺度】Micro
+【场景】Inside a blood vessel. Red blood cells drift like floating discs. Body cells line the vessel wall. Ahead is a pancreatic islet with beta cells. The Earth heroine and Nova stand full body among the cells.
+【镜头】Move along the vessel, then turn toward the pancreatic islet. Keep both full bodies visible.
+【动作】Some glowing glucose enters a body cell. Other glucose stays outside in the blood. Then the islet beta cells glow more weakly. Keep Nova 1.12 times the Earth heroine's height.
+【台词】Nova: Insulin helps glucose enter the cells. Body fat can make cells resist it. Earth heroine: And if beta cells fail? Nova: Glucose stays in the blood. That is diabetes.

@@ -1,0 +1,20 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: ZH,Noto Sans CJK SC,42,&H00D8F0FF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,3,1,2,30,30,150,1
+Style: Title,Noto Sans CJK SC,46,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,4,2,8,30,30,90,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.50,Title,,0,0,0,,1张猫糖尿病风险对照表：\N肥胖猫风险最高4倍，约30%可缓解
+Dialogue: 0,0:00:00.00,0:00:11.04,ZH,,0,0,0,,{\fs42\c&HD8F0FF&}Nova，\N为什么有的猫会得糖尿病，\N有的不会？地球人，你搞错了。\N从嘴里进去。\N大约每四只糖尿病猫里，\N就有一只另有隐藏病因。\N{\fs34\c&HFFFFFF&}Nova, why do some cats get diabetes\Nand others don't? Earthling, you're\Ndoing it wrong. Come in through the\Nmouth. About one in four diabetic\Ncats has a hidden cause.
+Dialogue: 0,0:00:11.04,0:00:22.08,ZH,,0,0,0,,{\fs42\c&HD8F0FF&}截图保存这张表。牙齿撕碎食物。\N到了胃里，酸和酶分解蛋白质。\N那淀粉呢？能消化一些。\N猫生来适合吃肉。\N{\fs34\c&HFFFFFF&}Screenshot and save this chart.\NTeeth tear the food. In the stomach,\Nacid and enzymes split protein. What\Nabout starch? They can digest some.\NCats are built for meat.
+Dialogue: 0,0:00:22.08,0:00:33.13,ZH,,0,0,0,,{\fs42\c&HD8F0FF&}在小肠里，食物变成氨基酸、\N脂肪和葡萄糖，然后进入血液。\N那葡萄糖去哪？\N胰岛素把它从血液送进细胞。\N{\fs34\c&HFFFFFF&}In the small intestine, food becomes\Namino acids, fats, and glucose, then\Nenters the blood. Then where does\Nthe glucose go? Insulin moves it\Nfrom blood into cells.
+Dialogue: 0,0:00:33.13,0:00:44.17,ZH,,0,0,0,,{\fs42\c&HD8F0FF&}胰岛素帮助葡萄糖进入细胞。\N身体脂肪会让细胞对它产生抵抗。\N如果β细胞失灵呢？\N葡萄糖就留在血液里。\N这就是糖尿病。\N{\fs34\c&HFFFFFF&}Insulin helps glucose enter the\Ncells. Body fat can make cells\Nresist it. And if beta cells fail?\NGlucose stays in the blood. That is\Ndiabetes.
+Dialogue: 0,0:00:44.17,0:00:55.21,ZH,,0,0,0,,{\fs42\c&HD8F0FF&}大约每四只糖尿病猫里，\N就有一只生长激素过多。\N有些会缓解：美国平均约30%。\N治好了？没有。\Nβ细胞的储备仍然有限，\N复发很常见。\N{\fs34\c&HFFFFFF&}About one in four diabetic cats has\Nexcess growth hormone. Some remit:\NUS average about thirty percent.\NCured? No. Beta cells stay limited,\Nand relapse is common.
+Dialogue: 0,0:00:55.21,0:01:06.60,ZH,,0,0,0,,{\fs42\c&HD8F0FF&}回到外面了：让猫保持瘦而好动。\N缓解不等于治愈。你站瘦猫队，\N还是肥胖猫队？评论区报队名。\NNova知道了，现在你也知道了。\N关注下一集微观世界。\N{\fs34\c&HFFFFFF&}Back outside: keep cats lean and\Nactive. Remission isn't a cure. Team\NLean or Team Obese? Comment your\Nteam. Nova knows. Now you know too.\NFollow for the next micro-world.
