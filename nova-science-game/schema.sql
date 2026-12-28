@@ -1,0 +1,15 @@
+CREATE TABLE IF NOT EXISTS leads (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  email TEXT NOT NULL,
+  price TEXT,
+  occasion TEXT,
+  age TEXT,
+  badge TEXT,
+  created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS events (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  event TEXT NOT NULL,
+  meta TEXT,
+  created_at TEXT NOT NULL
+);

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nova Science Mission — A Personalized Game for Your Child</title>
+<meta name="description" content="Your child's name, Nova the alien science officer, and 3 free science missions.">
+<style>
+:root{--bg:#0b1026;--card:#171e3d;--ink:#f4f6ff;--mut:#b9c2e8;--acc:#ffd166;--acc2:#6ee7c8}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(1000px 600px at 50% -10%,#26306b,var(--bg));color:var(--ink)}
+main{max-width:720px;margin:0 auto;padding:24px 18px 64px}
+h1{font-size:2rem;line-height:1.15;margin:.4em 0}.sub{color:var(--mut);font-size:1.05rem;line-height:1.5}
+.card{background:var(--card);border:1px solid #2b3563;border-radius:18px;padding:20px;margin:18px 0}
+label{display:block;margin:14px 0 6px;font-weight:600}input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #3a447a;background:#0f1533;color:var(--ink);font-size:1rem}
+button{background:var(--acc);color:#1a1400;border:0;border-radius:999px;padding:14px 22px;font-size:1.05rem;font-weight:800;cursor:pointer;width:100%;margin-top:18px}
+button.alt{background:transparent;color:var(--acc2);border:2px solid var(--acc2)}
+.badge-row{display:flex;gap:10px;flex-wrap:wrap}.badge{flex:1;min-width:90px;text-align:center;padding:14px 6px;border:2px solid #3a447a;border-radius:14px;cursor:pointer;font-size:1.6rem}
+.badge small{display:block;font-size:.8rem;color:var(--mut);margin-top:4px}.badge.sel{border-color:var(--acc);background:#232b57}
+.q{font-size:1.25rem;line-height:1.45}.opt{display:block;width:100%;text-align:left;background:#0f1533;color:var(--ink);border:2px solid #3a447a;margin-top:10px;font-weight:600}
+.opt.right{border-color:var(--acc2)}.opt.wrong{border-color:#ff7b7b;opacity:.7}
+.stars{font-size:1.6rem;letter-spacing:4px}.lock{filter:blur(5px);user-select:none}
+.price{display:flex;gap:10px;flex-wrap:wrap}.price label{flex:1;min-width:120px;border:2px solid #3a447a;border-radius:14px;padding:14px;text-align:center;cursor:pointer}
+.price input{width:auto}.hide{display:none}.nova{font-size:3rem}
+footer{color:var(--mut);font-size:.85rem;line-height:1.5}
+</style></head><body><main>
+<div class="nova">👽</div>
+<h1 id="headline">Your child. Nova. One science mission.</h1>
+<p class="sub">Nova is the alien science officer from <b>@novaexplains_earth</b>. Put your child's name into the mission, play 3 free levels together, and leave a secret message only they can unlock.</p>
+
+<section class="card" id="setup">
+<label>Child's first name</label><input id="name" maxlength="24" placeholder="e.g. Emma" autocomplete="off">
+<label>Age</label><select id="age"><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select>
+<label>Pick an explorer badge</label>
+<div class="badge-row" id="badges">
+<div class="badge sel" data-b="🚀">🚀<small>Space</small></div>
+<div class="badge" data-b="🐋">🐋<small>Ocean</small></div>
+<div class="badge" data-b="🦖">🦖<small>Dino</small></div>
+<div class="badge" data-b="🌋">🌋<small>Earth</small></div></div>
+<label>Secret message from you (sealed until they finish)</label>
+<textarea id="msg" rows="2" maxlength="160" placeholder="You are braver than a tardigrade. Love, Mom"></textarea>
+<button id="start">Start the free mission →</button>
+</section>
+
+<section class="card hide" id="game">
+<div class="stars" id="stars">☆☆☆</div>
+<p class="sub" id="progress"></p>
+<p class="q" id="question"></p>
+<div id="options"></div>
+<p class="sub" id="feedback"></p>
+</section>
+
+<section class="card hide" id="locked">
+<h2 id="lockTitle">Mission complete, explorer!</h2>
+<p class="sub">Levels 4–5 and your sealed message are waiting:</p>
+<p class="lock">🔒 Level 4: Inside a volcano &nbsp; 🔒 Level 5: The tardigrade test<br>💌 “<span id="sealed"></span>”</p>
+<button id="unlock">Unlock the full mission</button>
+</section>
+
+<section class="card hide" id="lead">
+<h2>Join the founding list</h2>
+<p class="sub">We're opening the full mission to founding families first. No payment today — tell us what it should cost.</p>
+<label>Your email</label><input id="email" type="email" placeholder="parent@example.com">
+<label>What would you pay for the full personalized mission?</label>
+<div class="price" id="prices">
+<label><input type="radio" name="p" value="6.99"> $6.99</label>
+<label><input type="radio" name="p" value="9.99" checked> $9.99</label>
+<label><input type="radio" name="p" value="14.99"> $14.99</label>
+<label><input type="radio" name="p" value="free"> Free only</label></div>
+<label>Occasion</label><select id="occasion"><option>Birthday gift</option><option>Just for fun</option><option>Homeschool / learning</option><option>Holiday gift</option></select>
+<button id="reserve">Reserve my child's mission</button>
+</section>
+
+<section class="card hide" id="done"><h2 id="doneTitle">Reserved!</h2>
+<p class="sub">We'll email you when the full mission opens. Nova knows. Now you know too. 👽</p></section>
+
+<footer>Free preview: 3 levels. No payment is collected on this page. Child first name only — please don't enter a full name or photo. AI-generated character; science facts checked against public sources.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let badge='🚀',level=0,stars=0,child='';
+const LEVELS=[
+ {q:n=>`Nova asks ${n}: a black hole's gravity is so strong that not even ___ can escape.`,o:['Sound','Light','Rockets'],a:1,f:'Light! That is why it looks black.'},
+ {q:n=>`${n}, a blue whale's heart is about the size of…`,o:['A tennis ball','A small car','A house'],a:1,f:'A small car — and you could crawl through its biggest artery.'},
+ {q:n=>`On the Moon, ${n} could jump about ___ higher than on Earth.`,o:['The same','2 times','6 times'],a:2,f:'6 times! Moon gravity is about 1/6 of Earth\u2019s.'}];
+function track(event,data={}){fetch('/api/event',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({event,...data})}).catch(()=>{})}
+$('badges').onclick=e=>{const b=e.target.closest('.badge');if(!b)return;document.querySelectorAll('.badge').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');badge=b.dataset.b};
+$('start').onclick=()=>{child=$('name').value.trim()||'Explorer';$('setup').classList.add('hide');$('game').classList.remove('hide');track('start',{age:$('age').value,badge});render()};
+function render(){const L=LEVELS[level];$('progress').textContent=`${badge} Level ${level+1} of 3 — ${child}'s mission`;$('question').textContent=L.q(child);$('feedback').textContent='';
+ $('options').innerHTML='';L.o.forEach((t,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>answer(i,b);$('options').appendChild(b)})}
+function answer(i,btn){const L=LEVELS[level];if(i!==L.a){btn.classList.add('wrong');$('feedback').textContent='Nova shakes her head. Try again, '+child+'!';return}
+ btn.classList.add('right');stars++;$('stars').textContent='★'.repeat(stars)+'☆'.repeat(3-stars);$('feedback').textContent='✅ '+L.f;
+ document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+ setTimeout(()=>{level++;if(level<3)render();else finish()},1400)}
+function finish(){$('game').classList.add('hide');$('locked').classList.remove('hide');
+ $('lockTitle').textContent=`${child} earned ${stars}/3 stars! 🎉`;$('sealed').textContent=$('msg').value||'A secret message';track('complete3',{stars})}
+$('unlock').onclick=()=>{$('locked').classList.add('hide');$('lead').classList.remove('hide');track('unlock_click')};
+$('reserve').onclick=async()=>{const email=$('email').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){alert('Please enter a valid email');return}
+ const price=document.querySelector('input[name=p]:checked').value;
+ try{await fetch('/api/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email,price,occasion:$('occasion').value,age:$('age').value,badge})})}catch(e){}
+ $('lead').classList.add('hide');$('done').classList.remove('hide');$('doneTitle').textContent=`${child}'s mission is reserved! 🎉`};
+track('view');
+</script></body></html>
