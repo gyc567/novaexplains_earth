@@ -2,9 +2,7 @@ name = "nova-science-game"
 pages_build_output_dir = "public"
 compatibility_date = "2026-12-28"
 
-# D1 binding for leads + funnel events. Create the database, paste its id here,
-# then apply schema.sql (see README "Deploy to Cloudflare").
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "nova-science-game"
-# database_id = "<paste-after-wrangler-d1-create>"
+[[d1_databases]]
+binding = "DB"
+database_name = "nova-science-game"
+database_id = "b752f425-21bb-4da3-a830-f0911af69143"
