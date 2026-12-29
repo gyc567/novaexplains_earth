@@ -1,11 +1,13 @@
 # CAN IT SURVIVE SPACE?
 
-Nova Explains Earth 储备脚本（Eric 2026-12-23 确认 What-if 原版，确认点①通过；排在浮萍、黑洞、猫糖尿病队列之后，不抢视频额度）
+Nova Explains Earth 水熊虫集文案。2026-12-23 Eric 确认过 What-if 原版对白。2026-12-24 按最新规则审查后直接改了本文件，对白未改。改前版本另存 script-draft-before-review.md。本次修订待 Eric 再确认，确认前不进入配音和生成。
 科学外壳：What-if（如果把一种动物直接放到太空，会怎样？）——收藏物用生存数字对照表承载排名感，但外壳只声明 What-if 一种。
-封面大字问句：CAN IT SURVIVE SPACE?（4 词，双人同框 1.12 身高差 + 黄白大字占上半区，发布选封面时叠字，不烧进正片；文案首行同问句）
+封面大字问句：CAN IT SURVIVE SPACE?（4 词，双人同框 1.12 身高差，占上半区，选人物头顶上方有留白的封面帧叠字，不烧进正片；文案首行同问句）。样式按鲸鱼封面：白色毛笔/书法大字、深色描边。原尺寸帧，不缩小、不加模糊边条。大字上下各留至少 8% 安全边距。旧「黄白大字」作废。
+双平台封面：TikTok 用英文封面 cover-en.jpg，标题和系列行只显示英文，系列行用英文或去掉，不留中文「冷知识科普」。抖音用中文封面 cover-zh.jpg，中文大字问句「它能在太空存活吗？」加浅蓝系列行「—冷知识科普—」。两张不得互换。
 站队结尾：Team Shutdown or Team Armor? + Comment your team + 置顶评论草稿（见文末）
 角色：Nova=成年女性外星人，地球人=成年亚洲女性；Nova 身高为女主的 1.12 倍，高出约半个头，女主头顶约到 Nova 鼻梁—眼睛高度；两人同一地面平面，全程保持此身高差。参考图顺序：①1.12 标尺图 ②Nova 三视图 ③女主三视图 ④本段首帧。
-声音：女主豆包 VV 原声不变调；Nova 原女声底座中位 189Hz（180–198Hz）。生成段无 BGM、无字幕、无烧录 AI 标注；BGM 组装步按定版 Mixkit 候选二。
+声音：女主 edge-tts en-US-AriaNeural 原声，不变调（2026-12-24 起，不再用豆包 VV；样本 assets/audio/voice/heroine-aria-reference.mp3）。Nova 原女声底座中位 189Hz（180–198Hz）。生成段无 BGM、无字幕、无烧录 AI 标注；BGM 组装步按定版 Mixkit 候选二。
+字幕与画面标题：以英文为主、中文为辅。英文更大、更醒目、在上，中文在下。字幕英文 46、中文 32；双语标题英文 56、中文 36。字幕按口语句逐句切换，对齐该句说话时间，不按 10 秒一段整块显示。画面标题只在前 3.5 秒出现。
 
 ## 收藏物：水熊虫生存数字表（Seg2 10–17s 半透明叠微观图，喊截图，占屏 ≤65%，禁大黑块）
 
@@ -19,7 +21,7 @@ Nova Explains Earth 储备脚本（Eric 2026-12-23 确认 What-if 原版，确�
 
 ## 缩放链
 
-Macro 苔藓与水滴（双人站在苔藓旁）→ Transition 推镜穿过水膜、双人缩小 → Micro 水熊虫与苔藓叶微观世界（苔藓叶如巨树、水熊虫如八腿小熊）→ Micro 细胞/DNA 微观（Dsup 护盾）→ Return 拉回苔藓宏观，星空对照收尾。微观中双人相对身高仍为 Nova=女主×1.12。
+Macro 苔藓与水滴（双人站在苔藓旁，不蹲下，便于量身高）→ Transition 推镜穿过水膜、双人缩小 → Micro 水熊虫与苔藓叶微观世界（苔藓叶如巨树、水熊虫如八腿小熊）→ Micro 细胞/DNA 微观（Dsup 护盾）→ Return 拉回苔藓宏观，星空对照收尾。微观中双人相对身高仍为 Nova=女主×1.12。
 
 ## 文案（60 秒 6 段，英文逐段词数已按 2.6–3.1 词/秒校验）
 
@@ -27,7 +29,7 @@ Seg1 0–10s [Macro 苔藓] 反问钩子（28 词，2.8 词/秒；0–3s 反问�
 女主: "Nova, can any animal survive open space?"
 Nova: "Earthling, you're doing it wrong. You already have one. Dried tardigrades survived ten days exposed to space vacuum back in 2007."
 中文：Nova，有动物能在太空里直接存活吗？/ 地球人，你搞错了。你们已经有一种了。2007 年，干燥的水熊虫在太空真空里暴露十天后存活了下来。
-画面逐秒：0–3s 女主蹲在苔藓旁发问，Nova 入画；3–7s Nova 否定手势，指向苔藓水滴；7–10s 推镜逼近水滴，标题行出现。
+画面逐秒：0–3s 女主站在苔藓旁发问，Nova 入画；画面标题在前 3.5 秒出现在顶部，英文为主、中文为辅，不把封面大字烧进正片。3–7s Nova 否定手势，指向苔藓水滴；7–10s 推镜逼近水滴。
 [源] Jönsson et al. 2008, Current Biology：2007 年 FOTON-M3 任务，干燥的 Richtersius coronifer 与 Milnesium tardigradum 在低地球轨道暴露 10 天；真空单独暴露存活与对照无显著差异。
 
 Seg2 10–20s [Transition 穿水膜 → Micro] 收藏表 10–17s 半透明叠加（30 词，3.0 词/秒）
@@ -35,7 +37,7 @@ Nova: "Screenshot and save this survival chart. Vacuum alone barely hurt them, b
 女主: "So space is not harmless?"
 Nova: "Only three survived the harshest ultraviolet group."
 中文：截图保存这张生存数字表。真空本身几乎没伤到它们，但未经滤过的阳光杀死了大多数。/ 所以太空并不是无害的？/ 最强紫外线组只剩三只活了下来。
-画面：穿过水膜进入微观，生存数字表半透明叠在苔藓叶微观图上，双人缩小在角落指引；17s 后表淡出，露出水熊虫本体。
+画面：穿过水膜进入微观。生存数字表不由生成段画出，由组装步在 10–17s 半透明叠在苔藓叶微观图上，双人缩小在角落指引；17s 后表淡出，露出水熊虫本体。
 [源] 同上：真空+太阳辐射组存活显著下降；全波段紫外（UVALL）组 M. tardigradum 仅 3 只存活；UVA,B 组 68% 在复水 30 分钟内复苏但后续死亡率高。
 
 Seg3 20–30s [Micro 苔藓叶世界] 关机机制（29 词，2.9 词/秒）
@@ -80,9 +82,9 @@ Nova: "Comment your team. Nova knows. Now you know too."
 - 站队结尾：Team Shutdown or Team Armor? + 置顶评论草稿。✓
 - 钩子三件套：反问 0–3s、否定 3–7s、数字 7–10s。✓
 - 缩放链：Macro 苔藓 → Transition 水膜 → Micro 水熊虫/细胞 → Return 苔藓星空。✓
-- 身高锁定：1.12 已写进脚本头与画面说明，首帧逐张量测 1.10–1.14。✓
+- 身高锁定：脚本写明 1.12。首帧并未全部落在 1.10–1.14：project.json 记录 ff4 为 1.181（超上限），ff5 为 1.092（低于下限），ff1 因蹲姿未量，ff6 脚被苔藓挡住未量。Eric 2026-12-24 接受 ff4、ff5 的超差并要求继续。不能写成全部合格。
 - 语速：逐段 28–30 词/10s = 2.8–3.0 词/秒，落在 2.6–3.1 内；配音后逐句实测复核。
-- alien_check --nova 机检项（人工对照，未运行仓库脚本）：反问✓ 否定✓ 数字✓ 微观✓ 缩放标记✓ 截图指令✓ 无黑块表述✓ 身高 1.12✓。
+- alien_check --nova：2026-12-24 已运行，结果 PASS，但有两条警告。一条是开头 1200 字内没匹配到否定句，因为文件头说明较长，否定句 “doing it wrong” 在 Seg1，不在这段范围。另一条是文中出现「大黑块」「空白框」，这里是禁止用语，不是画面里真有黑块。该脚本不检查封面问句、站队结尾和科学外壳，这三项已人工核对。
 
 ## 红线与口径
 
@@ -97,9 +99,12 @@ Nova: "Comment your team. Nova knows. Now you know too."
 CAN IT SURVIVE SPACE? 👽 Dried tardigrades survived 10 days in space vacuum (2007) — but sunlight killed most of them. Screenshot the survival chart: 10 days, 30.5 years frozen, one DNA shield. Team Shutdown or Team Armor? Comment your team 👇 #NovaExplainsEarth #science #tardigrade #space
 置顶评论草稿：Team Shutdown ❄️ or Team Armor 🛡️ — which trick saves them first?
 
+抖音中文文案草稿：它能在太空存活吗？干燥的水熊虫 2007 年在太空真空里暴露 10 天后存活，但未经滤过的阳光杀死了大多数。截图保存生存数字表：10 天、冻存 30.5 年、一种 DNA 护盾。你站关机队还是盔甲队？评论区站队。#Nova英语科普 #水熊虫 #科普
+抖音站队评论草稿：你站关机队还是盔甲队？评论区站队。
+
 ## 来源
 
 - Jönsson et al. 2008, Current Biology, Tardigrades survive exposure to space in low Earth orbit. https://www.cell.com/current-biology/fulltext/S0960-9822(08)00805-1?cc=y%3Fcc%3Dy
-- Tsujimoto et al. 2016, Cryobiology, Recovery and reproduction of an Antarctic tardigrade retrieved from a moss sample frozen for over 30 years. https://pubmed.ncbi.nlm.nih.gov/26724522/?utm_source=chatgpt.com
+- Tsujimoto et al. 2016, Cryobiology, Recovery and reproduction of an Antarctic tardigrade retrieved from a moss sample frozen for over 30 years. https://pubmed.ncbi.nlm.nih.gov/26724522/
 - Hashimoto et al. 2016, Nature Communications, Extremotolerant tardigrade genome and improved radiotolerance of human cultured cells by tardigrade-unique protein. https://www.nature.com/articles/ncomms12808
 - 体长与隐生机制综述口径：Int. J. Mol. Sci. 2024, 25, 8393（50–2100 µm，通常 250–500 µm；tun 与代谢近停滞）。

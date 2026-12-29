@@ -1,0 +1,159 @@
+{
+  "model": "faster-whisper small.en",
+  "full": "Nova, can any animal survive open space? Earthling, you're doing it wrong. You already have one. Dry tardigrades survived 10 days exposed to space vacuum back in 2007. Screenshot and save the survival chart. Vacuum alone barely hurt them, but unfiltered sunlight killed most of them. So space is not harmless? Only three survived the harshest ultraviolet group. As water leaves, they pull on their legs, shrink into a ton, and metabolism nearly stops. Like pressing pause on life? Almost. Add water, and the pause can end. One Antarctic species survived after 30.5 years frozen at minus 20 degrees Celsius, then reproduced. 30 years, then babies? Recovery took weeks, suggesting real damage needed repair. One species also carries tsup, a protein that associates with DNA and reduced x-ray damage in cultured human cells. So they wear DNA armor? Partly. Shut down first, armor second. So save the chart, dried, paused, shielded, revived. Not invincible, just brilliantly shut down. Team shut down or team armor? Comment your team. Nova knows. Now you know too.",
+  "per_line": [
+    {
+      "id": "L01",
+      "seg": "Seg1",
+      "speaker": "Heroine",
+      "ref": "Nova, can any animal survive open space?",
+      "hyp": "Nova, can any animal survive open space?",
+      "start_s": 0.0,
+      "end_s": 2.475
+    },
+    {
+      "id": "L02",
+      "seg": "Seg1",
+      "speaker": "Nova",
+      "ref": "Earthling, you're doing it wrong. You already have one. Dried tardigrades survived ten days exposed to space vacuum back in 2007.",
+      "hyp": "Earthling, you're doing it wrong. You already have one. Dry tardigrades survived 10 days exposed to space vacuum back in 2007.",
+      "start_s": 2.775,
+      "end_s": 10.22
+    },
+    {
+      "id": "L03",
+      "seg": "Seg2",
+      "speaker": "Nova",
+      "ref": "Screenshot and save this survival chart. Vacuum alone barely hurt them, but unfiltered sunlight killed most of them.",
+      "hyp": "Screenshot and save the survival chart Long barely hurt them but unfiltered sunlight killed most of them",
+      "start_s": 10.52,
+      "end_s": 16.92
+    },
+    {
+      "id": "L04",
+      "seg": "Seg2",
+      "speaker": "Heroine",
+      "ref": "So space is not harmless?",
+      "hyp": "So space is not harmless?",
+      "start_s": 17.22,
+      "end_s": 18.969
+    },
+    {
+      "id": "L05",
+      "seg": "Seg2",
+      "speaker": "Nova",
+      "ref": "Only three survived the harshest ultraviolet group.",
+      "hyp": "Only three survived the harshest ultraviolet group.",
+      "start_s": 19.269,
+      "end_s": 21.808
+    },
+    {
+      "id": "L06",
+      "seg": "Seg3",
+      "speaker": "Nova",
+      "ref": "As water leaves, they pull in their legs, shrink into a tun, and metabolism nearly stops.",
+      "hyp": "As water leaves, they pull on their legs, shrink into a ton, and metabolism nearly stops.",
+      "start_s": 22.108,
+      "end_s": 27.676
+    },
+    {
+      "id": "L07",
+      "seg": "Seg3",
+      "speaker": "Heroine",
+      "ref": "Like pressing pause on life?",
+      "hyp": "Like pressing pause on life?",
+      "start_s": 27.976,
+      "end_s": 29.661
+    },
+    {
+      "id": "L08",
+      "seg": "Seg3",
+      "speaker": "Nova",
+      "ref": "Almost. Add water, and the pause can end.",
+      "hyp": "Almost. Add water and the pause can end.",
+      "start_s": 29.961,
+      "end_s": 32.863
+    },
+    {
+      "id": "L09",
+      "seg": "Seg4",
+      "speaker": "Nova",
+      "ref": "One Antarctic species revived after thirty point five years frozen at minus twenty degrees Celsius, then reproduced.",
+      "hyp": "One Antarctic species revived after 30.5 years frozen at minus 20 degrees Celsius, then reproduced.",
+      "start_s": 33.163,
+      "end_s": 39.2
+    },
+    {
+      "id": "L10",
+      "seg": "Seg4",
+      "speaker": "Heroine",
+      "ref": "Thirty years, then babies?",
+      "hyp": "30 years, then babies?",
+      "start_s": 39.5,
+      "end_s": 40.929
+    },
+    {
+      "id": "L11",
+      "seg": "Seg4",
+      "speaker": "Nova",
+      "ref": "Recovery took weeks, suggesting real damage needed repair.",
+      "hyp": "Recovery took weeks, suggesting real damage needed repair.",
+      "start_s": 41.229,
+      "end_s": 44.088
+    },
+    {
+      "id": "L12",
+      "seg": "Seg5",
+      "speaker": "Nova",
+      "ref": "One species also carries Dsup, a protein that associates with DNA and reduced X-ray damage in cultured human cells.",
+      "hyp": "One species also carries DSEP, a protein that associates with DNA and reduced X-ray damage in cultured human cells.",
+      "start_s": 44.388,
+      "end_s": 51.343
+    },
+    {
+      "id": "L13",
+      "seg": "Seg5",
+      "speaker": "Heroine",
+      "ref": "So they wear DNA armor?",
+      "hyp": "So they wear DNA armor?",
+      "start_s": 51.643,
+      "end_s": 53.349
+    },
+    {
+      "id": "L14",
+      "seg": "Seg5",
+      "speaker": "Nova",
+      "ref": "Partly. Shutdown first, armor second.",
+      "hyp": "Partly. Shut down first, armor second.",
+      "start_s": 53.649,
+      "end_s": 55.566
+    },
+    {
+      "id": "L15",
+      "seg": "Seg6",
+      "speaker": "Nova",
+      "ref": "So save the chart: dried, paused, shielded, revived. Not invincible, just brilliantly shut down.",
+      "hyp": "So say the chart, dried, paused, shielded, revived, not invincible, just brilliantly shut down.",
+      "start_s": 55.866,
+      "end_s": 60.991
+    },
+    {
+      "id": "L16",
+      "seg": "Seg6",
+      "speaker": "Heroine",
+      "ref": "Team Shutdown or Team Armor?",
+      "hyp": "team shutdown, or team armor.",
+      "start_s": 61.291,
+      "end_s": 62.977
+    },
+    {
+      "id": "L17",
+      "seg": "Seg6",
+      "speaker": "Nova",
+      "ref": "Comment your team. Nova knows. Now you know too.",
+      "hyp": "Comment your team. Nelva knows. Now you know too.",
+      "start_s": 63.277,
+      "end_s": 66.436
+    }
+  ]
+}

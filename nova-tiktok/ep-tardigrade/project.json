@@ -11,7 +11,7 @@
     "queue": "Eric instructed start production 2026-12-24, overriding reserve queue position",
     "script": "script-draft.md (What-if shell confirmed by Eric 2026-12-23; cover question CAN IT SURVIVE SPACE?; team ending Team Shutdown or Team Armor?; per-segment 28-30 words, 2.8-3.0 wps; facts sourced per line)",
     "firstframes": "firstframes/ff1-macro-moss.webp ff2-micro-tardigrade.webp ff3-tun.webp ff4-frozen.webp ff5-dna-shield.webp ff6-return-starry.webp generated 2026-12-24 with height-scale+three-view refs; Eric confirmed ff1-ff4 direction, ff5/ff6 awaiting final confirmation point 2; height ratio visual only, pixel measurement pending before video",
-    "voice": "BLOCKED in this environment: no custom.volcengine-speech connector and no voice reference assets (~/workspace/alien-commerce absent); heroine VV + Nova 189Hz dry voice not yet produced",
+    "voice": "Dry voice produced 2026-12-24 (step 3) after Eric confirmed script-draft.md at 10:43. Heroine = edge-tts en-US-AriaNeural original, no pitch shift (locked heroine voice since 2026-12-24, not Doubao VV). Nova = edge-tts en-US-JennyNeural female base, pitch calibration only when outside 180-198 Hz. Files: voice/tardigrade-dry-voice-full.wav/.mp3, voice/lines/ (17 lines wav+mp3), voice/manifest.json, voice/qc-voice.md, voice/storyboard.md, voice/stt_check.json, voice/stt_check_small.json. Total 66.436s; line gap 0.30s; per-line wps 2.61-2.97 all within 2.6-3.1; Nova overall median F0 186.9 Hz (per line 180.5-192.4). L14/L15/L17 were below 2.6 wps on first pass (1.90/2.55/2.54) due to long internal sentence pauses; fixed by shortening those pauses (L14 also re-synthesized at TTS rate +40%, atempo 1.10); first-pass files in voice/superseded/. STT faster-whisper base.en/small.en: no missing lines; minor spelling/mishearings (tun->ton, Dsup, L15 'save' heard as 'say' also on a control synthesis). Human listening pending. No BGM, no subtitles, no male voice. Eric 2026-12-24 11:37 chose the regenerated clearer Nova dry voice. Current files voice/tardigrade-dry-voice-full.wav/.mp3 and voice/lines/ are that new take (also kept as voice/tardigrade-dry-voice-clear.mp3/.wav and voice/lines-clear/). Nova pitch calibration used formant-preserving rubberband, then each Nova line was matched to about -19.6 LUFS. Heroine Aria lines unchanged. New duration 66.688s; Nova overall median F0 188.0 Hz. Previous quieter Nova take backed up in voice/superseded-unclear-nova/. Not committed.",
     "height_waiver": "Eric accepted ff4=1.181/ff5=1.092 out-of-gate measurements 2026-12-24 and instructed proceed to video segments"
   },
   "locks": {
@@ -24,7 +24,7 @@
       1.14
     ],
     "heroine_gender": "female",
-    "heroine_voice": "multi_female_vv_v3_uranus_bigtts",
+    "heroine_voice": "edge-tts en-US-AriaNeural (original, no pitch shift; locked 2026-12-24)",
     "lufs": -16,
     "nova_gender": "female",
     "nova_voice_hz": 189,
@@ -70,7 +70,7 @@
         "note": "waist-up behind moss, feet hidden"
       }
     ],
-    "nova_f0_hz": null,
+    "nova_f0_hz": 186.9,
     "speech_rate_wps": [
       2.8,
       3.0,

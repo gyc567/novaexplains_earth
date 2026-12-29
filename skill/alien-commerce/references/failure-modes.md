@@ -24,4 +24,9 @@
 | Mac ffmpeg 损坏 | 缺 libx265.215.dylib | 在 box 上用 ffmpeg |
 | 「提交到目录」与 git 混淆 | 猫糖尿病 | 放到目录≠commit/push；commit/push 须 Eric 明确要求 |
 
-猫糖尿病集完整复盘见 [retrospective-cat-diabetes.md](retrospective-cat-diabetes.md)。
+| 封面语言混用 | TikTok误用中文封面靠口头提醒拦截 | cover-en/zh写死分工+验证表查语言，见publish-sop.md |
+| 文件选择器深目录 | 浮萍/猫糖尿病临时复制Downloads | publish四件套预复制~/Downloads/nova-publish-<集名>/ |
+| 封面裁切吃字 | 猫糖尿病TikTok封面顶部略裁 | 大字上下≥8%安全边距，抖音3:4/4:3双预览 |
+| 审核期评论/置顶落空 | 抖音审核中发不了评论、TikTok网页无置顶 | 简介预埋站队提问，pending记project.json审核后补发 |
+
+猫糖尿病集完整复盘见 [retrospective-cat-diabetes.md](retrospective-cat-diabetes.md)；双平台发布细则见 [publish-sop.md](publish-sop.md)。
