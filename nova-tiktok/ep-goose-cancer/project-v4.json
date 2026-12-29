@@ -1,0 +1,150 @@
+{
+  "episode": "ep-goose-cancer",
+  "title": "DO GEESE GET CANCER?",
+  "state": "script",
+  "blocked_from": null,
+  "blocked_reason": "",
+  "locks": {
+    "nova_gender": "female",
+    "heroine_gender": "female",
+    "height_ratio": 1.12,
+    "height_tolerance": [
+      1.1,
+      1.14
+    ],
+    "heroine_voice": "en-US-AriaNeural",
+    "nova_voice_hz": 189,
+    "nova_voice_tolerance_hz": [
+      180,
+      198
+    ],
+    "bgm": "bgm-free-mixkit270.mp3",
+    "bgm_volume": 0.35,
+    "lufs": -16,
+    "burned_ai_label": false,
+    "platform_ai_declaration": true
+  },
+  "confirmations": {
+    "script": false,
+    "firstframe": false,
+    "publish": false
+  },
+  "evidence": {
+    "topic": "script-v4.md 及原稿 script-draft.md Seg1、4 来源笔记，选题库 v4",
+    "script": "",
+    "voice": "",
+    "firstframe": "",
+    "video": "",
+    "assembly": "",
+    "publish": "",
+    "review": ""
+  },
+  "qc": {
+    "height_measurements": [],
+    "nova_f0_hz": null,
+    "speech_rate_wps": [],
+    "subtitle_overflow": null,
+    "black_block": null,
+    "watermark": null,
+    "height_waivers": {}
+  },
+  "publish": {
+    "tiktok": {
+      "status": "",
+      "url": "",
+      "record": "",
+      "ai_declared": false,
+      "comment_status": ""
+    },
+    "douyin": {
+      "status": "",
+      "url": "",
+      "record": "",
+      "ai_declared": false,
+      "comment_status": ""
+    }
+  },
+  "workflow_version": 4,
+  "heroine_profile": "next",
+  "script_file": "script-v4.md",
+  "artifacts": {
+    "mix": "",
+    "timeline": "",
+    "storyboard": "",
+    "rough_cut": "",
+    "frames": "",
+    "shot_qc": "",
+    "master": "",
+    "metrics": "",
+    "tiktok_upload": "",
+    "tiktok_cover": "",
+    "tiktok_copy": "",
+    "douyin_upload": "",
+    "douyin_cover": "",
+    "douyin_copy": ""
+  },
+  "snapshots": {
+    "topic": {}
+  },
+  "reviews": {
+    "topic": {
+      "audience_evidence": "假设：听过鹅不会得癌传言的动物爱好者。没有真实评论样本。",
+      "before_after": "从“从来不会”到“两个病例足以反驳绝对说法，无法推算终生风险”。",
+      "angles": "A 鹅从不患癌？B 为何很少听说？C 谁患癌风险最低？",
+      "choice": "选 A，有直接病例。B 仅解释可能的漏检。C 缺少同口径数据。微观4、反直觉4、来源可追溯4，合计12，编辑预估。",
+      "primary_metric": "24h分享次数/播放次数，分平台记录",
+      "experiment": "两行判断卡替代排行榜。暂无同题对照，先记基线，其他改稿会干扰归因。"
+    },
+    "script": {
+      "blind_review": "",
+      "payoff": "首问检验传言，接着追问自家鹅风险。转发用于澄清误会，收藏用于分辨分母，站队问听过的传言，关注动机待测。",
+      "science_limits": "",
+      "misreading": "防止把2/1272当终生概率，图表第二行明确本调查无法回答。",
+      "first_ten_seconds": "首问6词，下限1.94秒。Seg1 共23词，预留转场与停顿。",
+      "bookmark": "10–17秒两行判断卡，组装叠加。",
+      "ending": "问观看前的判断，双语评论见文末。"
+    },
+    "voice": {
+      "listening": "",
+      "visual_change": "",
+      "silent_test": "",
+      "rough_cut": "",
+      "recall": ""
+    },
+    "firstframe": {
+      "identity": "",
+      "composition": "",
+      "motion_space": "",
+      "cover": ""
+    },
+    "video": {
+      "critical_action": "",
+      "continuity": "",
+      "exceptions": ""
+    },
+    "assembly": {
+      "phone": "",
+      "silent": "",
+      "audio_only": "",
+      "sync": "",
+      "title_claims": "",
+      "upload_check": ""
+    },
+    "publish": {
+      "duplicate_check": "",
+      "readback": "",
+      "comments": ""
+    },
+    "review": {
+      "baseline": "",
+      "retention": "",
+      "audience_quotes": "",
+      "uncertainty": "",
+      "next_change": ""
+    }
+  },
+  "platforms": [
+    "tiktok",
+    "douyin"
+  ]
+}

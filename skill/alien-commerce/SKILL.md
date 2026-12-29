@@ -5,7 +5,9 @@ description: 外星人科普剧情带货——固定一个原创外星人IP+一�
 
 # 外星人科普剧情带货（alien-commerce）
 
-> **P0 写死（2026-12-23）：先读 `RUNBOOK.md` 唯一入口。** 双人均为女性、身高1.12、Aria+189Hz、BGM组装步、禁烧录AI生成、八步门禁+project.json状态机+三卡/声音卡+提示词拼装器+gate_check校验，任何Agent不得临场改。冲突以 RUNBOOK 为准。
+> Nova 科普集从 [RULES](../../RULES.md) → [RUNBOOK](RUNBOOK.md) → [阶段评审](references/editorial-review.md) 执行 v4。下文历代流程、旧门槛、旧声音和示例仅作历史参考。商品任务另保留选品与合规要求。
+
+> **P0 写死（2026-12-23）：先读根目录 `RULES.md`。** 双人均为女性、身高1.12、Aria+189Hz、BGM组装步、禁烧录AI生成、八步门禁+project.json状态机+三卡/声音卡+提示词拼装器+gate_check校验，任何Agent不得临场改。冲突以根目录 RULES 为准。
 
 > 一句话：**借外星人的壳讲真原理，唠着唠着把货卖了。**
 > 外星人负责"权威感+猎奇停留"，地球人负责"替观众问蠢问题"，微观世界负责"把看不见的痛点拍出来"，产品只在观众已经认同旧方法有问题之后才登场。
@@ -265,7 +267,7 @@ Mixkit 候选二 `bgm-free-mixkit270.mp3`，音量 0.35，淡入 0.5s、58s 起�
 
 ## 双人声定版 v3.2（2026-12-23 用户定，优先级最高）
 
-用户试听后拍板：**地球人用 VV 原声，外星人用原来 Nova 中位 189Hz**。完整资产卡、复刻路线、声调锚句与 QC 见 `references/voice-card.md`，要点写死如下，任何 Agent 不得临场换音色：
+用户试听后拍板：**地球人用 Aria 原声，外星人用原来 Nova 中位 189Hz**。完整资产卡、复刻路线、声调锚句与 QC 见 `references/voice-card.md`，要点写死如下，任何 Agent 不得临场换音色：
 
 1. **地球人女主 = edge-tts Aria 原声**（2026-12-24 Eric 定）：`en-US-AriaNeural`，原声不做变调/DSP；参考样本 `assets/audio/voice/heroine-aria-reference.mp3`。豆包 VV 作废。
 2. **Nova = 原 Nova 女声底座，中位 189Hz**：鲸鱼集分离样本 `~/workspace/alien-commerce/assets/audio/voice/nova-189hz-whale-reference.mp3` 作零样本克隆参考（优先），或普通女声 TTS + DSP 把成句 F0 中位校到 180–198Hz（兜底）；平稳陈述语调，无回声/低通/电子科技处理。**Dacey 原声与 -2/-3.5 半音科技版作废**，仅留调研存档。

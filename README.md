@@ -1,6 +1,8 @@
 # Nova Explains Earth — 外星人科普全资产
 
-> **规则唯一入口：先读根目录 `RULES.md`（P0 写死，2026-12-23），再读 `skill/alien-commerce/RUNBOOK.md` 与四卡（角色/场景/动作/声音）。** 双人均为女性禁男声；身高 Nova=女主×1.12（1.10–1.14）；地球人 edge-tts en-US-AriaNeural 原声（2026-12-24 起）、Nova 原女声 189Hz（180–198）；BGM 组装步才加 Mixkit 候选二 0.35/-16 LUFS；禁烧录「AI生成」只勾平台声明；八步门禁+三确认点+project.json 状态机。冲突时 RULES 优先于本 README 旧清单。
+**Nova v4**　[制作规则](RULES.md) · [操作手册](skill/alien-commerce/RUNBOOK.md) · [各阶段价值评审](skill/alien-commerce/references/editorial-review.md) · [鹅集试行稿](nova-tiktok/ep-goose-cancer/script-v4.md) · [升级依据](reports/nova-workflow-review-2026-12-29.md)
+
+> **规则唯一入口：先读根目录 `RULES.md`（v4，2026-12-29），再读 `skill/alien-commerce/RUNBOOK.md` 与四卡（角色/场景/动作/声音）。** 双人均为女性禁男声；身高 Nova=女主×1.12（1.10–1.14）；地球人 edge-tts en-US-AriaNeural 原声（2026-12-24 起）、Nova 原女声 189Hz（180–198）；BGM 组装步才加 Mixkit 候选二 0.35/-16 LUFS；禁烧录「AI生成」只勾平台声明；八步门禁+三确认点+project.json 状态机。冲突时 RULES 优先于本 README 旧清单。
 
 同步日期：2026-12-23（规则 P0 同步；资产清单仍为 2026-12-17 基线，黑洞/鹅/声音样本等后续增量见各目录）。来源：Muse VM ~/workspace/alien-commerce + ~/workspace/custom-skills/alien-commerce。
 

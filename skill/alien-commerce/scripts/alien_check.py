@@ -90,24 +90,43 @@ def check(text, product=None):
 
 
 
+def dialogue(text):
+    return re.findall(r"""(?im)^[ \t]*(女主|地球人|Heroine|Girl|Nova)\s*[:：][ \t]*["“]?([^\n"”]+)""", text)
+
+
+def spoken_words(line):
+    return len(re.findall(r"[a-zA-Z]+(?:['’][a-zA-Z]+)*|\d+", line))
+
+
 def check_nova(text):
     """Nova science-episode script checks (v3, 2026-12-17): hook/scale/height lock."""
     errors, warnings = [], []
-    head = text[:1200]
-    if not re.search(r"\?|？|为什么|Why", head):
-        errors.append("nova hook: no rhetorical question in opening (question must come before answer)")
-    if not re.search(r"doing it wrong|don't|doesn't|False|不是|假的|搞错", head):
-        warnings.append("nova hook: no negation answer after the question")
-    if not re.search(r"\d", head):
-        warnings.append("nova hook: no number in opening/title area (move a number into Seg1 or title)")
+    # Only spoken lines count. Production notes include dates, heights and questions.
+    lines = dialogue(text)
+    first = lines[0][1] if lines else ""
+    if not re.search(r"\?|？", first):
+        errors.append("nova hook: no rhetorical question in first spoken line")
+    words = spoken_words(first)
+    if words > 3 * 3.1:
+        errors.append(f"opening: {words} words need at least {words / 3.1:.2f}s > 3s")
+    opening = re.split(r"(?im)^\s*Seg\s*2\b", text, 1)[0]
+    answer = " ".join(line for who, line in dialogue(opening)[1:] if who.lower() == "nova")
+    if not re.search(r"\b(no|not|never|wrong|false|actually|but)\b|n['’]t\b|不是|假的|搞错", answer, re.I):
+        warnings.append("review how Nova corrects the misconception")
+    if not re.search(r"\d|\b(one|two|three|four|five|six|seven|eight|nine|ten|hundred|thousand|million)\b", answer, re.I):
+        warnings.append("review spoken numerical evidence in Seg1")
+    if not any(re.search(r"截图|收藏|screenshot|save this", line, re.I) for _, line in lines):
+        errors.append("nova bookmark: missing spoken save cue")
+    if not any(re.search(r"comment your team|评论区", line, re.I) for _, line in lines):
+        warnings.append("review spoken closing invitation")
     if "微观" not in text:
         errors.append("nova scale: no micro-world segment")
     if not re.search(r"宏观|Macro|拉回|pulls back|推镜|pushes in|缩小", text):
         warnings.append("nova scale: no macro<->micro zoom chain markers (Macro/Transition/Micro/Return)")
-    if not re.search(r"截图|Screenshot|save this|收藏", text):
-        errors.append("nova bookmark item: no screenshot/save instruction")
-    if re.search(r"黑块|空白面板|black panel", text):
-        warnings.append("nova overlay: black/blank panel mentioned - use translucent overlay on micro image instead")
+    for line in text.splitlines():
+        if re.search(r"黑块|空白面板|black panel", line, re.I) and not re.search(r"禁|不要|不得|避免|不烧|无黑块", line):
+            warnings.append("nova overlay: review panel instructions")
+            break
     if not re.search(r"1\.12|身高锁定|高出约半个头|nose-to-eye level", text):
         warnings.append("nova height lock: script/plan does not state 1.12 height ratio, Nova taller (add anchor sentence)")
     for line in text.splitlines():
@@ -141,7 +160,7 @@ def main():
         print("WARN " + w)
     for e in errors:
         print("ERROR " + e)
-    print("PASS" if not errors else "FAIL %d errors" % len(errors))
+    print("FAIL %d errors" % len(errors) if errors else ("REVIEW" if warnings else "PASS"))
     sys.exit(1 if errors else 0)
 
 

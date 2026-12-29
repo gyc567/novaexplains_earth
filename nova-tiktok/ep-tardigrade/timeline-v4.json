@@ -1,0 +1,142 @@
+{
+  "duration_s": 66.688,
+  "manifest_duration_s": 66.436,
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "女主",
+      "text": "Nova, can any animal survive open space?",
+      "start_s": 0,
+      "end_s": 2.475,
+      "wps": 2.829
+    },
+    {
+      "id": "L02",
+      "speaker": "Nova",
+      "text": "Earthling, you're doing it wrong. You already have one. Dried tardigrades survived ten days exposed to space vacuum back in 2007.",
+      "start_s": 2.775,
+      "end_s": 10.213,
+      "wps": 2.823
+    },
+    {
+      "id": "L03",
+      "speaker": "Nova",
+      "text": "Screenshot and save this survival chart. Vacuum alone barely hurt them, but unfiltered sunlight killed most of them.",
+      "start_s": 10.513,
+      "end_s": 16.913,
+      "wps": 2.812
+    },
+    {
+      "id": "L04",
+      "speaker": "女主",
+      "text": "So space is not harmless?",
+      "start_s": 17.213,
+      "end_s": 18.962,
+      "wps": 2.858
+    },
+    {
+      "id": "L05",
+      "speaker": "Nova",
+      "text": "Only three survived the harshest ultraviolet group.",
+      "start_s": 19.262,
+      "end_s": 21.801,
+      "wps": 2.757
+    },
+    {
+      "id": "L06",
+      "speaker": "Nova",
+      "text": "As water leaves, they pull in their legs, shrink into a tun, and metabolism nearly stops.",
+      "start_s": 22.101,
+      "end_s": 27.669,
+      "wps": 2.874
+    },
+    {
+      "id": "L07",
+      "speaker": "女主",
+      "text": "Like pressing pause on life?",
+      "start_s": 27.969,
+      "end_s": 29.654,
+      "wps": 2.967
+    },
+    {
+      "id": "L08",
+      "speaker": "Nova",
+      "text": "Almost. Add water, and the pause can end.",
+      "start_s": 29.954,
+      "end_s": 32.855,
+      "wps": 2.757
+    },
+    {
+      "id": "L09",
+      "speaker": "Nova",
+      "text": "One Antarctic species revived after thirty point five years frozen at minus twenty degrees Celsius, then reproduced.",
+      "start_s": 33.155,
+      "end_s": 39.193,
+      "wps": 2.816
+    },
+    {
+      "id": "L10",
+      "speaker": "女主",
+      "text": "Thirty years, then babies?",
+      "start_s": 39.493,
+      "end_s": 40.922,
+      "wps": 2.799
+    },
+    {
+      "id": "L11",
+      "speaker": "Nova",
+      "text": "Recovery took weeks, suggesting real damage needed repair.",
+      "start_s": 41.222,
+      "end_s": 44.081,
+      "wps": 2.799
+    },
+    {
+      "id": "L12",
+      "speaker": "Nova",
+      "text": "One species also carries Dsup, a protein that associates with DNA and reduced X-ray damage in cultured human cells.",
+      "start_s": 44.381,
+      "end_s": 51.335,
+      "wps": 2.876
+    },
+    {
+      "id": "L13",
+      "speaker": "女主",
+      "text": "So they wear DNA armor?",
+      "start_s": 51.635,
+      "end_s": 53.342,
+      "wps": 2.93
+    },
+    {
+      "id": "L14",
+      "speaker": "Nova",
+      "text": "Partly. Shutdown first, armor second.",
+      "start_s": 53.642,
+      "end_s": 55.551,
+      "wps": 2.619
+    },
+    {
+      "id": "L15",
+      "speaker": "Nova",
+      "text": "So save the chart: dried, paused, shielded, revived. Not invincible, just brilliantly shut down.",
+      "start_s": 55.851,
+      "end_s": 61.081,
+      "wps": 2.677
+    },
+    {
+      "id": "L16",
+      "speaker": "女主",
+      "text": "Team Shutdown or Team Armor?",
+      "start_s": 61.381,
+      "end_s": 63.066,
+      "wps": 2.967
+    },
+    {
+      "id": "L17",
+      "speaker": "Nova",
+      "text": "Comment your team. Nova knows. Now you know too.",
+      "start_s": 63.366,
+      "end_s": 66.688,
+      "wps": 2.709
+    }
+  ]
+}

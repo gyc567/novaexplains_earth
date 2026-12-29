@@ -1,33 +1,235 @@
-#!/usr/bin/env python3
-"""Validate project.json locks, state machine, confirmations, QC evidence."""
-import argparse, json, sys
-STATES=["topic","script","voice","firstframe","video","assembly","publish","review","done"]
-LOCKS={"nova_gender":"female","heroine_gender":"female","height_ratio":1.12,"heroine_voice":"en-US-AriaNeural","nova_voice_hz":189,"bgm":"bgm-free-mixkit270.mp3","bgm_volume":0.35,"lufs":-16,"burned_ai_label":False,"platform_ai_declaration":True}
+"""Check completed stages. --next previews one transition; --advance saves it locally."""
+import argparse
+import copy
+import csv
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+import wave
+
+from alien_check import check_nova
+from timeline import measure
+
+STATES = "topic script voice firstframe video assembly publish review done".split()
+TEMPLATE = Path(__file__).resolve().parents[1] / "templates/project.json"
+LOCKS = json.loads(TEMPLATE.read_text())["locks"]
+QUESTIONS = {
+    "topic": "audience_evidence before_after angles choice primary_metric experiment",
+    "script": "blind_review payoff science_limits misreading first_ten_seconds bookmark ending",
+    "voice": "listening visual_change silent_test rough_cut recall",
+    "firstframe": "identity composition motion_space cover",
+    "video": "critical_action continuity exceptions",
+    "assembly": "phone silent audio_only sync title_claims upload_check",
+    "publish": "duplicate_check readback comments",
+    "review": "baseline retention audience_quotes uncertainty next_change",
+}
+FILES = {
+    "topic": [], "script": ["script_file"], "voice": ["mix", "timeline", "storyboard", "rough_cut"],
+    "firstframe": ["frames"], "video": ["shot_qc"], "assembly": ["master"],
+    "publish": [], "review": ["metrics"],
+}
+CONFIRM = {"script": "script", "firstframe": "firstframe", "assembly": "publish"}
+
+
+def filled(value):
+    return isinstance(value, str) and value.strip().lower() not in ("", "-", "todo", "pass", "待填", "待定")
+
+
+def between(x, lo, hi):
+    return type(x) in (float, int) and lo <= x <= hi
+
+
+def qc_errors(p, idx):
+    errors = []
+    qc = p["qc"]
+    heights = qc.get("height_measurements", [])
+    if idx >= STATES.index("video") and not heights:
+        errors.append("missing height measurements")
+    for i, item in enumerate(heights):
+        row = item if isinstance(item, dict) else {"ratio": item}
+        frame = row.get("frame", str(i))
+        ratio = row.get("ratio")
+        if ratio is None and filled(row.get("note")):
+            continue
+        if not between(ratio, 1.10, 1.14):
+            if p.get("workflow_version") != 4:
+                legacy = p.get("evidence", {}).get("height_waiver", "")
+                if f"{frame}={ratio}" in legacy and "accepted" in legacy:
+                    continue
+            waiver = qc.get("height_waivers", {}).get(frame, {})
+            if not (between(ratio, .01, 10) and waiver.get("ratio") == ratio and filled(waiver.get("approval"))):
+                errors.append(f"height {frame}={ratio} outside 1.10–1.14 or missing; check specific approval")
+    hz = qc.get("nova_f0_hz")
+    rates = qc.get("speech_rate_wps", [])
+    if (idx >= 3 or hz is not None) and not between(hz, 180, 198):
+        errors.append("missing or invalid Nova F0")
+    if idx >= 3 and not rates:
+        errors.append("missing measured speech rates")
+    for i, rate in enumerate(rates, 1):
+        if not between(rate, 2.6, 3.1):
+            errors.append(f"L{i:02} speech rate {rate} outside 2.6–3.1")
+    for key in ("black_block", "watermark", "subtitle_overflow"):
+        if qc.get(key) is True or (idx >= 6 and qc.get(key) is not False):
+            errors.append(f"{key} present or unchecked")
+    return errors
+
+
 def check(p):
-    e=[]
-    if p.get("state") not in STATES+["blocked"]: e.append(f"bad state {p.get('state')}")
-    if p.get("state")=="blocked" and not p.get("blocked_reason"): e.append("blocked without reason")
-    locks=p.get("locks",{})
-    for k,v in LOCKS.items():
-        if locks.get(k)!=v: e.append(f"lock {k}={locks.get(k)!r} != {v!r}")
-    idx=STATES.index(p["state"]) if p.get("state") in STATES else -1
-    conf=p.get("confirmations",{})
-    if idx>=STATES.index("firstframe") and not conf.get("script"): e.append("script not confirmed")
-    if idx>=STATES.index("video") and not conf.get("firstframe"): e.append("firstframe not confirmed")
-    if idx>=STATES.index("publish") and not conf.get("publish"): e.append("publish not confirmed (no auto-publish)")
-    qc=p.get("qc",{})
-    for m in qc.get("height_measurements",[]):
-        if not (1.10<=m<=1.14): e.append(f"height {m} outside 1.10-1.14")
-    if qc.get("nova_f0_hz") is not None and not (180<=qc["nova_f0_hz"]<=198): e.append("nova F0 outside 180-198Hz")
-    for r in qc.get("speech_rate_wps",[]):
-        if not (2.6<=r<=3.1): e.append(f"speech rate {r} outside 2.6-3.1 wps")
-    if idx>=STATES.index("assembly"):
-        if qc.get("black_block"): e.append("black block present")
-        if qc.get("watermark"): e.append("watermark present")
-        if qc.get("subtitle_overflow"): e.append("subtitle overflow")
-    if idx>=STATES.index("review") and not p.get("publish",{}).get("url"): e.append("published without URL evidence")
-    return e
-if __name__=="__main__":
-    ap=argparse.ArgumentParser(); ap.add_argument("file"); a=ap.parse_args()
-    p=json.load(open(a.file,encoding="utf-8")); errs=check(p)
-    [print("ERROR "+x) for x in errs]; print("PASS" if not errs else f"FAIL {len(errs)} errors"); sys.exit(1 if errs else 0)
+    errors = []
+    state = p.get("state")
+    if state == "blocked":
+        if not filled(p.get("blocked_reason")):
+            errors.append("blocked without reason")
+        state = p.get("blocked_from")
+    if state not in STATES:
+        return ["invalid state or blocked_from"]
+    idx = STATES.index(state)
+    for key, expected in LOCKS.items():
+        actual = p["locks"].get(key)
+        if key == "heroine_voice" and p.get("workflow_version") != 4:
+            actual = str(actual).removeprefix("edge-tts ").split(" (")[0]
+        if actual != expected:
+            errors.append(f"lock {key} differs from template")
+    if idx and p.get("workflow_version") == 4:
+        for key in ("episode", "title"):
+            if not filled(p.get(key)):
+                errors.append(f"missing {key}")
+    if p.get("heroine_profile", "v4") not in ("v4", "next"):
+        errors.append("unknown heroine profile")
+    errors.extend(qc_errors(p, idx))
+    for stage in STATES[:idx]:
+        if stage in CONFIRM and p["confirmations"].get(CONFIRM[stage]) is not True:
+            errors.append(f"{CONFIRM[stage]} not confirmed")
+        evidence = p.get("evidence", {})
+        legacy_frames = stage == "firstframe" and p.get("workflow_version") != 4 and evidence.get("firstframes")
+        if not legacy_frames and not filled(evidence.get(stage)):
+            errors.append(f"missing evidence.{stage}")
+        if p.get("workflow_version") == 4:
+            fields = p["reviews"].get(stage, {})
+            missing = [k for k in QUESTIONS[stage].split() if not filled(fields.get(k))]
+            if missing:
+                errors.append(f"reviews.{stage} missing " + ", ".join(missing))
+    if p.get("workflow_version") == 4:
+        if not p["platforms"] or not set(p["platforms"]) <= {"tiktok", "douyin"}:
+            errors.append("invalid platforms")
+        for platform in p["platforms"]:
+            receipt = p["publish"].get(platform, {})
+            if idx >= 7:
+                status = receipt.get("status")
+                if status not in ("pending", "live") or not filled(receipt.get("url" if status == "live" else "record")):
+                    errors.append(f"{platform}: missing URL or pending receipt")
+                if receipt.get("ai_declared") is not True or not filled(receipt.get("comment_status")):
+                    errors.append(f"{platform}: check AI declaration and comments")
+                if idx == 8 and status != "live":
+                    errors.append(f"{platform}: still pending")
+    elif idx >= 7 and not p["publish"].get("url"):
+        errors.append("missing publish URL")
+    return errors
+
+
+def fingerprint(path):
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for block in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def files_for(p, stage, root):
+    roles = FILES[stage].copy()
+    if stage == "assembly":
+        for platform in p["platforms"]:
+            roles.extend(platform + "_" + role for role in ("upload", "cover", "copy"))
+    files = {}
+    for key in roles:
+        name = p["script_file"] if key == "script_file" else p["artifacts"].get(key)
+        if not filled(name):
+            raise ValueError(f"missing artifact {key}")
+        path = (root / name).resolve()
+        if not path.is_relative_to(root.resolve()) or not path.is_file() or not path.stat().st_size:
+            raise ValueError(f"invalid artifact {key}: {name}")
+        if key.endswith("_upload") and path.stat().st_size > 14 * 1024**2:
+            raise ValueError(f"{key} >14 MiB")
+        files[key] = path
+    return files
+
+
+def validate_files(p, root, completing=None):
+    errors = []
+    for stage in STATES[:STATES.index(p["state"])]:
+        files = files_for(p, stage, root)
+        digests = {k: fingerprint(v) for k, v in files.items()}
+        if stage == "script":
+            digests["heroine_profile"] = p["heroine_profile"]
+            issues, warnings = check_nova(files["script_file"].read_text())
+            if warnings and not filled(p["reviews"]["script"].get("warning_review")):
+                errors.append("record warning_review: " + " / ".join(warnings))
+            errors.extend(issues)
+        if stage == "review":
+            with files["metrics"].open(encoding="utf-8-sig", newline="") as f:
+                rows = list(csv.DictReader(f))
+            for platform in p["platforms"]:
+                if not any(row.get("集名") == p["episode"] and row.get("平台") == platform
+                           and row.get("观察窗口") == "24h" and filled(row.get("数据出处"))
+                           and filled(row.get("主指标")) and filled(row.get("下次只改一项"))
+                           for row in rows):
+                    errors.append(f"{platform}: missing 24h review or provenance")
+        if stage == "voice":
+            data = measure(root / p["script_file"], files["mix"].parent, files["mix"])
+            if data != json.loads(files["timeline"].read_text()):
+                errors.append("timeline stale; rebuild from final voice")
+            rates = [line["wps"] for line in data["lines"]]
+            if rates != p["qc"]["speech_rate_wps"]:
+                errors.append("qc.speech_rate_wps differs from measured timeline")
+            if data["lines"][0]["end_s"] > 3:
+                errors.append("measured opening exceeds 3s")
+        if completing == stage:
+            p["snapshots"][stage] = digests
+        elif p["snapshots"].get(stage) != digests:
+            errors.append(f"{stage} changed or missing snapshot; re-review")
+    return errors
+
+
+def evaluate(p, root, advance=False):
+    candidate = copy.deepcopy(p)
+    state = p["state"]
+    if state == "blocked":
+        return p, ["blocked: " + str(p.get("blocked_reason"))] + check(p)
+    if advance:
+        if p.get("workflow_version") != 4 or state not in QUESTIONS:
+            return p, ["transition requires an active v4 stage"]
+        candidate["state"] = STATES[STATES.index(state) + 1]
+    errors = check(candidate)
+    if not errors and candidate.get("workflow_version") == 4:
+        errors.extend(validate_files(candidate, root, state if advance else None))
+    return candidate, errors
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("file", type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--next", action="store_true")
+    mode.add_argument("--advance", action="store_true")
+    args = parser.parse_args()
+    try:
+        original = args.file.read_text()
+        project = json.loads(original)
+        result, errors = evaluate(project, args.file.parent, args.next or args.advance)
+        if project.get("evidence", {}).get("height_waiver"):
+            print("EXCEPTION", project["evidence"]["height_waiver"])
+        if errors:
+            for issue in errors:
+                print("STOP", issue)
+            raise SystemExit(1)
+        if args.advance:
+            with tempfile.NamedTemporaryFile("w", dir=args.file.parent, delete=False) as tmp:
+                json.dump(result, tmp, ensure_ascii=False, indent=2)
+                tmp.write("\n")
+            if args.file.read_text() != original:
+                raise ValueError("project changed during review")
+            Path(tmp.name).replace(args.file)
+        print("READY" if args.next else "CHECKED", result["state"], "(local records only)")
+    except (wave.Error, OSError, TypeError, KeyError, AttributeError, ValueError, IndexError) as exc:
+        parser.error(str(exc))

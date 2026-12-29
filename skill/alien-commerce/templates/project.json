@@ -29,17 +29,120 @@
     "firstframe": false,
     "publish": false
   },
-  "evidence": {},
+  "evidence": {
+    "topic": "",
+    "script": "",
+    "voice": "",
+    "firstframe": "",
+    "video": "",
+    "assembly": "",
+    "publish": "",
+    "review": ""
+  },
   "qc": {
     "height_measurements": [],
     "nova_f0_hz": null,
     "speech_rate_wps": [],
     "subtitle_overflow": null,
     "black_block": null,
-    "watermark": null
+    "watermark": null,
+    "height_waivers": {}
   },
   "publish": {
-    "url": "",
-    "platform": "tiktok"
-  }
+    "tiktok": {
+      "status": "",
+      "url": "",
+      "record": "",
+      "ai_declared": false,
+      "comment_status": ""
+    },
+    "douyin": {
+      "status": "",
+      "url": "",
+      "record": "",
+      "ai_declared": false,
+      "comment_status": ""
+    }
+  },
+  "workflow_version": 4,
+  "heroine_profile": "v4",
+  "script_file": "script-draft.md",
+  "artifacts": {
+    "mix": "",
+    "timeline": "",
+    "storyboard": "",
+    "rough_cut": "",
+    "frames": "",
+    "shot_qc": "",
+    "master": "",
+    "metrics": "",
+    "tiktok_upload": "",
+    "tiktok_cover": "",
+    "tiktok_copy": "",
+    "douyin_upload": "",
+    "douyin_cover": "",
+    "douyin_copy": ""
+  },
+  "snapshots": {},
+  "reviews": {
+    "topic": {
+      "audience_evidence": "",
+      "before_after": "",
+      "angles": "",
+      "choice": "",
+      "primary_metric": "",
+      "experiment": ""
+    },
+    "script": {
+      "blind_review": "",
+      "payoff": "",
+      "science_limits": "",
+      "misreading": "",
+      "first_ten_seconds": "",
+      "bookmark": "",
+      "ending": ""
+    },
+    "voice": {
+      "listening": "",
+      "visual_change": "",
+      "silent_test": "",
+      "rough_cut": "",
+      "recall": ""
+    },
+    "firstframe": {
+      "identity": "",
+      "composition": "",
+      "motion_space": "",
+      "cover": ""
+    },
+    "video": {
+      "critical_action": "",
+      "continuity": "",
+      "exceptions": ""
+    },
+    "assembly": {
+      "phone": "",
+      "silent": "",
+      "audio_only": "",
+      "sync": "",
+      "title_claims": "",
+      "upload_check": ""
+    },
+    "publish": {
+      "duplicate_check": "",
+      "readback": "",
+      "comments": ""
+    },
+    "review": {
+      "baseline": "",
+      "retention": "",
+      "audience_quotes": "",
+      "uncertainty": "",
+      "next_change": ""
+    }
+  },
+  "platforms": [
+    "tiktok",
+    "douyin"
+  ]
 }

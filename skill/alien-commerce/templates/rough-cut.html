@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nova · 分镜试映</title>
+<style>
+body{background:#101719;color:#eaf5ee;text-align:center;font:16px system-ui}
+main{margin:auto;width:min(96vw,42vh);aspect-ratio:9/16;position:relative;background:#090c0d}
+img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#card{inset:10% 3%;width:94%;height:62%;opacity:.9}
+p{position:absolute;bottom:8%;padding:2%;font-size:min(4.7vw,2.2vh);text-shadow:0 1px 4px #000;background:#111a;margin:0;width:96%}
+audio{width:min(96vw,440px);display:block;margin:10px auto}
+button{color:inherit;background:#203336;border:1px solid #508382;padding:8px;border-radius:6px}
+button[aria-pressed=true]{color:#152524;background:#acf2cf}
+</style>
+<header>Nova · 分镜试映　<output></output></header>
+<main><img id="frame" alt=""><img id="card" hidden alt=""><p></p></main>
+<audio controls src="__MIX__"></audio>
+<button>正常播放</button> <button>静音看动作</button> <button>只听对白</button>
+<script>
+const board=__BOARD__;
+const get=s=>document.querySelector(s), player=get("audio"), buttons=document.querySelectorAll("button");
+let mode=0, lastShot, lastLine;
+function refresh(){
+  const t=player.currentTime;
+  const shot=board.shots.filter(s=>s.start_s<=t).pop();
+  const line=board.lines.find(l=>l.start_s<=t && t<l.end_s);
+  if(shot!==lastShot){
+    get("#frame").src=board.assets[shot.frame];
+    if(shot.overlay)get("#card").src=board.assets[shot.overlay];
+    lastShot=shot;
+  }
+  if(line!==lastLine){get("p").textContent=line?.text||"";lastLine=line}
+  get("#card").hidden=mode!==0||!shot.overlay;
+  get("p").hidden=mode!==0||!line;
+  get("output").textContent=t.toFixed(2)+" s";
+}
+function choose(i){
+  mode=i;player.muted=i===1;get("main").style.visibility=i===2?"hidden":"visible";
+  buttons.forEach((b,k)=>b.setAttribute("aria-pressed",String(k===i)));refresh();
+}
+buttons.forEach((b,i)=>b.onclick=()=>choose(i));
+player.addEventListener("seeked",refresh);
+player.addEventListener("timeupdate",refresh);
+choose(0);
+</script></html>

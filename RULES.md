@@ -1,15 +1,15 @@
-# RULES — Nova 项目规则唯一入口（P0 写死，2026-12-23 同步；2026-12-24 增补中英主次、TikTok 英文版、封面样式）
+# RULES — Nova 项目规则唯一入口（v4 · 2026-12-29）
 
-> 本文件与 `skill/alien-commerce/RUNBOOK.md` 同源。任何 Agent 在本项目（/Users/jie/code/novaexplains_earth/）做 Nova 科普/外星人带货视频，**先读本文件**，再读 `skill/alien-commerce/references/` 下角色卡/场景卡/动作卡/声音卡。冲突时：用户当次指令 > 本 RULES/RUNBOOK > SKILL.md 旧章节 > 旧集 README/续跑包。不得临场换性别、换音色、换身高、换 BGM、加烧录标注。
+> 制作要求以本文件为准。先读 [v4 操作手册](skill/alien-commerce/RUNBOOK.md) 和 [阶段评审表](skill/alien-commerce/references/editorial-review.md)。任何 Agent 在本项目（/Users/jie/code/novaexplains_earth/）做 Nova 科普/外星人带货视频，**先读本文件**，再读 `skill/alien-commerce/references/` 下角色卡/场景卡/动作卡/声音卡。冲突时：用户当次指令 > 本 RULES > RUNBOOK > SKILL.md 旧章节 > 旧集 README/续跑包。不得临场换性别、换音色、换身高、换 BGM、加烧录标注。
 > 豆包语音 key 在 Muse 安全存储（Secure Vault / custom.volcengine-speech 连接器），不在本项目文件里，禁止明文写入。
 
-## 写死常量（机器校验，改须用户拍板+改校验器）
+## 写死常量（工具只核对部分字段，画面、事实和授权需要人工验收）
 
 | 项 | 写死值 |
 |---|---|
 | 角色 | Nova=成年女性外星人；地球人=成年亚洲女性。禁止男性角色/男声 |
 | 身高 | Nova=女主×1.12，容差 1.10–1.14，Nova 更高约半头；0.90 作废 |
-| 参考顺序 | ①标尺图 nova-heroine-height-scale-1.12.webp ②alien-three-view.webp ③heroine-v4-three-view.webp ④本段首帧 |
+| 参考顺序 | ①标尺图 nova-heroine-height-scale-1.12.webp ②alien-three-view.webp ③本集确认的女主图（默认 heroine-v4-three-view.webp，next 用 heroine-next-topic-three-view.png） ④本段首帧 |
 | 地球人声 | edge-tts `en-US-AriaNeural` 原声，不变调。2026-12-24 Eric 定：以后人类女主都用猫糖尿病成片里的 Aria，不再用豆包 VV。参考样本 `assets/audio/voice/heroine-aria-reference.mp3` |
 | Nova 声 | 原女声底座中位 189Hz，容差 180–198Hz；禁 Dacey/-2/-3.5 半音/回声电子音 |
 | 语速 | 英文 2.6–3.1 词/秒逐句实测；中文 ≤4.2 字/秒 |
@@ -22,26 +22,29 @@
 | 站队结尾 | 结尾二选一站队提问（Team X or Team Y?）+Comment your team+置顶评论草稿；纯知识陈述收尾不合格 |
 | 中英主次 | 题目和字幕以英文为主，中文为辅：英文要更大、更醒目，英文在上、中文在下。适用于画面标题（前 3.5s 顶部标题）和烧录字幕。字幕：英文 46、中文 32（PlayRes 720×1280）；双语标题：英文标题行大于中文标题行（TitleEN 56 / TitleZH 36）。旧「英34/中42」作废（2026-12-24 Eric 定） |
 | TikTok 英文版 | 英文版发布到 TikTok 时，标题和封面都只显示英文，不要显示中文：发布标题、画面标题、封面标题和封面系列行都只能是英文；系列行改成英文（如 "—Science facts—"）或去掉，不得保留「—冷知识科普—」（2026-12-24 Eric 定） |
+| 双平台发布 | TikTok 英文封面 `cover-en.jpg`+英文文案；抖音中文封面 `cover-zh.jpg`+中文文案；不得互换混用。细则 `skill/alien-commerce/references/publish-sop.md`（2026-12-24 写死） |
 
-## 八步门禁（每步过 gate_check 才进下一步）
+## 八步制作与评审
 
-1. **定题**：三锁（人群×场景×悖论/痛点）+三筛≥11；Nova 只地球/宇宙冷门奇观，非 AI 题材。
-2. **文案**：反问0-3s→否定3-7s→数字7-10s；四门禁；事实逐句标源；先选科学外壳（排名/数字对比/What-if/争议裁决）并在脚本声明，封面大字问句与站队结尾写进脚本（2026-12-23 用户定，TK调研：holaahuman双人排名165K/crampfire警告特写260K，纯悖论需排名/提问外壳）；`alien_check.py --nova` PASS。注意：该校验器目前**不检查**封面大字问句和站队结尾（也不查科学外壳），这三项须人工逐项核对并写进 evidence。台词里说「截图保存这张表」时，脚本要写明对照表由组装步叠加（时间段），不能指望生成段自带。
-3. **声音/白模**：Aria+189Hz 干声先行，逐句语速实测；逐秒分镜（前10s逐秒）。
-4. **首帧**：先4后2；三卡拼装提示词；逐张量身高1.10-1.14、查脸/服装/性别；用户确认。
-5. **视频**：逐段生成（钩子/缩放/收尾优先真生成，微观可静帧推镜试点须用户定）；逐段抽中帧比首帧+量身高+量F0，超差只重抽该段≤1次自动；仍超差或动作没做到（如没缩小、没走进嘴里）要如实报给 Eric 等他决定，不写成合格；Eric 说直接用现有段后，不再重抽。
-6. **组装**：字幕模板 `templates/subtitle-template.ass`（英文46在上/中文32在下，英文更大更醒目；双语标题英文 TitleEN 56 在上、中文 TitleZH 36 在下；中文16字断行、标题前3.5s、无AILabel）；题目和字幕以英文为主、中文为辅；字幕按口语句逐句切换，每句字幕的起止对齐该句实际说话时间，不按 10s 一段整块显示；字幕不遮人物身体（尤其下半身），抽帧核对；口型逐句核对：干声与口型偏差逐句列表，偏差大的句子只有在不与相邻句重叠时才可挪动，会重叠就保留原样并如实报告偏差，不隐藏；收藏表半透明；BGM 按上表；抽帧查溢出/黑块/水印。Mac 上 ffmpeg 若报缺 libx265.215.dylib，改在 box 上用 ffmpeg 组装。
-7. **发布**：防重复查 project.json；勾平台AI声明；删文案文件名尾；上传版≤14MB（草稿原片不算，须另压并核对大小）；封面选人物头顶上方有留白的双人帧，按鲸鱼封面样式叠白色毛笔大字问句+浅蓝系列行，封面先给 Eric 看；结尾站队提问、发后置顶站队评论；英文版发 TikTok 时标题和封面都只显示英文（封面标题和系列行也只能是英文）；用户确认后发，回报完整URL。「提交到 Mac 目录」只是把文件放到磁盘，不等于 git commit/push；commit/push 只在 Eric 明确要求时做。
-8. **复盘**：24h 播放/评论数/收藏率/完播/关注（带货加点击成交退货）写回 topic-bank 与 project.json；验收线新集24h播放>1,000或评论≥3算钩子成立，连续3集<300改封面/首句不改角色。每集复盘问题和对应的流程改动，写进 references/failure-modes.md 或单独的复盘文件并从这里链接。
+每步先做内容评审，再核实技术交付。按 [阶段评审表](skill/alien-commerce/references/editorial-review.md) 填写 project.json。未解决的事实错误、关键动作缺失、版本变动均须退回对应环节。模型意见标预审，真实观众、平台数据与人工授权分别记录。原三确认点不变。
+
+1. **定题**：先列 3–5 种不同问题，选一个问题、一个解释、一句可转述的结论和一个主指标。保留淘汰理由。三锁（人群×场景×悖论/痛点）+三筛≥11；Nova 只地球/宇宙冷门奇观，非 AI 题材。
+2. **文案**：首问0–3s→回应误解3–7s→证据7–10s，不硬塞口头禅。先做盲读、来源与推论复核、误读检查；四门禁；事实逐句标源；先选科学外壳（排名/数字对比/What-if/争议裁决）并在脚本声明，封面大字问句与站队结尾写进脚本（2026-12-23 用户定，TK调研：holaahuman双人排名165K/crampfire警告特写260K，纯悖论需排名/提问外壳）；`alien_check.py --nova` 无错误，警告逐项修正或记录误报依据。封面问句、站队含义和科学外壳由编辑核对。台词里说「截图保存这张表」时，脚本要写明对照表由组装步叠加（时间段），不能指望生成段自带。
+3. **声音/白模**：Aria+189Hz 干声先行，逐句语速实测；从当前逐句 WAV 重建时间轴。前10s逐秒，其后每2–3秒一拍。先用占位草图、临时字幕、收藏图和干声剪动态白模，静音验动作、只听验逻辑、手机验复述。正式首帧替换草图后复看。
+4. **首帧**：先4后2，核对起止状态、封面空间和动作路径；三卡拼装提示词；逐张量身高1.10-1.14、查脸/服装/性别；用户确认。
+5. **视频**：先试最难替代的镜头，逐段留首中尾与回放结论。逐段生成（钩子/缩放/收尾优先真生成，微观可静帧推镜试点须用户定）；逐段抽中帧比首帧+量身高+量F0，超差只重抽该段≤1次自动；仍超差或动作没做到（如没缩小、没走进嘴里）要如实报给 Eric 等他决定，不写成合格；Eric 说直接用现有段后，不再重抽。
+6. **组装**：实际上传版须通过手机正常播放、静音、只听三遍复核，核对封面、片头、首问、结论和发布文案的主张范围。字幕模板 `skill/alien-commerce/templates/subtitle-template.ass`（英文46在上/中文32在下，英文更大更醒目；双语标题英文 TitleEN 56 在上、中文 TitleZH 36 在下；中文16字断行、标题前3.5s、无AILabel）；题目和字幕以英文为主、中文为辅；字幕按口语句逐句切换，每句字幕的起止对齐该句实际说话时间，不按 10s 一段整块显示；字幕不遮人物身体（尤其下半身），抽帧核对；口型逐句核对：干声与口型偏差逐句列表，偏差大的句子只有在不与相邻句重叠时才可挪动，会重叠就保留原样并如实报告偏差，不隐藏；收藏表半透明；BGM 按上表；抽帧查溢出/黑块/水印。Mac 上 ffmpeg 若报缺 libx265.215.dylib，改在 box 上用 ffmpeg 组装。
+7. **发布**：按 `skill/alien-commerce/references/publish-sop.md` 执行——先备 publish/ 四件套（upload≤14MB、cover-en、cover-zh、双文案、双评论）并预复制到 Mac `~/Downloads/nova-publish-<集名>/` 浅目录；防重复双查（project.json+平台作品数/关键词）；先 TikTok（英文封面+英文文案）后抖音（中文封面+中文文案带口径与站队提问）；两边勾平台AI声明、删文案文件名尾、发站队评论（网页端不能置顶/抖音审核中发不了评论时如实记 pending，审核后补发置顶）；封面先给 Eric 看；逐项读回验证（作品数+1、URL/审核状态、封面语言、AI标记），evidence 写回 project.json；用户确认后发，回报完整URL。「提交到 Mac 目录」只是把文件放到磁盘，不等于 git commit/push；commit/push 只在 Eric 明确要求时做。
+8. **复盘**：24h 播放/评论数/收藏率/完播/关注（带货加点击成交退货）写回 topic-bank 与 project.json；分平台看3秒、10秒、关键镜头留存与主指标，建议第7天复看。播放过千或评论三条只作提醒，不证明钩子有效。记录同口径基线、误读原话和下一集只改变的一项。每集复盘问题和对应的流程改动，写进 references/failure-modes.md 或单独的复盘文件并从这里链接。
 
 ## 状态机
 
-每集目录放 `project.json`（模板 templates/project.json）。状态只能顺序推进：
-`topic→script→voice→firstframe→video→assembly→publish→review→done`，任一步可→`blocked`（写 blocked_reason），blocked 只能回原步。生成/发布前先查状态防重复；每步完成写 evidence（文件路径/量测值/校验输出），无 evidence 不许推进。校验：`python3 scripts/gate_check.py <project.json>`。
+每集目录放 `project.json`（模板 skill/alien-commerce/templates/project.json）。状态只能顺序推进：
+`topic→script→voice→firstframe→video→assembly→publish→review→done`，任一步可→`blocked`（写 blocked_reason），blocked 只能回原步。生成/发布前先查状态防重复；每步完成写 evidence（文件路径/量测值/校验输出），无 evidence 不许推进。当前状态表示正在做的阶段。预检下一步用 `python3 skill/alien-commerce/scripts/gate_check.py <project.json> --next`，通过后改用 `--advance`。阻塞与返工按 RUNBOOK 处理。
 
 ## 提示词拼装
 
-禁止手写整段提示词。`python3 scripts/prompt_assemble.py --scene ... --action ... --scale Macro --dialogue ...` 脚本注入角色卡/身高锚/声音锚/风格前缀/禁项，Agent 只填变量，一次只变一个变量。拼装器拒绝男性/男声/Dacey/烧录标注/黑块等违禁变量。
+禁止手写整段提示词。`python3 skill/alien-commerce/scripts/prompt_assemble.py --project <project.json> --scene ... --action ... --scale Macro --dialogue ...` 脚本注入角色卡/身高锚/声音锚/风格前缀/禁项，Agent 只填变量，一次只变一个变量。拼装器拒绝男性/男声/Dacey/烧录标注/黑块等违禁变量。
 
 ## 成本纪律
 
