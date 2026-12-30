@@ -1,0 +1,25 @@
+{
+  "default": "science",
+  "genres": {
+    "science": {
+      "id": "science",
+      "label": "Hard Science Explainer (default)",
+      "require_science_verifiability": true,
+      "min_three_filter_score": 11,
+      "require_micro_scene": true,
+      "require_fictional_disclaimer": false,
+      "forbid_burned_in_ai_label": true
+    },
+    "satire": {
+      "id": "satire",
+      "label": "Comedic / Satirical Entertainment Twist",
+      "require_science_verifiability": false,
+      "min_three_filter_score": 0,
+      "require_micro_scene": false,
+      "require_fictional_disclaimer": true,
+      "forbid_burned_in_ai_label": true,
+      "disclaimer_en": "Fictional content for entertainment only.",
+      "disclaimer_zh": "虚构娱乐内容，请勿当真"
+    }
+  }
+}

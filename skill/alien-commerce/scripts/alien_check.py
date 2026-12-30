@@ -98,30 +98,34 @@ def spoken_words(line):
     return len(re.findall(r"[a-zA-Z]+(?:['’][a-zA-Z]+)*|\d+", line))
 
 
-def check_nova(text):
-    """Nova science-episode script checks (v3, 2026-12-17): hook/scale/height lock."""
+def check_nova(text, genre="science", strict_v4=False, opening_sfx_sec=0.0, total_sec=60.0):
+    """Nova episode script checks (v4): hook/scale/height lock + genre & strict pre-flight checks."""
     errors, warnings = [], []
-    # Only spoken lines count. Production notes include dates, heights and questions.
     lines = dialogue(text)
     first = lines[0][1] if lines else ""
     if not re.search(r"\?|？", first):
         errors.append("nova hook: no rhetorical question in first spoken line")
     words = spoken_words(first)
-    if words > 3 * 3.1:
-        errors.append(f"opening: {words} words need at least {words / 3.1:.2f}s > 3s")
+    max_first_s = max(0.5, 3.0 - float(opening_sfx_sec))
+    if words > max_first_s * 3.1:
+        errors.append(f"opening: {words} words need at least {words / 3.1:.2f}s > {max_first_s:.2f}s" if opening_sfx_sec else f"opening: {words} words need at least {words / 3.1:.2f}s > 3s")
     opening = re.split(r"(?im)^\s*Seg\s*2\b", text, 1)[0]
     answer = " ".join(line for who, line in dialogue(opening)[1:] if who.lower() == "nova")
-    if not re.search(r"\b(no|not|never|wrong|false|actually|but)\b|n['’]t\b|不是|假的|搞错", answer, re.I):
-        warnings.append("review how Nova corrects the misconception")
-    if not re.search(r"\d|\b(one|two|three|four|five|six|seven|eight|nine|ten|hundred|thousand|million)\b", answer, re.I):
-        warnings.append("review spoken numerical evidence in Seg1")
+    if genre != "satire":
+        if not re.search(r"\b(no|not|never|wrong|false|actually|but)\b|n['’]t\b|不是|假的|搞错", answer, re.I):
+            warnings.append("review how Nova corrects the misconception")
+        if not re.search(r"\d|\b(one|two|three|four|five|six|seven|eight|nine|ten|hundred|thousand|million)\b", answer, re.I):
+            warnings.append("review spoken numerical evidence in Seg1")
+    else:
+        if not re.search(r"虚构|娱乐|fictional|entertainment only", text, re.I):
+            errors.append("satire disclaimer: missing fictional entertainment disclaimer")
     if not any(re.search(r"截图|收藏|screenshot|save this", line, re.I) for _, line in lines):
         errors.append("nova bookmark: missing spoken save cue")
     if not any(re.search(r"comment your team|评论区", line, re.I) for _, line in lines):
         warnings.append("review spoken closing invitation")
-    if "微观" not in text:
+    if genre != "satire" and "微观" not in text:
         errors.append("nova scale: no micro-world segment")
-    if not re.search(r"宏观|Macro|拉回|pulls back|推镜|pushes in|缩小", text):
+    if genre != "satire" and not re.search(r"宏观|Macro|拉回|pulls back|推镜|pushes in|缩小", text):
         warnings.append("nova scale: no macro<->micro zoom chain markers (Macro/Transition/Micro/Return)")
     for line in text.splitlines():
         if re.search(r"黑块|空白面板|black panel", line, re.I) and not re.search(r"禁|不要|不得|避免|不烧|无黑块", line):
@@ -135,6 +139,33 @@ def check_nova(text):
         if re.search(r"AI\s*生成标注全程|AI\s*标注全程|画面加\s*AI\s*标识|左上角[^\n]{0,12}AI生成|AILabel", line):
             errors.append("burned-in AI label banned (2026-12-23): " + line.strip()[:80])
             break
+
+    if strict_v4:
+        # 1. Chinese subtitle line length <= 16 chars (including punctuation) and density <= 4.2 chars/s
+        zh_lines = []
+        for lineno, raw in enumerate(text.splitlines(), 1):
+            zm = re.match(r"^[ \t]*(?:中文|中文字幕|ZH)\s*[:：][ \t]*(.+)$", raw)
+            if zm:
+                zh_val = zm.group(1).strip()
+                zh_lines.append((lineno, zh_val))
+                for part in zh_val.split("\\N"):
+                    if len(part.strip()) > 16:
+                        errors.append(f"v4 zh-sub line {lineno}: {len(part.strip())} chars > 16 ({part.strip()})")
+        if zh_lines:
+            zh_chars = sum(len(re.sub(r"[\s，。！？、；：\"“”''…—·,.!?;:\\N]", "", z)) for _, z in zh_lines)
+            density = zh_chars / max(float(total_sec), 1.0)
+            if density > 4.2:
+                errors.append(f"v4 zh-sub density {density:.2f} chars/s > 4.2 chars/s")
+        # 2. Collectible/cheat-sheet first-quarter reveal check (<= 15.25s)
+        cs_times = re.findall(r"(?:速查表|收藏表|cheat\s*sheet)[^\n]{0,40}?(\d+(?:\.\d+)?)\s*[-–—~]\s*(\d+(?:\.\d+)?)\s*[秒s]", text, re.I)
+        cs_times += re.findall(r"(\d+(?:\.\d+)?)\s*[-–—~]\s*(\d+(?:\.\d+)?)\s*[秒s][^\n]{0,40}?(?:速查表|收藏表|cheat\s*sheet)", text, re.I)
+        if cs_times:
+            earliest_end = min(float(b) for _, b in cs_times)
+            earliest_start = min(float(a) for a, _ in cs_times)
+            if earliest_start > 15.25:
+                errors.append(f"v4 cheat-sheet reveal starts at {earliest_start:.2f}s > 15.25s (first quarter)")
+            elif earliest_end > 20.0:
+                warnings.append(f"v4 cheat-sheet first reveal ends at {earliest_end:.2f}s; prefer <= 15.25s")
     return errors, warnings
 
 
@@ -142,11 +173,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("file")
     ap.add_argument("--product", default=None)
-    ap.add_argument("--nova", action="store_true", help="Nova science episode checks (hook/scale/height)")
+    ap.add_argument("--nova", action="store_true", help="Nova episode checks (hook/scale/height)")
+    ap.add_argument("--genre", default="science", choices=["science", "satire"], help="episode genre mode")
+    ap.add_argument("--strict-v4", action="store_true", help="enable v4 pre-flight subtitle & cheat-sheet timing gates")
+    ap.add_argument("--opening-sfx-sec", type=float, default=0.0, help="opening SFX duration before L01")
     args = ap.parse_args()
     text = open(args.file, encoding="utf-8").read()
     if args.nova:
-        errors, warnings = check_nova(text)
+        errors, warnings = check_nova(
+            text, genre=args.genre, strict_v4=args.strict_v4, opening_sfx_sec=args.opening_sfx_sec
+        )
         segs = []
     else:
         errors, warnings, segs = check(text, args.product)

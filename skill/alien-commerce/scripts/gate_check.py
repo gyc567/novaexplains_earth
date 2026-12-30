@@ -9,6 +9,7 @@ import tempfile
 import wave
 
 from alien_check import check_nova
+from profiles import known_genre_ids, known_heroine_ids, known_voice_ids, resolve_voice
 from timeline import measure
 
 STATES = "topic script voice firstframe video assembly publish review done".split()
@@ -40,6 +41,17 @@ def between(x, lo, hi):
     return type(x) in (float, int) and lo <= x <= hi
 
 
+def _expected_locks(p):
+    expected = dict(LOCKS)
+    vp = p.get("voice_profile")
+    if vp and vp in known_voice_ids():
+        v = resolve_voice(vp)
+        expected["heroine_voice"] = v["heroine_voice"]
+        if v.get("nova_native"):
+            expected["nova_voice"] = v["nova_voice"]
+    return expected
+
+
 def qc_errors(p, idx):
     errors = []
     qc = p["qc"]
@@ -60,10 +72,21 @@ def qc_errors(p, idx):
             waiver = qc.get("height_waivers", {}).get(frame, {})
             if not (between(ratio, .01, 10) and waiver.get("ratio") == ratio and filled(waiver.get("approval"))):
                 errors.append(f"height {frame}={ratio} outside 1.10–1.14 or missing; check specific approval")
+
+    vp = p.get("voice_profile")
+    f0_range = (180, 198)
+    if vp and vp in known_voice_ids():
+        v = resolve_voice(vp)
+        f0_range = tuple(v["nova_f0_range"]) if v.get("nova_f0_range") else None
+
     hz = qc.get("nova_f0_hz")
     rates = qc.get("speech_rate_wps", [])
-    if (idx >= 3 or hz is not None) and not between(hz, 180, 198):
-        errors.append("missing or invalid Nova F0")
+    if f0_range is not None:
+        if (idx >= 3 or hz is not None) and not between(hz, f0_range[0], f0_range[1]):
+            errors.append("missing or invalid Nova F0")
+    elif hz is not None and not between(hz, 120, 350):
+        errors.append("invalid native Nova F0")
+
     if idx >= 3 and not rates:
         errors.append("missing measured speech rates")
     for i, rate in enumerate(rates, 1):
@@ -85,7 +108,13 @@ def check(p):
     if state not in STATES:
         return ["invalid state or blocked_from"]
     idx = STATES.index(state)
-    for key, expected in LOCKS.items():
+    vp = p.get("voice_profile")
+    if vp is not None and vp not in known_voice_ids():
+        errors.append("unknown voice profile")
+    genre = p.get("genre")
+    if genre is not None and genre not in known_genre_ids():
+        errors.append("unknown genre")
+    for key, expected in _expected_locks(p).items():
         actual = p["locks"].get(key)
         if key == "heroine_voice" and p.get("workflow_version") != 4:
             actual = str(actual).removeprefix("edge-tts ").split(" (")[0]
@@ -95,7 +124,7 @@ def check(p):
         for key in ("episode", "title"):
             if not filled(p.get(key)):
                 errors.append(f"missing {key}")
-    if p.get("heroine_profile", "v4") not in ("v4", "next"):
+    if p.get("heroine_profile", "v4") not in known_heroine_ids():
         errors.append("unknown heroine profile")
     errors.extend(qc_errors(p, idx))
     for stage in STATES[:idx]:
@@ -162,7 +191,11 @@ def validate_files(p, root, completing=None):
         digests = {k: fingerprint(v) for k, v in files.items()}
         if stage == "script":
             digests["heroine_profile"] = p["heroine_profile"]
-            issues, warnings = check_nova(files["script_file"].read_text())
+            if p.get("voice_profile"):
+                digests["voice_profile"] = p["voice_profile"]
+            if p.get("genre"):
+                digests["genre"] = p["genre"]
+            issues, warnings = check_nova(files["script_file"].read_text(), genre=p.get("genre", "science"))
             if warnings and not filled(p["reviews"]["script"].get("warning_review")):
                 errors.append("record warning_review: " + " / ".join(warnings))
             errors.extend(issues)

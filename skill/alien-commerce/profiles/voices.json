@@ -1,0 +1,73 @@
+{
+  "default": "nova-hollie-emma",
+  "profiles": {
+    "nova-hollie-emma": {
+      "id": "nova-hollie-emma",
+      "label": "Nova A (Hollie UK) + Heroine 1 (Emma US) — Native Zero Pitch-Shift",
+      "nova_voice": "en-GB-HollieNeural",
+      "heroine_voice": "en-US-EmmaMultilingualNeural",
+      "nova_native": true,
+      "nova_pitch_shift": false,
+      "nova_f0_range": null,
+      "nova_prompt_desc": "Nova speaks in a calm, crisp British adult female voice, steady declarative tone, no echo, no robotic effect.",
+      "heroine_prompt_desc": "The Earth woman speaks in a natural, conversational American adult female voice with upward questioning intonation."
+    },
+    "nova-jenny-aria": {
+      "id": "nova-jenny-aria",
+      "label": "Legacy Nova (Jenny 189Hz) + Heroine (Aria US)",
+      "nova_voice": "en-US-JennyNeural",
+      "heroine_voice": "en-US-AriaNeural",
+      "nova_native": false,
+      "nova_pitch_shift": true,
+      "nova_target_f0_hz": 189,
+      "nova_f0_range": [
+        180,
+        198
+      ],
+      "nova_prompt_desc": "Nova speaks in a calm adult female voice, steady declarative tone, medium-low pitch around 189 Hz, no echo, no robotic effect.",
+      "heroine_prompt_desc": "The Earth woman speaks in a brighter Asian female voice with upward questioning intonation."
+    }
+  },
+  "audition_pool": {
+    "nova": [
+      {
+        "id": "nova-a-hollie",
+        "label": "Nova A (UK calm)",
+        "voice": "en-GB-HollieNeural",
+        "sample_text": "Earthling, you're following an old myth. One quick hand wash with mild soap won't strip seasoned cast iron."
+      },
+      {
+        "id": "nova-b-molly",
+        "label": "Nova B (NZ steady)",
+        "voice": "en-NZ-MollyNeural",
+        "sample_text": "Earthling, you're following an old myth. One quick hand wash with mild soap won't strip seasoned cast iron."
+      },
+      {
+        "id": "nova-c-natasha",
+        "label": "Nova C (AU crisp)",
+        "voice": "en-AU-NatashaNeural",
+        "sample_text": "Earthling, you're following an old myth. One quick hand wash with mild soap won't strip seasoned cast iron."
+      }
+    ],
+    "heroine": [
+      {
+        "id": "heroine-1-emma",
+        "label": "Heroine 1 (US natural)",
+        "voice": "en-US-EmmaMultilingualNeural",
+        "sample_text": "Wait, dish soap ruins cast iron? Then why did my grandma never use soap?"
+      },
+      {
+        "id": "heroine-2-michelle",
+        "label": "Heroine 2 (US mature)",
+        "voice": "en-US-MichelleNeural",
+        "sample_text": "Wait, dish soap ruins cast iron? Then why did my grandma never use soap?"
+      },
+      {
+        "id": "heroine-3-ava",
+        "label": "Heroine 3 (US warm)",
+        "voice": "en-US-AvaMultilingualNeural",
+        "sample_text": "Wait, dish soap ruins cast iron? Then why did my grandma never use soap?"
+      }
+    ]
+  }
+}

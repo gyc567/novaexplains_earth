@@ -198,78 +198,26 @@ Mixkit 候选二 `bgm-free-mixkit270.mp3`，音量 0.35，淡入 0.5s、58s 起�
 - 三视图是两张独立图、没有共同标尺，锁不住相对身高。**双人同框身高标尺图已按 1.12 重做锁定（2026-12-17 用户更正）**：`~/workspace/alien-commerce/assets/characters/nova-heroine-height-scale-1.12.webp`（干净版，生成参考用；量测女主 1310px、Nova 1467px，比值 **1.120**，Nova 高出约半个头、同地面线），标注版 `nova-heroine-height-scale-1.12-annotated.webp`（1.00/1.12 虚线，仅 QC 对照不作生成参考）。旧 0.90 标尺图已改名 `nova-heroine-height-scale-0.90-DEPRECATED.webp` 作废，禁止作参考。每段参考图固定顺序：①双人标尺图（干净版）②Nova 三视图 `assets/characters/alien-three-view.webp` ③女主三视图 `assets/characters/heroine-v4-three-view.webp` ④本段首帧，顺序与文件路径写进项目记录，不临场换序。
 - 每段首帧与视频提示词强制带身高锚句（删外貌描写不等于删相对身高）：
   - EN: `Nova is noticeably taller than the woman: Nova's height is 1.12x hers, about half a head taller, the top of the woman's head reaches Nova's nose-to-eye level. Same ground plane, keep this height difference in every shot.`
-  - 中文：`Nova 明显比女主高，身高为女主的 1.12 倍，高出约半个头，女主头顶约到 Nova 鼻梁—眼睛高度；两人同一地面平面，全程保持此身高差。`
-- QC 量测：首帧 6 张 + 每段成片中帧逐张量。只在两人同一地面平面、全身或四分之三身可见时量头顶→脚底像素高（举手不计），比值须在 1.10–1.14；特写/前景遮挡帧改查女主头顶相对 Nova 鼻梁—眼线的位置，Nova 必须更高、不得被女主反超或等高。超差 → 只重抽该帧/该段（上限 1 次自动重抽，仍超差报用户），不许用「角色零漂移」一句话带过身高项。
 
-### 2. 钩子规范：反问先行 + 否定回答 + 数字（牛集验证版）
+## Nova v4 确定性工具链与注册表（2026-12-30 升级）
 
-四集对比：鲸鱼/恐龙/大猩猩都是 Nova 先否定、女主再复读式发问（"Dinosaurs got cancer?"），问题没有悬念；牛集按用户要求改女主反问开场（"Cows eat grass. Why do they grow such strong muscle?"）后 Nova 否定回答，是四集里最顺的钩子，定为标准式：
+新集制作**禁止手写一次性 `.py` 临时脚本**；统一使用 `profiles/` 注册表与 `scripts/` 标准 CLI：
 
-- **0–3s 女主反问**：替观众问出悖论（吃草为什么长肌肉/不会胖吗/癌症是现代病吗），问句必须在答案之前，不许先揭晓再问。
-- **3–7s Nova 否定回答**：固定品牌句 `Earthling, you're doing it wrong.` + 一句推翻前提（They don't build muscle from grass. They farm microbes, then eat them.）。
-- **7–10s 数字或机制预告**：钩子段内或标题里必须有数字（67%/76 million/12–18%），与收藏四门禁②合并查；牛集 Seg1 无数字是已知短板，靠标题+Seg2 流程图补，今后尽量前移。
-- 固定开场瘦身：`I'm Nova. Let me show you.` 不再每集全念（大猩猩集 Seg1 因此塞到 30 词），只保留否定品牌句；系列识别靠标题/收尾/视觉。
-- 每段结尾留一个小问句或未解点（女主短问），把下一段的观看理由写进台词，不靠剪辑。
+### 1. 注册表（`profiles/`）
+- `profiles/heroines.json`：登记女主档案（`v4` 亚洲成熟、`next` 亚洲甜美、`western-mature` 欧美成熟 v2 + 1.12 标尺图，支持别名 `western-mature-cast-iron`）。`prompt_assemble.py` 与 `gate_check.py` 自动读取，无需打补丁。
+- `profiles/voices.json`：默认声线为 `nova-hollie-emma`（Nova `en-GB-HollieNeural` + 女主 `en-US-EmmaMultilingualNeural`，原生零变调）；旧组合 `nova-jenny-aria`（189Hz + Aria）保留为历史档；另含 `audition_pool` 供试听。
+- `profiles/genres.json`：支持 `science`（默认硬科普，三筛 ≥11）与 `satire`（讽刺反转娱乐集，豁免硬科普验证门禁，强制检查虚构娱乐声明，继续禁烧录 AI 标注）。
 
-### 3. 宏观↔微观缩放规范（栏目招牌，必须拍出「缩放」而非切镜）
-
-- 每集至少一次**完整缩放链**，分镜表逐段标注尺度：`Macro 宏观建立 → Transition 推镜/穿透入口 → Micro 微观世界 → Return 拉回宏观对照`。鲸鱼（海面→细胞城市→DNA→鲸尾）、恐龙（博物馆→腿骨→DNA→草原）成立；大猩猩只有 Seg3 结肠一处微观、Seg2 被表格黑块打断，判为缩放不足，今后不许。
-- 缩放要有同一视觉锚点贯穿（草叶→纤维束→微生物；腿骨表面→骨小梁→肿瘤），提示词写清镜头运动：`camera pushes in through [入口], scale shrinks, both characters shrink together keeping the 1.12 height ratio`；拉回时反向写 `camera pulls back out to the macro scene`。
-- 微观世界里双人相对身高仍是 1.12（Nova 更高），变的是人与微观物体的比例；微观物体要有尺度参照（纤维如巨树、微生物如牛群），避免只有发光颗粒的抽象背景。
-- **收藏物叠加禁大黑块**（2026-12-17 牛集 ff2 用户明确否掉）：首帧不预留空白黑/白面板；收藏表/流程图后期以半透明玻璃拟态叠在微观或主题图上，占屏 ≤65%，背景透出可见，双人缩小在角落指引。牛集终版流程图、ff2 微观全屏为合格样例；大猩猩 Seg2 黑底表、ff6 白框、牛集 ff6 空白框为不合格样例，组装 QC 必须查「无空白框残留」。
-
-### 4. 一致性 QC 清单扩展（逐帧打勾，不许笼统「零漂移」）
-
-首帧确认点与成片 QC 各跑一遍，逐项记录通过/偏差：
-- [ ] 身高比 1.10–1.14（Nova 更高，量测值写进 QC 记录，特写查女主头顶对 Nova 鼻梁—眼线）
-- [ ] 脸/发型/年龄：女主不许变老变脸（恐龙成片 Seg2 女主明显变老是漏检样例）
-- [ ] 服装：Nova 银灰制服、女主米色家居服全集统一；场景换装须在脚本阶段声明，不临场漂移
-- [ ] 动物/主体尺度与在场（鲸鱼 seg5 大象不明显、牛集 ff1 牛偏小为已知偏差类）
-- [ ] 收藏物：半透明叠加、无大黑块/空白框、占屏 ≤65%、大字可截图读清
-- [ ] 字幕无溢出/遮挡（鲸鱼集字幕溢出为漏检样例）、标题前 3.5s、画面无烧录「AI生成」标注（左上角全程标禁止出现，2026-12-23 写死）
-- [ ] 缩放链完整（Macro→Transition→Micro→Return 至少一轮）
-- [ ] 钩子三件套：反问在前、否定回答、数字在 Seg1 或标题
-
-脚本阶段自动查：`python3 scripts/alien_check.py <脚本.md> --nova`（反问/否定/数字/缩放/收藏物/身高锁定六项）。
-
-## 短集无缝循环三匹配（2026-12-17 用户采纳）
-
-适用：≤15 秒短集（仓鼠递纸条 13–15 秒、Nova 短集）。60 秒科普/带货集不硬套。脚本阶段就查，不过不进生成：
-
-1. **首尾帧匹配**：最后一帧回到开场同机位、同主体位置、同亮度（如回到洞口暗帧），重启不跳切。
-2. **音乐小节匹配**：BGM 在小节边界接回开头，循环点不落在乐句中间。
-3. **未完句匹配**：结尾句语法未完、靠开头补全——揭示句拆成尾半句 + 头半句；无片尾卡、无 logo 定格。
-
-验收：导出后连看重启 5 次，只认前两次判断接缝是否可见；接缝明显先改首尾帧/句式，不靠转场遮。完播 >100% 为第三方教程说法（https://slushybros.com/how-to-create-a-looping-youtube-short/ 、https://www.sandeshagrawal.tech/blog/loop-engineering-seamless-endings ），未独立核，汇报时标注口径。
-
-## 方法论融合 v3.1（2026-12-19，源 @0xjackkk TK 10 步法）
-
-来源：贝吉塔Again™ @0xjackkk 2026-12-18 帖 https://x.com/0xjackkk/status/2133823997267812798 （抓取时 24,607 浏览/258 赞/358 收藏，收藏率约 1.45%，单帖快照）。其「每月多赚 5,000 块」「一单赚 50、月卖 100 单」「免费 Muse 替你跑 TK」「500 粉过线挂车」均为**作者自述/口径，未独立核实**，不得当收益承诺或平台规则引用；评论区已指出退货谁接、IP 飘忽致 0 流量、选品与持续发才是卡点。以下只采纳可迁移的方法，不采纳收益话术。
-
-### 采纳并入（补强现有流程）
-
-1. **人群×场景×痛点三锁（补选品筛子）**：带货集定题前先写死一类人到「年龄/身份 × 具体场景 × 一个痛点」粒度（如原文 30 岁宝妈×皮肤干燥），再选品；科普集对应写死「好奇人群 × 生活场景 × 一个悖论问题」。写不出一句三锁，不进脚本。现有选品筛子查「品能不能拍」，三锁查「拍给谁看」，两道都过。
-2. **选品双指标 + 人肉终审（补 topic-bank 打分）**：候选品除三筛外加记历史销量与单笔佣金两列，数据须来自雷达/平台实测并标窗口，禁止让模型凭空报销量佣金；价格带按目标市场定（原文 50–150 元为其口径，美区 TK 换算美元带并核当期），最后用户/人工肉眼终审一道。账要算全：佣金 − 样品/寄样漏斗 − 退货损耗 − 平台费用，只算「单笔×单量」不算回本。
-3. **一品/一题 8 角度脚本库（补一键流水线第 1–2 步）**：一个已验证的品或题，先批量拆 8 个切入角（痛点共鸣/省时技巧/对比测评/谣言拆穿/微观原理/旧方法反派/场景清单/评论区回复）存脚本库，但**只先产 1–2 条测数据**，跑出收藏/点击再扩产其余角度；禁止 8 条同质换皮连发（合规 QC 已有同质化限流警告），每条必须换钩子、换微观世界或换收藏物。
-4. **逐秒分镜表（补首帧方案）**：6 段×10s 之外，脚本确认点附一张逐秒表——第几秒、画面、台词/字幕花字、镜头运动、尺度（Macro/Micro）——至少前 10 秒逐秒写满，其余段按 2–3 秒一格。治「拿着手机/提示词不知道拍啥」，也让身高锚、缩放链、收藏物停留秒数在生成前可查。
-5. **第 1 秒字幕先抛痛点/悖论，不念产品名**（与 v3 反问钩子合并查）：首帧字幕花字 = 女主反问或痛点句，产品名最早 45% 登场段出现；`alien_check.py --nova` 查钩子三件套时一并人工核首秒字幕。
-6. **账号阶段门禁（原则采纳，数字不采纳）**：新号先以科普/干货养信任与完播，再挂车硬推；「500 粉」为作者口径未核实，不写死为规则——挂车前按当期 TikTok Shop 达人/联盟资格与平台 AI 声明勾选、推广披露规则现查现核，资格未确认不挂车。
-7. **指标分层复盘（补 24h 复盘）**：带货集主指标 = 挂车点击与成交（及退货），播放量只作诊断；科普集主指标 = 收藏率、完播、关注转化。复盘节奏可排定时任务「早出选题/脚本库、晚做复盘写回 topic-bank」，但发布仍走三确认点，不自动发布、不让工具代发代登录（IP/账号风险，评论区已有警示）。
-
-### 不采纳（与现有流程冲突，说明理由）
-
-- **15 秒作主格式**：与 60 秒科普骨架（缩放链+收藏物停留+事实标源）冲突；只作衍生切条/无缝循环短集测试，主集保持 49–60 秒。
-- **全程不露脸不用出声、只拍手部**：与 Nova+女主固定 IP、对话钩子、身高一致性体系冲突；手部实拍特写保留为演示段信任锚点，不替代双人出镜。
-- **商家素材二剪作主素材**：仅限商家明确开放授权且留授权证据时作演示补充；主画面仍原创生成+自有实拍，防版权与同质化。
-- **零库存/月入 5,000 收益叙事**：作者自述未核实，且忽略退货、样品、投流与账号风险；本 skill 只记可核账本，不承诺收益。
-- **选品全外包给模型**：模型只做候选与拆解，销量/佣金/价格须实测标源 + 人工终审（见采纳 2）。
-
-
-## 双人声定版 v3.2（2026-12-23 用户定，优先级最高）
-
-用户试听后拍板：**地球人用 Aria 原声，外星人用原来 Nova 中位 189Hz**。完整资产卡、复刻路线、声调锚句与 QC 见 `references/voice-card.md`，要点写死如下，任何 Agent 不得临场换音色：
-
-1. **地球人女主 = edge-tts Aria 原声**（2026-12-24 Eric 定）：`en-US-AriaNeural`，原声不做变调/DSP；参考样本 `assets/audio/voice/heroine-aria-reference.mp3`。豆包 VV 作废。
-2. **Nova = 原 Nova 女声底座，中位 189Hz**：鲸鱼集分离样本 `~/workspace/alien-commerce/assets/audio/voice/nova-189hz-whale-reference.mp3` 作零样本克隆参考（优先），或普通女声 TTS + DSP 把成句 F0 中位校到 180–198Hz（兜底）；平稳陈述语调，无回声/低通/电子科技处理。**Dacey 原声与 -2/-3.5 半音科技版作废**，仅留调研存档。
-3. **语速 2.6–3.1 词/秒（英文）逐句实测**：词数 ÷ TTS 实测时长；过慢调合成语速重跑或缩句，后期 atempo ≤1.10；中文 ≤4.2 字/秒（目标 3.9）。
-4. **配音 QC 组装前打勾**：Aria 音色 ID 核对、Nova F0 量测值记录、双声一耳可分、语速达标、STT 与台词一致；BGM 仍在组装步加（Mixkit 候选二 0.35 / -16 LUFS），干声先行测时长。
+### 2. 标准 CLI 一览（`scripts/`）
+- **建集初始化**：`python3 scripts/episode_init.py --out-dir nova-tiktok --episode ep-xxx --title "..." --heroine western-mature --voice-profile nova-hollie-emma --genre science`
+- **前置剧本校验**：`python3 scripts/alien_check.py script-draft.md --nova --strict-v4 --genre science --opening-sfx-sec 0.5`（校验 0–3s 首问、≤15.25s 速查表亮出、中文 ≤16 字/行与 ≤4.2 字/秒、禁烧录 AI 标注）
+- **声线试听样音**：`python3 scripts/voice_audition.py --out-dir voice/auditions --pair nova-hollie-emma`
+- **全自动配音 + 时间轴 + 白模**：`python3 scripts/voice_studio.py script-draft.md --out-dir voice --voice-profile nova-hollie-emma --opening-sfx-sec 0.5 --gap-sec 0.32 --white-model`（自动调 `--rate` 贴合 2.60–3.10 wps 与 L01 ≤ 3.0s，标准化 -19.6 LUFS，产出 `manifest.json` / `storyboard.md` / `qc-voice.md`）
+- **出图硬质检与留白补边**：
+  - `python3 scripts/image_qc.py check <img.jpg> --mode turnaround|height-ref|firstframe|cover`
+  - `python3 scripts/image_qc.py pad-turnaround <img.jpg> --out <padded.jpg> --scale 0.88`
+- **后期工厂（速查表 / 双平台组装 / 封面）**：
+  - 速查表：`python3 scripts/post_production.py cheat-sheet cheat-spec.json --out-dir assets`（强制英文版零中文、卡片占屏 ≤55%/≤65%）
+  - 双平台组装：`python3 scripts/post_production.py assemble --segments-dir segments --dry-voice voice/dry-voice.wav --manifest voice/manifest.json --bgm bgm.mp3 --out-dir assembly --cheat-en assets/cheat-sheet-en.png --cheat-bi assets/cheat-sheet-bilingual.png`（2-pass -16 LUFS，自动出 TikTok 纯英文 + 抖音双语母版与 ≤14MB 上传版 + 5 张质检帧）
+  - 封面工厂：`python3 scripts/post_production.py covers --bg firstframes/ff6.jpg --out-dir covers --title-en "..." --title-zh "..."`（英文封面零中文，自动生成抖音 3:4 / 4:3 裁切安全框预警图）
+- **发布包打包与安全命令生成**：`python3 scripts/publish_pack.py --script script-draft.md --out-dir publish/package --episode xxx --tiktok-mp4 ... --douyin-mp4 ... --cover-en ... --cover-zh ...`（校验无文件名尾、TikTok 零中文、MP4 ≤14MB、生成 SHA256 清单与 Mac 串行同步 / `HTTP/1.1` 推库命令，不自动 git commit/push）

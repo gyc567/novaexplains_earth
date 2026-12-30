@@ -1,0 +1,37 @@
+{
+  "default": "western-mature",
+  "profiles": {
+    "v4": {
+      "id": "v4",
+      "label": "Asian Mature (v4)",
+      "ref_image": "heroine-v4-three-view.webp",
+      "height_ref": "双人标尺图1.12",
+      "outfit": "beige homewear",
+      "descriptor": "an adult Asian woman in beige homewear",
+      "voice_desc": "a brighter Asian female voice with upward questioning intonation",
+      "aliases": []
+    },
+    "next": {
+      "id": "next",
+      "label": "Asian Sweet (next)",
+      "ref_image": "heroine-next-topic-three-view.png",
+      "height_ref": "双人标尺图1.12",
+      "outfit": "a white ribbed tank top with red straps, navy pleated skirt with a small badge, brown ponytail with yellow bow and bangs",
+      "descriptor": "an adult Asian woman in a white ribbed tank top with red straps, navy pleated skirt with a small badge, brown ponytail with yellow bow and bangs",
+      "voice_desc": "a brighter Asian female voice with upward questioning intonation",
+      "aliases": []
+    },
+    "western-mature": {
+      "id": "western-mature",
+      "label": "Western Mature (early 30s, v2)",
+      "ref_image": "heroine-western-mature-three-view-v2.jpg",
+      "height_ref": "characters/nova-western-mature-height-scale-1.12.jpg",
+      "outfit": "a soft off-white cotton crewneck t-shirt, medium-blue straight-leg jeans, white sneakers, and a delicate gold pendant necklace",
+      "descriptor": "an adult Western woman in her early 30s with shoulder-length warm honey-blonde wavy hair in a soft off-white cotton crewneck t-shirt, medium-blue straight-leg jeans, white sneakers, and a delicate gold pendant necklace",
+      "voice_desc": "a natural American adult female voice with upward questioning intonation",
+      "aliases": [
+        "western-mature-cast-iron"
+      ]
+    }
+  }
+}

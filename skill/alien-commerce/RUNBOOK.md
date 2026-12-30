@@ -52,3 +52,26 @@ python3 "$S/scripts/rough_cut.py" "$E/timeline-new.json" "$E/voice/final.wav" "$
 ```
 
 本地打开 HTML，点播放器播放。正常模式显示临时英文对白与图表，静音隐藏对白和图表，只听隐藏画面。页面内嵌干声与图片，无需外部服务。每次换声音或镜头都生成新文件，artifacts.rough_cut 填对应 HTML。它只供试映节奏、信息量与动作设计，不能验收最终口型、运动连续性或双语排版。
+
+## Nova v4 确定性工具链与注册表（2026-12-30 升级）
+
+新集制作**禁止手写一次性 `.py` 临时脚本**；统一使用 `profiles/` 注册表与 `scripts/` 标准 CLI：
+
+### 1. 注册表（`profiles/`）
+- `profiles/heroines.json`：登记女主档案（`v4` 亚洲成熟、`next` 亚洲甜美、`western-mature` 欧美成熟 v2 + 1.12 标尺图，支持别名 `western-mature-cast-iron`）。`prompt_assemble.py` 与 `gate_check.py` 自动读取，无需打补丁。
+- `profiles/voices.json`：默认声线为 `nova-hollie-emma`（Nova `en-GB-HollieNeural` + 女主 `en-US-EmmaMultilingualNeural`，原生零变调）；旧组合 `nova-jenny-aria`（189Hz + Aria）保留为历史档；另含 `audition_pool` 供试听。
+- `profiles/genres.json`：支持 `science`（默认硬科普，三筛 ≥11）与 `satire`（讽刺反转娱乐集，豁免硬科普验证门禁，强制检查虚构娱乐声明，继续禁烧录 AI 标注）。
+
+### 2. 标准 CLI 一览（`scripts/`）
+- **建集初始化**：`python3 scripts/episode_init.py --out-dir nova-tiktok --episode ep-xxx --title "..." --heroine western-mature --voice-profile nova-hollie-emma --genre science`
+- **前置剧本校验**：`python3 scripts/alien_check.py script-draft.md --nova --strict-v4 --genre science --opening-sfx-sec 0.5`（校验 0–3s 首问、≤15.25s 速查表亮出、中文 ≤16 字/行与 ≤4.2 字/秒、禁烧录 AI 标注）
+- **声线试听样音**：`python3 scripts/voice_audition.py --out-dir voice/auditions --pair nova-hollie-emma`
+- **全自动配音 + 时间轴 + 白模**：`python3 scripts/voice_studio.py script-draft.md --out-dir voice --voice-profile nova-hollie-emma --opening-sfx-sec 0.5 --gap-sec 0.32 --white-model`（自动调 `--rate` 贴合 2.60–3.10 wps 与 L01 ≤ 3.0s，标准化 -19.6 LUFS，产出 `manifest.json` / `storyboard.md` / `qc-voice.md`）
+- **出图硬质检与留白补边**：
+  - `python3 scripts/image_qc.py check <img.jpg> --mode turnaround|height-ref|firstframe|cover`
+  - `python3 scripts/image_qc.py pad-turnaround <img.jpg> --out <padded.jpg> --scale 0.88`
+- **后期工厂（速查表 / 双平台组装 / 封面）**：
+  - 速查表：`python3 scripts/post_production.py cheat-sheet cheat-spec.json --out-dir assets`（强制英文版零中文、卡片占屏 ≤55%/≤65%）
+  - 双平台组装：`python3 scripts/post_production.py assemble --segments-dir segments --dry-voice voice/dry-voice.wav --manifest voice/manifest.json --bgm bgm.mp3 --out-dir assembly --cheat-en assets/cheat-sheet-en.png --cheat-bi assets/cheat-sheet-bilingual.png`（2-pass -16 LUFS，自动出 TikTok 纯英文 + 抖音双语母版与 ≤14MB 上传版 + 5 张质检帧）
+  - 封面工厂：`python3 scripts/post_production.py covers --bg firstframes/ff6.jpg --out-dir covers --title-en "..." --title-zh "..."`（英文封面零中文，自动生成抖音 3:4 / 4:3 裁切安全框预警图）
+- **发布包打包与安全命令生成**：`python3 scripts/publish_pack.py --script script-draft.md --out-dir publish/package --episode xxx --tiktok-mp4 ... --douyin-mp4 ... --cover-en ... --cover-zh ...`（校验无文件名尾、TikTok 零中文、MP4 ≤14MB、生成 SHA256 清单与 Mac 串行同步 / `HTTP/1.1` 推库命令，不自动 git commit/push）
