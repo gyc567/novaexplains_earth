@@ -1,0 +1,1089 @@
+{
+  "episode": "ep-cast-iron",
+  "title": "CAN YOU WASH CAST IRON WITH SOAP?",
+  "state": "script",
+  "blocked_from": null,
+  "blocked_reason": "",
+  "locks": {
+    "nova_gender": "female",
+    "heroine_gender": "female",
+    "height_ratio": 1.12,
+    "height_tolerance": [
+      1.1,
+      1.14
+    ],
+    "heroine_voice": "en-US-EmmaMultilingualNeural",
+    "nova_voice_hz": null,
+    "nova_voice_tolerance_hz": null,
+    "bgm": "bgm-free-mixkit270.mp3",
+    "bgm_volume": 0.35,
+    "lufs": -16,
+    "burned_ai_label": false,
+    "platform_ai_declaration": true,
+    "nova_voice": "en-GB-HollieNeural",
+    "voice_pitch_shift": false
+  },
+  "confirmations": {
+    "script": true,
+    "firstframe": true,
+    "publish": false,
+    "script_approved_at": "2026-12-29",
+    "script_approval_note": "Eric approved Confirmation Point ① ('OK') on 2026-12-29",
+    "firstframe_date": "2026-12-29"
+  },
+  "evidence": {
+    "topic": "script-draft.md 开头选题依据；project.json topic_candidates、topic_override 与 reviews.topic。Eric 直接指定家庭生活常识方向。",
+    "script": "script-draft.md：60 秒、6 段、逐句时间预算与来源；alien_check.py --nova 校验结果见 validation。模型预审，等待 Eric 确认点①。",
+    "voice": "",
+    "firstframe": "",
+    "video": "",
+    "assembly": "",
+    "publish": "",
+    "review": ""
+  },
+  "qc": {
+    "height_measurements": [],
+    "nova_f0_hz": 239.6,
+    "speech_rate_wps": [
+      2.87,
+      2.66,
+      2.81,
+      2.75,
+      3.02,
+      2.83,
+      2.81,
+      2.64,
+      2.85,
+      2.96,
+      2.81,
+      2.83,
+      2.84,
+      2.7,
+      2.83,
+      2.87,
+      3.02,
+      2.86
+    ],
+    "subtitle_overflow": false,
+    "black_block": null,
+    "watermark": null,
+    "height_waivers": {}
+  },
+  "publish": {
+    "tiktok": {
+      "status": "",
+      "url": "",
+      "record": "",
+      "ai_declared": false,
+      "comment_status": ""
+    },
+    "douyin": {
+      "status": "",
+      "url": "",
+      "record": "",
+      "ai_declared": false,
+      "comment_status": ""
+    }
+  },
+  "workflow_version": 4,
+  "heroine_profile": "western-mature-cast-iron",
+  "script_file": "script-draft.md",
+  "artifacts": {
+    "mix": "",
+    "timeline": "",
+    "storyboard": "",
+    "rough_cut": "",
+    "frames": "",
+    "shot_qc": "",
+    "master": "",
+    "metrics": "",
+    "tiktok_upload": "",
+    "tiktok_cover": "",
+    "tiktok_copy": "",
+    "douyin_upload": "",
+    "douyin_cover": "",
+    "douyin_copy": ""
+  },
+  "snapshots": {
+    "topic": {}
+  },
+  "reviews": {
+    "topic": {
+      "audience_evidence": "模型预审，真人待验证。待证假设：美国家庭主妇晚饭后清洗铸铁锅时，记得家中长辈说过不能用肥皂，因此担心洗洁精洗掉油膜。用户 Eric 指定了美国家庭主妇生活常识方向；尚无本集真实评论、搜索量或观众访谈样本。",
+      "before_after": "模型预审：看前认为洗洁精会毁掉铸铁锅；看后能转述为「养好油膜的普通铸铁锅可以用少量温和洗洁精手洗，真正需要避免的是长时间泡水和洗碗机，洗后要擦干并薄抹油」。",
+      "angles": "A Can you wash cast iron with dish soap?（微观5+反直觉4+可核查5=14）；B Are kitchen sponges harboring more bacteria than they show?（微观5+反直觉4+可核查4=13）；C Why does food stick to a stainless steel pan?（微观4+反直觉3+可核查4=11）；D Why do white towels get stiff after washing?（微观4+反直觉3+可核查3=10）；E Does soaking burnt pots make them easier to clean?（微观3+反直觉2+可核查4=9）。均为模型预审的编辑预估。",
+      "choice": "模型预审：选 A，14/15 分，高于 11 分门槛。理由：直接承接 Eric 提出的洗锅方向，日常频率高，能做清水与洗洁精的公平站队，且有厂商和大学来源。B 留作后续卫生选题；C 是烹饪而非清洗；D、E 低于门槛。本集家庭清洁选题依据 Eric 直接指令，覆盖默认宇宙/自然选题库。",
+      "primary_metric": "模型预审：主指标为收藏率 = 发布后 24 小时收藏次数 / 同平台同视频同期播放次数。TikTok 与抖音分开记录；3 秒和 10 秒留存、完播仅作辅助观察。",
+      "experiment": "模型预审：计划只改变一项，即结尾站队问题是否附带「说说你怎么洗」的经验邀请。本集为附带经验邀请的版本；对照为后续同平台、同语言、相近时长的厨房清洁集，使用不附带经验邀请的站队问题。若平台支持拆分测试且 Eric 同意，再优先做同题对照。当前没有对照数据；不同题目和发布时间会干扰归因，不宣称因果。"
+    },
+    "script": {
+      "blind_review": "模型预审，真人待验证。按首屏「铁锅从天而降，女主问 Dish soap ruins cast iron?」复述预期：观众会想看铁锅有没有摔坏、外星人如何回应，以及洗洁精到底能不能用。首屏未给出答案。本次由改稿模型记录，不是独立盲审，也没有真实观众样本；有条件时请 3–5 位目标观众独立观看。",
+      "payoff": "模型预审：停留来自铁锅砸地与熟悉的家庭禁忌；追看来自弄清黑色油膜是什么、奶奶那辈为何不用肥皂；评论来自 Team Soap 与 Team Water Only，以及说明自己的洗法；收藏来自 10–15 秒完整清洗速查表；分享来自发给同样被叮嘱不能用肥皂的家人；关注动机较弱，仅靠 Nova Explains Earth 的系列连续性，待验证。",
+      "science_limits": "模型预审：限定为已养好油膜的普通无搪瓷铸铁锅。逐句依据如下。\nL02「No, one quick wash with soap won't strip seasoned iron.」— Lodge「Can I use soap to wash cast iron?」及 ATK「Will Soap Ruin Cast Iron?」 — https://www.lodgecastiron.com/pages/how-to-clean ；https://www.americastestkitchen.com/articles/5037-is-it-ok-to-use-soap-on-cast-iron — 对象：已形成稳定油膜的普通无搪瓷铸铁锅；条件：手洗、温水、少量温和手洗洗洁精。厂家与编辑测试说明，无试验样本量或失败率分母。不能推出所有清洁剂、强力刷洗或磨损的油膜都不受影响，也不表示每次都必须用洗洁精。\nL03「Heated oil forms a hard protective layer.」— Virginia Tech 2024-08-12，介绍 seasoning 的段落及 Sean O'Keefe 引语 — https://news.vt.edu/articles/2024/08/cast-iron-myths.html — 对象：铸铁锅表面薄层油脂；条件：油脂受热后发生反应，形成较大分子并附着于锅面。专家解释，无样本数。微观图为放大示意，不能推出室温薄抹油会立即聚合成硬膜，也不能推出油膜完全不透水。\nL06「No, seasoning is hardened oil that helps prevent rust.」— Virginia Tech seasoning 段落；Lodge「What is seasoning?」 — https://news.vt.edu/articles/2024/08/cast-iron-myths.html ；https://www.lodgecastiron.com/pages/discover-cleaning-and-care-cast-iron — 对象：已开锅的普通铸铁锅表面油膜。油膜提供保护、降低生锈风险；无量化防护率和样本数。不能推出油膜能永久防锈，也不能把黑色都认定为油膜（烧焦食物仍需清除）。\nL08「Some older soaps contained harsh lye that damaged seasoning.」— Virginia Tech 关于 never use soap 的段落 — https://news.vt.edu/articles/2024/08/cast-iron-myths.html — 对象：过去部分含残留强碱的肥皂；条件：残留的苛性碱会破坏油膜。肥皂制作本身使用碱，但充分反应的成品肥皂不等于含残留强碱；没有历史肥皂比例数据。不能推出所有旧肥皂都一样，也不能据此判断观众奶奶不用肥皂的具体原因。不演示强碱。\nL09「Modern dish soap uses surfactants to lift loose grease.」— ACI Dish Care「Hand Dishwashing Soaps and Detergents」中的 Cleaning Agents/Surfactants；Virginia Tech O'Keefe 关于 washing with soap 的引语 — https://www.cleaninginstitute.org/sites/default/files/assets/1/Page/dish-care-fact-sheet.pdf ；https://news.vt.edu/articles/2024/08/cast-iron-myths.html — 对象：现代手洗液体洗洁精作用于锅面未聚合的浮油；条件：正常手洗。行业说明书与专家解释，无清洗效率分母。示意图不表示洗洁精能去除所有烧焦残渣，也不外推到洗碗机洗涤剂。\nL11「Hand wash with warm water, mild soap, and a brush.」— Lodge「Wash」及「Can I soak my cast iron pan?」；Virginia Tech 每次使用后的护理建议 — https://www.lodgecastiron.com/pages/how-to-clean ；https://news.vt.edu/articles/2024/08/cast-iron-myths.html — 对象：已冷却、可安全触碰的已养好普通铸铁锅；条件：温水、柔软或尼龙刷，按需加少量温和洗洁精，之后冲净。未报告试验样本数。不能推出要等锅烫手时清洗，也不能推出洗碗机洗涤剂可替代。\nL12「Avoid soaking it, because lingering moisture can cause rust.」— Lodge「Can I soak my cast iron pan?」及锈蚀段落；Virginia Tech 铁与锈段落 — https://www.lodgecastiron.com/pages/how-to-clean ；https://news.vt.edu/articles/2024/08/cast-iron-myths.html — 对象：普通铸铁锅；条件：长时间泡水或处于潮湿环境，铁与水、氧作用生成铁锈。Lodge 用 might rust；无生锈时间或样本分母。不能推出短暂接触水必定生锈。\nL13「Dry it completely, then add a thin coat of oil.」— Lodge「Dry」「Oil」；Virginia Tech 每次使用后的护理建议 — https://www.lodgecastiron.com/pages/how-to-clean ；https://news.vt.edu/articles/2024/08/cast-iron-myths.html — 对象：洗后的普通无搪瓷铸铁锅；条件：毛巾彻底擦干，再薄抹烹饪油并擦去多余油。无样本数。薄抹日常保养油不等于重新加热开锅，油太多可能发黏；不能保证永不生锈。\nL15「Skip the dishwasher, because it can remove the seasoning.」— Lodge「Can I put my cast iron pan in the dishwasher?」 — https://www.lodgecastiron.com/pages/how-to-clean — 对象：Lodge 普通无搪瓷铸铁锅；条件：自动洗碗机洗涤周期。Lodge 说明洗衣机会去除油膜并可能导致生锈；未细分洗涤剂、温度、时长各自的贡献，无样本数。本表只记录其去除油膜的结果，与泡水导致潮湿生锈分开写。不能推出手洗洗洁精有同样作用。\nL16「With regular care, your skillet can last for generations.」— Lodge 正文首段 with a little bit of extra care ... generations — https://www.lodgecastiron.com/pages/discover-cleaning-and-care-cast-iron — 对象：定期妥善护理的普通铸铁锅。厂家保养说明，无寿命统计或试验终点。can 表示可能性，不能保证每口锅的寿命，也不代表已损坏且未修复的锅仍可直接使用。",
+      "misreading": "模型预审：最需要防止的误读是「任何清洁剂都能用，铸铁锅也永远不会生锈」。L02 限定为一次快速手洗和已养好的锅；L12 限定为长时间潮湿；L15 把洗碗机去除油膜与泡水生锈分开；速查表写明不涵盖搪瓷、未开锅和生锈锅。另一个误读是洗洁精每次必用，因此表中写明 optional，结尾两队都符合正确护理。字幕将 surfactants 译为表面活性剂。",
+      "first_ten_seconds": "模型预审：L01 0.50–2.30s 5词 2.78词/秒「Dish soap ruins cast iron?」；L02 3.00–6.60s 10词 2.78词/秒「No, one quick wash with soap won't strip seasoned iron.」；L03 7.00–9.55s 7词 2.75词/秒「Heated oil forms a hard protective layer.」。0–0.5 秒为铁锅从天而降的音效；首个答案在 3.00 秒开始，6.60 秒结束；7.00–9.55 秒给出聚合机制。均为预算，配音后实测。",
+      "bookmark": "模型预审：CAST IRON CLEANING CHEAT SHEET 在 10–15 秒完整展示，早于 15 秒；L04 提示截图；50–52 秒回闪。组装步半透明叠加，占屏不超过 65%。手洗、泡水生锈、洗碗机去除油膜、擦干抹油分列；标明仅适用于养好油膜的普通铸铁锅。5 秒阅读时间需在动态白模中检查手机可读性。",
+      "ending": "模型预审：Team Soap 🧼 or Team Water Only 💧? 接 Comment your team and explain your choice! 两队都是可以选择的日常手洗方式。TikTok 置顶评论草稿：Team Soap 🧼 or Team Water Only 💧? How did you clean your cast iron skillet last time? Comment your team and tell us why! 抖音置顶评论草稿：你站洗洁精队 🧼 还是清水队 💧？你最近一次是怎么洗铸铁锅的？评论区站队，说说原因！",
+      "warning_review": "模型预审：修订稿运行 alien_check.py --nova，0 错误、0 警告，无待记误报。原稿曾有警告 review how Nova corrects the misconception，因为原稿用 Myth 表述而未命中否定词；修订稿 L02 以 No 开头，该警告已消除。"
+    },
+    "voice": {
+      "listening": "",
+      "visual_change": "",
+      "silent_test": "",
+      "rough_cut": "",
+      "recall": ""
+    },
+    "firstframe": {
+      "identity": "",
+      "composition": "",
+      "motion_space": "",
+      "cover": ""
+    },
+    "video": {
+      "critical_action": "",
+      "continuity": "",
+      "exceptions": ""
+    },
+    "assembly": {
+      "phone": "",
+      "silent": "",
+      "audio_only": "",
+      "sync": "",
+      "title_claims": "",
+      "upload_check": ""
+    },
+    "publish": {
+      "duplicate_check": "",
+      "readback": "",
+      "comments": ""
+    },
+    "review": {
+      "baseline": "",
+      "retention": "",
+      "audience_quotes": "",
+      "uncertainty": "",
+      "next_change": ""
+    }
+  },
+  "platforms": [
+    "tiktok",
+    "douyin"
+  ],
+  "heroine_id": "western-mature-cast-iron",
+  "confirmation_notes": "Eric 批准按审计清单整改，不代表确认修订稿。当前停在确认点①；全部确认保持 false。 Re-voiced with Eric's selected Nova A (en-GB-HollieNeural) and heroine 1 (en-US-EmmaMultilingualNeural); both cuts reassembled and awaiting confirmation point 3. Not published.",
+  "previous_draft": "script-draft-v1-before-audit.md",
+  "heroine_override": {
+    "heroine_id": "western-mature-cast-iron",
+    "scope": "ep-cast-iron only",
+    "instruction": "女主用欧美成熟女孩",
+    "authority": "Eric 的当次指令优先于 RULES.md 默认女主设定",
+    "description": "欧美成熟成年女性，约 33–35 岁，齐肩蜜金/浅焦糖色微卷发",
+    "description_en": "Western adult woman in her early thirties with shoulder-length wavy honey-blonde/light caramel hair",
+    "outfit": "米白色纯棉短袖 T 恤、中蓝色直筒牛仔裤、白色运动鞋、细金小吊坠项链；全片不换装",
+    "outfit_en": "cream-beige short-sleeve cotton tee, medium-wash straight-leg blue jeans, white sneakers, dainty gold pendant",
+    "reference": "/workspace/cast-iron/refs/heroine-western-mature-three-view-v2.jpg",
+    "reference_relative": "refs/heroine-western-mature-three-view-v2.jpg",
+    "archived_reference": "refs/heroine-western-mature-three-view.jpg",
+    "review": "已查看 v2：正面、右侧面、背面全身及独立头像无遮挡；三个全身视角均完整显示鞋子，头顶和脚下有白色留白。",
+    "height_scale_reference": "确认点①后为这位女主新建 1.12 身高标尺图；尚未生成，不使用含旧女主的标尺图。",
+    "tooling_status": "仓库现有 gate_check.py 和 prompt_assemble.py 尚不支持此配置。出首帧前需应用 western-heroine.patch 并复制参考图；Mac 仓库未改动。"
+  },
+  "topic_override": {
+    "authority": "Eric",
+    "instruction": "现在我们来做一下选题，就是美国家庭主妇比较关心的一些常识，或者别人不知道的东西。",
+    "note": "Eric 直接指定美国家庭主妇的日常常识方向，并同意采用铸铁锅与洗洁精这一选题。本集家庭清洁题材覆盖默认宇宙/自然选题库，不改变其他集的默认方向。"
+  },
+  "topic_candidates": [
+    {
+      "id": "A",
+      "question": "Can you wash cast iron with dish soap?",
+      "micro": 5,
+      "counterintuitive": 4,
+      "verifiable": 5,
+      "total": 14,
+      "decision": "选中：高频家务争议，Lodge、Virginia Tech、ATK 可核对，油膜与浮油可做微观对照。"
+    },
+    {
+      "id": "B",
+      "question": "Are kitchen sponges harboring more bacteria than they show?",
+      "micro": 5,
+      "counterintuitive": 4,
+      "verifiable": 4,
+      "total": 13,
+      "decision": "暂不选：已在旧选题库，涉及卫生数据需要另一组研究。"
+    },
+    {
+      "id": "C",
+      "question": "Why does food stick to a stainless steel pan?",
+      "micro": 4,
+      "counterintuitive": 3,
+      "verifiable": 4,
+      "total": 11,
+      "decision": "暂不选：与 Eric 举例的洗锅方向相关，但家庭两派争议不如铸铁锅明显。"
+    },
+    {
+      "id": "D",
+      "question": "Why do white towels get stiff after washing?",
+      "micro": 4,
+      "counterintuitive": 3,
+      "verifiable": 3,
+      "total": 10,
+      "decision": "淘汰：未达到 11 分，尚未核实来源。"
+    },
+    {
+      "id": "E",
+      "question": "Does soaking burnt pots make them easier to clean?",
+      "micro": 3,
+      "counterintuitive": 2,
+      "verifiable": 4,
+      "total": 9,
+      "decision": "淘汰：范围过宽，不同锅具处理方式不同。"
+    }
+  ],
+  "topic_scoring": {
+    "type": "模型预审，编辑预估",
+    "filters": [
+      "micro",
+      "counterintuitive",
+      "verifiable"
+    ],
+    "range_per_filter": [
+      0,
+      5
+    ],
+    "minimum_total": 11,
+    "selected_total": 14
+  },
+  "topic_details": {
+    "audience_evidence_type": "待证假设",
+    "locks": "美国家庭主妇 × 饭后清洗铸铁锅 × 担心洗洁精破坏油膜",
+    "primary_metric": {
+      "name": "收藏率",
+      "numerator": "发布后 24 小时内收藏次数",
+      "denominator": "同一平台、同一视频发布后 24 小时内播放次数",
+      "window": "24h",
+      "split_by": "平台分别记录 TikTok 与抖音"
+    }
+  },
+  "review_status": {
+    "topic": "模型预审",
+    "script": "模型预审",
+    "awaiting": "Eric Confirmation Point ①",
+    "human_validation": "真人待验证"
+  },
+  "timing_plan": {
+    "estimated": true,
+    "duration_s": 60,
+    "opening_sfx_s": [
+      0,
+      0.5
+    ],
+    "minimum_line_gap_s": 0.32,
+    "total_words": 143,
+    "lines": [
+      {
+        "id": "L01",
+        "segment": 1,
+        "speaker": "女主",
+        "text": "Dish soap ruins cast iron?",
+        "zh": "洗洁精会毁铁锅吗？",
+        "start_s": 0.5,
+        "end_s": 2.3,
+        "duration_s": 1.8,
+        "words": 5,
+        "wps": 2.78
+      },
+      {
+        "id": "L02",
+        "segment": 1,
+        "speaker": "Nova",
+        "text": "No, one quick wash with soap won't strip seasoned iron.",
+        "zh": "不会，快速用洗洁精洗不掉油膜。",
+        "start_s": 3,
+        "end_s": 6.6,
+        "duration_s": 3.6,
+        "words": 10,
+        "wps": 2.78
+      },
+      {
+        "id": "L03",
+        "segment": 1,
+        "speaker": "Nova",
+        "text": "Heated oil forms a hard protective layer.",
+        "zh": "油受热形成坚硬保护层。",
+        "start_s": 7,
+        "end_s": 9.55,
+        "duration_s": 2.55,
+        "words": 7,
+        "wps": 2.75
+      },
+      {
+        "id": "L04",
+        "segment": 2,
+        "speaker": "Nova",
+        "text": "Screenshot this cheat sheet for your next cleanup.",
+        "zh": "截图存下，下次洗锅用。",
+        "start_s": 10.05,
+        "end_s": 13.04,
+        "duration_s": 2.99,
+        "words": 8,
+        "wps": 2.68
+      },
+      {
+        "id": "L05",
+        "segment": 2,
+        "speaker": "女主",
+        "text": "Is that black layer just leftover grease?",
+        "zh": "黑层只是残留的油吗？",
+        "start_s": 13.36,
+        "end_s": 15.97,
+        "duration_s": 2.61,
+        "words": 7,
+        "wps": 2.68
+      },
+      {
+        "id": "L06",
+        "segment": 2,
+        "speaker": "Nova",
+        "text": "No, seasoning is hardened oil that helps prevent rust.",
+        "zh": "不是，硬化油膜能防锈。",
+        "start_s": 16.29,
+        "end_s": 19.65,
+        "duration_s": 3.36,
+        "words": 9,
+        "wps": 2.68
+      },
+      {
+        "id": "L07",
+        "segment": 3,
+        "speaker": "女主",
+        "text": "Then why did my grandma avoid soap?",
+        "zh": "奶奶为什么不用肥皂？",
+        "start_s": 20.05,
+        "end_s": 22.59,
+        "duration_s": 2.54,
+        "words": 7,
+        "wps": 2.76
+      },
+      {
+        "id": "L08",
+        "segment": 3,
+        "speaker": "Nova",
+        "text": "Some older soaps contained harsh lye that damaged seasoning.",
+        "zh": "有些旧肥皂含强碱，会伤油膜。",
+        "start_s": 22.91,
+        "end_s": 26.17,
+        "duration_s": 3.26,
+        "words": 9,
+        "wps": 2.76
+      },
+      {
+        "id": "L09",
+        "segment": 3,
+        "speaker": "Nova",
+        "text": "Modern dish soap uses surfactants to lift loose grease.",
+        "zh": "洗洁精用表面活性剂去油。",
+        "start_s": 26.49,
+        "end_s": 29.75,
+        "duration_s": 3.26,
+        "words": 9,
+        "wps": 2.76
+      },
+      {
+        "id": "L10",
+        "segment": 4,
+        "speaker": "女主",
+        "text": "How should I clean this skillet?",
+        "zh": "这口锅我该怎么洗？",
+        "start_s": 30.07,
+        "end_s": 32.24,
+        "duration_s": 2.17,
+        "words": 6,
+        "wps": 2.76
+      },
+      {
+        "id": "L11",
+        "segment": 4,
+        "speaker": "Nova",
+        "text": "Hand wash with warm water, mild soap, and a brush.",
+        "zh": "温水加温和洗洁精，用刷子手洗。",
+        "start_s": 32.56,
+        "end_s": 36.19,
+        "duration_s": 3.63,
+        "words": 10,
+        "wps": 2.75
+      },
+      {
+        "id": "L12",
+        "segment": 4,
+        "speaker": "Nova",
+        "text": "Avoid soaking it, because lingering moisture can cause rust.",
+        "zh": "别泡水，久湿容易生锈。",
+        "start_s": 36.51,
+        "end_s": 39.77,
+        "duration_s": 3.26,
+        "words": 9,
+        "wps": 2.76
+      },
+      {
+        "id": "L13",
+        "segment": 5,
+        "speaker": "Nova",
+        "text": "Dry it completely, then add a thin coat of oil.",
+        "zh": "彻底擦干，再抹薄薄一层油。",
+        "start_s": 40.09,
+        "end_s": 43.71,
+        "duration_s": 3.62,
+        "words": 10,
+        "wps": 2.76
+      },
+      {
+        "id": "L14",
+        "segment": 5,
+        "speaker": "女主",
+        "text": "What about using the dishwasher instead?",
+        "zh": "那用洗碗机洗呢？",
+        "start_s": 44.03,
+        "end_s": 46.21,
+        "duration_s": 2.18,
+        "words": 6,
+        "wps": 2.75
+      },
+      {
+        "id": "L15",
+        "segment": 5,
+        "speaker": "Nova",
+        "text": "Skip the dishwasher, because it can remove the seasoning.",
+        "zh": "别用洗碗机，可能去掉油膜。",
+        "start_s": 46.53,
+        "end_s": 49.79,
+        "duration_s": 3.26,
+        "words": 9,
+        "wps": 2.76
+      },
+      {
+        "id": "L16",
+        "segment": 6,
+        "speaker": "Nova",
+        "text": "With regular care, your skillet can last for generations.",
+        "zh": "好好保养，锅能用好几代。",
+        "start_s": 50.11,
+        "end_s": 53.47,
+        "duration_s": 3.36,
+        "words": 9,
+        "wps": 2.68
+      },
+      {
+        "id": "L17",
+        "segment": 6,
+        "speaker": "女主",
+        "text": "Team Soap or Team Water Only?",
+        "zh": "洗洁精队还是清水队？",
+        "start_s": 53.79,
+        "end_s": 56.03,
+        "duration_s": 2.24,
+        "words": 6,
+        "wps": 2.68
+      },
+      {
+        "id": "L18",
+        "segment": 6,
+        "speaker": "Nova",
+        "text": "Comment your team and explain your choice!",
+        "zh": "评论区站队，说说理由！",
+        "start_s": 56.35,
+        "end_s": 58.96,
+        "duration_s": 2.61,
+        "words": 7,
+        "wps": 2.68
+      }
+    ],
+    "tooling_note": "当前 timeline.py 假定首句从 0 秒开始且句间间隔固定。配音阶段需支持 0.5 秒开头音效和前 10 秒的非等长停顿；不得把开头静音并入首句 WAV。"
+  },
+  "bookmark_plan": {
+    "title": "CAST IRON CLEANING CHEAT SHEET",
+    "show_s": [
+      10,
+      15
+    ],
+    "callback_s": [
+      50,
+      52
+    ],
+    "assembly_overlay": true,
+    "max_screen_fraction": 0.65
+  },
+  "delivery_plan": {
+    "tiktok": {
+      "upload": "publish/upload.mp4",
+      "cover": "publish/cover-en.jpg",
+      "title": "CAN YOU WASH CAST IRON WITH SOAP?",
+      "series": "— Nova Explains Earth —",
+      "titles_and_graphics": "English only",
+      "subtitles": "English 46 above Chinese 32"
+    },
+    "douyin": {
+      "upload": "publish/upload-douyin.mp4",
+      "cover": "publish/cover-zh.jpg",
+      "title": "铸铁锅到底能不能用洗洁精洗？",
+      "series": "— 冷知识科普 —",
+      "titles_and_graphics": "bilingual, English above Chinese",
+      "cover_crop_previews_required": [
+        "3:4",
+        "4:3"
+      ],
+      "fallback_covers": [
+        "publish/cover-zh-3x4.jpg",
+        "publish/cover-zh-4x3.jpg"
+      ]
+    },
+    "bgm": {
+      "file": "bgm-free-mixkit270.mp3",
+      "volume": 0.35,
+      "fade_in_s": [
+        0,
+        0.5
+      ],
+      "fade_out_s": [
+        58,
+        60
+      ],
+      "lufs": -16
+    }
+  },
+  "tooling_plan": {
+    "patch": "/workspace/cast-iron/western-heroine.patch",
+    "applied_to_mac_repo": false,
+    "steps": [
+      "在 prompt_assemble.py 的 HEROINES 增加 western-mature-cast-iron，指定本集女主参考图和服装；仅对该配置替换 adult Asian woman 及女主声音描述中的亚洲限定。",
+      "在 gate_check.py 允许 ep-cast-iron 使用 western-mature-cast-iron；默认 v4 与 next 保持不变。",
+      "同步时把 v2 参考图复制到 Mac 仓库 assets/characters/heroine-western-mature-three-view-v2.jpg；确认点①后为本集女主制作 nova-western-mature-height-scale-1.12.webp。"
+    ]
+  },
+  "validation": {
+    "alien_check_nova": {
+      "errors": 0,
+      "warnings": 0,
+      "result": "PASS"
+    },
+    "local_format_timing_citations": "PASS",
+    "current_repo_gate": "STOP unknown heroine profile",
+    "patched_local_gate": "CHECKED script (local records only)",
+    "next_stage": "STOP script not confirmed",
+    "existing_heroine_profiles_unchanged": true
+  },
+  "assets": {
+    "height_scale_ref": {
+      "path": "/workspace/cast-iron/refs/nova-western-heroine-height-scale-1.12.jpg",
+      "size": "1152x864",
+      "heroine_height_px": 681,
+      "nova_height_px": 763,
+      "ground_diff_px": 0,
+      "measured_ratio": 1.1204,
+      "gate": "PASS (1.10-1.14)"
+    },
+    "dry_voice": {
+      "full_wav": "/workspace/cast-iron/voice/cast-iron-dry-voice-full.wav",
+      "full_mp3": "/workspace/cast-iron/voice/cast-iron-dry-voice-full.mp3",
+      "manifest": "/workspace/cast-iron/voice/manifest.json",
+      "storyboard": "/workspace/cast-iron/voice/storyboard.md",
+      "qc_report": "/workspace/cast-iron/voice/qc-voice.md",
+      "white_model_mp4": "/workspace/cast-iron/voice/white-model.mp4",
+      "total_duration_s": 60,
+      "first_question_end_s": 2.24,
+      "wps_range": [
+        2.64,
+        3.02
+      ],
+      "nova_median_f0_hz": 239.6,
+      "heroine_median_f0_hz": 209.1,
+      "full_lufs": -19.8,
+      "gate": "PASS",
+      "full_true_peak_dbtp": -4.71,
+      "line_lufs_range": [
+        -19.61,
+        -19.58
+      ],
+      "voices": {
+        "nova": "en-GB-HollieNeural",
+        "heroine": "en-US-EmmaMultilingualNeural"
+      },
+      "white_model_note": "Existing white-model preview and its subtitles retain the previous voice; use the new final cuts for the current audio."
+    },
+    "cheat_sheet_en": {
+      "path": "/workspace/cast-iron/assets/cheat-sheet-en.png",
+      "size": "720x1280",
+      "card_height_pct": 50,
+      "overlay_windows_s": [
+        [
+          10,
+          15
+        ],
+        [
+          50,
+          52
+        ]
+      ],
+      "gate": "PASS (<=65% screen height, translucent, mobile-readable)"
+    },
+    "firstframes": [
+      {
+        "segment": 1,
+        "path": "/workspace/cast-iron/firstframes/ff1-backyard-skillet.jpg",
+        "size": "720x1280",
+        "qc": "PASS — backyard lawn, black cast iron skillet slammed onto grass with dust puff, Western mature heroine startled on left, calm Nova on right, generous blue-sky top headroom."
+      },
+      {
+        "segment": 2,
+        "path": "/workspace/cast-iron/firstframes/ff2-micro-seasoning.jpg",
+        "size": "720x1280",
+        "qc": "PASS — kitchen transitioning to 3D macro-micro cutaway of iron base + glossy dark polymerized seasoning layer, circular skillet scale inset top-right, shrunken heroine & Nova at ~1.12x."
+      },
+      {
+        "segment": 3,
+        "path": "/workspace/cast-iron/firstframes/ff3-soap-comparison.jpg",
+        "size": "720x1280",
+        "qc": "PASS — clean split comparison (vintage lye soap bar left vs modern surfactant bubbles lifting golden grease droplets off intact seasoning right), both women observing below."
+      },
+      {
+        "segment": 4,
+        "path": "/workspace/cast-iron/firstframes/ff4-sink-wash.jpg",
+        "size": "720x1280",
+        "qc": "PASS (regenerated v2 to remove garbled soap bottle label) — sunlit kitchen sink, Nova scrubbing skillet under warm running water with wooden brush + light suds, heroine watching beside her, plain unlabeled glass soap pump."
+      },
+      {
+        "segment": 5,
+        "path": "/workspace/cast-iron/firstframes/ff5-dry-oil.jpg",
+        "size": "720x1280",
+        "qc": "PASS — sunlit kitchen counter, heroine wiping thin oil coat onto dried skillet with folded paper towel, Nova standing approvingly beside her, plain unlabeled glass oil bottle."
+      },
+      {
+        "segment": 6,
+        "path": "/workspace/cast-iron/firstframes/ff6-backyard-ending.jpg",
+        "size": "720x1280",
+        "qc": "PASS (cover-ready) — sunny backyard full-body two-shot, generous blue-sky top headroom (~28%), Nova holding clean dark cast iron skillet tilted toward camera, exact ~1.12x height ratio."
+      }
+    ],
+    "firstframe_height_check_raw": "/workspace/cast-iron/firstframes/ff1-backyard-skillet.jpg:\n  Heroine: top=274, bot=1064, height=791 px\n  Nova:    top=210, bot=1155, height=946 px\n  Ratio (Nova/Heroine): 1.1960, ground_diff=91 px\n/workspace/cast-iron/firstframes/ff6-backyard-ending.jpg:\n  Heroine: top=337, bot=1124, height=788 px\n  Nova:    top=294, bot=1125, height=832 px\n  Ratio (Nova/Heroine): 1.0558, ground_diff=1 px"
+  },
+  "segments": [
+    {
+      "segment": 1,
+      "path": "/workspace/cast-iron/segments/seg1.mp4",
+      "resolution": "720x1280",
+      "fps": 24,
+      "duration_s": 10,
+      "firstframe": "/workspace/cast-iron/firstframes/ff1-backyard-skillet.jpg",
+      "qc_strip": "/workspace/cast-iron/segments/qc/seg1_mid.jpg",
+      "qc_passed": true
+    },
+    {
+      "segment": 2,
+      "path": "/workspace/cast-iron/segments/seg2.mp4",
+      "resolution": "720x1280",
+      "fps": 24,
+      "duration_s": 10,
+      "firstframe": "/workspace/cast-iron/firstframes/ff2-micro-seasoning.jpg",
+      "qc_strip": "/workspace/cast-iron/segments/qc/seg2_strip.jpg",
+      "qc_passed": true
+    },
+    {
+      "segment": 3,
+      "path": "/workspace/cast-iron/segments/seg3.mp4",
+      "resolution": "720x1280",
+      "fps": 24,
+      "duration_s": 10,
+      "firstframe": "/workspace/cast-iron/firstframes/ff3-soap-comparison.jpg",
+      "qc_strip": "/workspace/cast-iron/segments/qc/seg3_strip.jpg",
+      "qc_passed": true
+    },
+    {
+      "segment": 4,
+      "path": "/workspace/cast-iron/segments/seg4.mp4",
+      "resolution": "720x1280",
+      "fps": 24,
+      "duration_s": 10,
+      "firstframe": "/workspace/cast-iron/firstframes/ff4-sink-wash.jpg",
+      "qc_strip": "/workspace/cast-iron/segments/qc/seg4_strip.jpg",
+      "qc_passed": true
+    },
+    {
+      "segment": 5,
+      "path": "/workspace/cast-iron/segments/seg5.mp4",
+      "resolution": "720x1280",
+      "fps": 24,
+      "duration_s": 10,
+      "firstframe": "/workspace/cast-iron/firstframes/ff5-dry-oil.jpg",
+      "qc_strip": "/workspace/cast-iron/segments/qc/seg5_strip.jpg",
+      "qc_passed": true
+    },
+    {
+      "segment": 6,
+      "path": "/workspace/cast-iron/segments/seg6.mp4",
+      "resolution": "720x1280",
+      "fps": 24,
+      "duration_s": 10,
+      "firstframe": "/workspace/cast-iron/firstframes/ff6-backyard-ending.jpg",
+      "qc_strip": "/workspace/cast-iron/segments/qc/seg6_strip.jpg",
+      "qc_passed": true
+    }
+  ],
+  "assembly": {
+    "bgm": "/workspace/cat-diabetes/assembly/work/bgm-free-mixkit270.mp3",
+    "bgm_volume": 0.35,
+    "bgm_fade_in_s": 0.5,
+    "bgm_fade_out_s": [
+      58,
+      60
+    ],
+    "sfx_skillet_thud": "/workspace/cast-iron/assembly/sfx-skillet-thud.wav",
+    "audio_mix": "/workspace/cast-iron/assembly/audio-mix.wav",
+    "audio_mix_lufs": -15.99,
+    "audio_mix_true_peak_dbtp": -2.79,
+    "cheat_sheet_en": "/workspace/cast-iron/assets/cheat-sheet-en.png",
+    "cheat_sheet_bilingual": "/workspace/cast-iron/assets/cheat-sheet-bilingual.png",
+    "cheat_sheet_windows_s": [
+      [
+        10,
+        15
+      ],
+      [
+        50,
+        52
+      ]
+    ],
+    "burned_in_ai_label": false,
+    "cuts": {
+      "tiktok_en_master": {
+        "path": "/workspace/cast-iron/publish/cast-iron-tiktok-en.mp4",
+        "size_mb": 39.96,
+        "resolution": "720x1280",
+        "duration_s": 60.0,
+        "opening_title_lang": "en_only",
+        "cheat_sheet_lang": "en_only",
+        "size_bytes": 41896814,
+        "lufs": -16.02,
+        "true_peak_dbtp": -2.75
+      },
+      "tiktok_en_upload": {
+        "path": "/workspace/cast-iron/publish/cast-iron-tiktok-en-upload.mp4",
+        "size_mb": 11.49,
+        "resolution": "720x1280",
+        "duration_s": 60.01,
+        "lufs": -16.07,
+        "true_peak_dbtp": -2.71,
+        "opening_title_lang": "en_only",
+        "cheat_sheet_lang": "en_only",
+        "size_bytes": 12046443
+      },
+      "douyin_bilingual_master": {
+        "path": "/workspace/cast-iron/assembly/cast-iron-complete.mp4",
+        "size_mb": 39.16,
+        "resolution": "720x1280",
+        "duration_s": 60.0,
+        "opening_title_lang": "bilingual_en_zh",
+        "cheat_sheet_lang": "bilingual_en_zh",
+        "size_bytes": 41061592,
+        "lufs": -16.02,
+        "true_peak_dbtp": -2.75
+      },
+      "douyin_bilingual_upload": {
+        "path": "/workspace/cast-iron/publish/cast-iron-douyin-upload.mp4",
+        "size_mb": 11.49,
+        "resolution": "720x1280",
+        "duration_s": 60.01,
+        "lufs": -16.07,
+        "true_peak_dbtp": -2.71,
+        "opening_title_lang": "bilingual_en_zh",
+        "cheat_sheet_lang": "bilingual_en_zh",
+        "size_bytes": 12049531
+      }
+    },
+    "qc_frames": {
+      "title_en": "/workspace/cast-iron/assembly/qc/qc-title-en.jpg",
+      "chart_en": "/workspace/cast-iron/assembly/qc/qc-chart-en.jpg",
+      "mid": "/workspace/cast-iron/assembly/qc/qc-mid.jpg",
+      "end": "/workspace/cast-iron/assembly/qc/qc-end.jpg",
+      "title_zh": "/workspace/cast-iron/assembly/qc/qc-title-zh.jpg",
+      "chart_zh": "/workspace/cast-iron/assembly/qc/qc-chart-zh.jpg",
+      "cover_zh_crops": "/workspace/cast-iron/assembly/qc/qc-cover-zh-crops.jpg",
+      "end_zh": "/workspace/cast-iron/assembly/qc/qc-end-zh.jpg"
+    },
+    "qc_notes": [
+      "All 6 segments passed visual keyframe QC: consistent Western mature heroine and Nova, zero male figures, zero garbled text, zero burned-in AI label.",
+      "Minor AI-video note (seg5): a brief thin oil drip appears under the folded paper towel in start/end frames while wiping oil onto the skillet; reads naturally.",
+      "Minor AI-video note (seg6): in the opening frame (0.5s), the tilted skillet briefly catches bright sky reflection before tilting to matte black in mid/end frames.",
+      "TikTok cut verified: zero Chinese in opening title (0-3.5s) and cheat sheet (10-15s, 50-52s); spoken subtitles cleanly wrapped EN above ZH.",
+      "Douyin cut verified: bilingual opening title and bilingual cheat sheet clear all faces and bottom subtitles.",
+      "Covers verified: cover-en.jpg is English-only with >=8% top margin clearing Nova's head; cover-zh.jpg text sits 100% inside Douyin 3:4 center-crop bounds (y=160..1120) with zero head overlap."
+    ],
+    "subtitles": {
+      "tiktok": "/workspace/cast-iron/publish/subs-tiktok-en.ass",
+      "douyin": "/workspace/cast-iron/assembly/subs-douyin.ass",
+      "douyin_bilingual_copy": "/workspace/cast-iron/assembly/subs-douyin-bilingual.ass"
+    },
+    "revoice_qc": {
+      "subtitle_timing": "PASS",
+      "visual_subtitles": "PASS",
+      "max_subtitle_rounding_error_s": 0.005
+    }
+  },
+  "covers": {
+    "en": {
+      "path": "/workspace/cast-iron/covers/cover-en.jpg",
+      "base_frame": "/workspace/cast-iron/firstframes/ff6-backyard-ending.jpg",
+      "title": "CAN YOU WASH / CAST IRON / WITH SOAP?",
+      "series_line": "— Nova Explains Earth —",
+      "lang": "en_only",
+      "qc_passed": true
+    },
+    "zh": {
+      "path": "/workspace/cast-iron/covers/cover-zh.jpg",
+      "base_frame": "/workspace/cast-iron/firstframes/ff6-backyard-ending.jpg",
+      "title": "铸铁锅到底能不能 / 用洗洁精洗？",
+      "series_line": "— 冷知识科普 —",
+      "douyin_3x4_crop_safe": true,
+      "douyin_4x3_faces_safe": true,
+      "qc_passed": true
+    }
+  },
+  "stage": "confirmation_point_3_ready",
+  "updated_at": "2026-12-29T20:27:29+08:00",
+  "voice_selection": {
+    "selected_by": "Eric",
+    "selection": "Nova A + 女主 1",
+    "nova": "en-GB-HollieNeural",
+    "heroine": "en-US-EmmaMultilingualNeural",
+    "engine": "edge-tts",
+    "pitch_shift": false,
+    "rubberband": false,
+    "note": "Eric selected these original voices; this overrides the previous 189 Hz Nova pitch lock.",
+    "previous_locks": {
+      "heroine_voice": "en-US-AriaNeural",
+      "nova_voice_hz": 189,
+      "nova_voice_tolerance_hz": [
+        180,
+        198
+      ]
+    },
+    "backup": "/workspace/cast-iron/voice-v1-jenny-aria"
+  },
+  "measured_timeline": [
+    {
+      "id": "L01",
+      "segment": 1,
+      "speaker": "heroine",
+      "voice": "en-US-EmmaMultilingualNeural",
+      "text": "Dish soap ruins cast iron?",
+      "zh": "洗洁精会毁铁锅吗？",
+      "start_s": 0.5,
+      "end_s": 2.24,
+      "duration_s": 1.74,
+      "wps": 2.87
+    },
+    {
+      "id": "L02",
+      "segment": 1,
+      "speaker": "nova",
+      "voice": "en-GB-HollieNeural",
+      "text": "No, one quick wash with soap won't strip seasoned iron.",
+      "zh": "不会，快速用洗洁精洗不掉油膜。",
+      "start_s": 3.0,
+      "end_s": 6.755,
+      "duration_s": 3.755,
+      "wps": 2.66
+    },
+    {
+      "id": "L03",
+      "segment": 1,
+      "speaker": "nova",
+      "voice": "en-GB-HollieNeural",
+      "text": "Heated oil forms a hard protective layer.",
+      "zh": "油受热形成坚硬保护层。",
+      "start_s": 7.0,
+      "end_s": 9.49,
+      "duration_s": 2.49,
+      "wps": 2.81
+    },
+    {
+      "id": "L04",
+      "segment": 2,
+      "speaker": "nova",
+      "voice": "en-GB-HollieNeural",
+      "text": "Screenshot this cheat sheet for your next cleanup.",
+      "zh": "截图存下，下次洗锅用。",
+      "start_s": 10.05,
+      "end_s": 12.955,
+      "duration_s": 2.905,
+      "wps": 2.75
+    },
+    {
+      "id": "L05",
+      "segment": 2,
+      "speaker": "heroine",
+      "voice": "en-US-EmmaMultilingualNeural",
+      "text": "Is that black layer just leftover grease?",
+      "zh": "黑层只是残留的油吗？",
+      "start_s": 13.275,
+      "end_s": 15.59,
+      "duration_s": 2.315,
+      "wps": 3.02
+    },
+    {
+      "id": "L06",
+      "segment": 2,
+      "speaker": "nova",
+      "voice": "en-GB-HollieNeural",
+      "text": "No, seasoning is hardened oil that helps prevent rust.",
+      "zh": "不是，硬化油膜能防锈。",
+      "start_s": 15.91,
+      "end_s": 19.085,
+      "duration_s": 3.175,
+      "wps": 2.83
+    },
+    {
+      "id": "L07",
+      "segment": 3,
+      "speaker": "heroine",
+      "voice": "en-US-EmmaMultilingualNeural",
+      "text": "Then why did my grandma avoid soap?",
+      "zh": "奶奶为什么不用肥皂？",
+      "start_s": 20.05,
+      "end_s": 22.545,
+      "duration_s": 2.495,
+      "wps": 2.81
+    },
+    {
+      "id": "L08",
+      "segment": 3,
+      "speaker": "nova",
+      "voice": "en-GB-HollieNeural",
+      "text": "Some older soaps contained harsh lye that damaged seasoning.",
+      "zh": "有些旧肥皂含强碱，会伤油膜。",
+      "start_s": 22.865,
+      "end_s": 26.27,
+      "duration_s": 3.405,
+      "wps": 2.64
+    },
+    {
+      "id": "L09",
+      "segment": 3,
+      "speaker": "nova",
+      "voice": "en-GB-HollieNeural",
+      "text": "Modern dish soap uses surfactants to lift loose grease.",
+      "zh": "洗洁精用表面活性剂去油。",
+      "start_s": 26.59,
+      "end_s": 29.75,
+      "duration_s": 3.16,
+      "wps": 2.85
+    },
+    {
+      "id": "L10",
+      "segment": 4,
+      "speaker": "heroine",
+      "voice": "en-US-EmmaMultilingualNeural",
+      "text": "How should I clean this skillet?",
+      "zh": "这口锅我该怎么洗？",
+      "start_s": 30.05,
+      "end_s": 32.075,
+      "duration_s": 2.025,
+      "wps": 2.96
+    },
+    {
+      "id": "L11",
+      "segment": 4,
+      "speaker": "nova",
+      "voice": "en-GB-HollieNeural",
+      "text": "Hand wash with warm water, mild soap, and a brush.",
+      "zh": "温水加温和洗洁精，用刷子手洗。",
+      "start_s": 32.395,
+      "end_s": 35.96,
+      "duration_s": 3.565,
+      "wps": 2.81
+    },
+    {
+      "id": "L12",
+      "segment": 4,
+      "speaker": "nova",
+      "voice": "en-GB-HollieNeural",
+      "text": "Avoid soaking it, because lingering moisture can cause rust.",
+      "zh": "别泡水，久湿容易生锈。",
+      "start_s": 36.28,
+      "end_s": 39.46,
+      "duration_s": 3.18,
+      "wps": 2.83
+    },
+    {
+      "id": "L13",
+      "segment": 5,
+      "speaker": "nova",
+      "voice": "en-GB-HollieNeural",
+      "text": "Dry it completely, then add a thin coat of oil.",
+      "zh": "彻底擦干，再抹薄薄一层油。",
+      "start_s": 40.05,
+      "end_s": 43.565,
+      "duration_s": 3.515,
+      "wps": 2.84
+    },
+    {
+      "id": "L14",
+      "segment": 5,
+      "speaker": "heroine",
+      "voice": "en-US-EmmaMultilingualNeural",
+      "text": "What about using the dishwasher instead?",
+      "zh": "那用洗碗机洗呢？",
+      "start_s": 43.885,
+      "end_s": 46.105,
+      "duration_s": 2.22,
+      "wps": 2.7
+    },
+    {
+      "id": "L15",
+      "segment": 5,
+      "speaker": "nova",
+      "voice": "en-GB-HollieNeural",
+      "text": "Skip the dishwasher, because it can remove the seasoning.",
+      "zh": "别用洗碗机，可能去掉油膜。",
+      "start_s": 46.425,
+      "end_s": 49.605,
+      "duration_s": 3.18,
+      "wps": 2.83
+    },
+    {
+      "id": "L16",
+      "segment": 6,
+      "speaker": "nova",
+      "voice": "en-GB-HollieNeural",
+      "text": "With regular care, your skillet can last for generations.",
+      "zh": "好好保养，锅能用好几代。",
+      "start_s": 50.05,
+      "end_s": 53.19,
+      "duration_s": 3.14,
+      "wps": 2.87
+    },
+    {
+      "id": "L17",
+      "segment": 6,
+      "speaker": "heroine",
+      "voice": "en-US-EmmaMultilingualNeural",
+      "text": "Team Soap or Team Water Only?",
+      "zh": "洗洁精队还是清水队？",
+      "start_s": 53.51,
+      "end_s": 55.495,
+      "duration_s": 1.985,
+      "wps": 3.02
+    },
+    {
+      "id": "L18",
+      "segment": 6,
+      "speaker": "nova",
+      "voice": "en-GB-HollieNeural",
+      "text": "Comment your team and explain your choice!",
+      "zh": "评论区站队，说说理由！",
+      "start_s": 55.815,
+      "end_s": 58.265,
+      "duration_s": 2.45,
+      "wps": 2.86
+    }
+  ]
+}

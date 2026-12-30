@@ -1,0 +1,45 @@
+--- a/skill/alien-commerce/scripts/prompt_assemble.py
++++ b/skill/alien-commerce/scripts/prompt_assemble.py
+@@ -12,6 +12,7 @@
+ HEROINES = {
+     "v4": ("heroine-v4-three-view.webp", "beige homewear"),
+     "next": ("heroine-next-topic-three-view.png", "a white ribbed tank top with red straps, navy pleated skirt with a small badge, brown ponytail with yellow bow and bangs"),
++    "western-mature-cast-iron": ("heroine-western-mature-three-view-v2.jpg", "a cream-beige short-sleeve cotton tee, medium-wash straight-leg blue jeans, white sneakers, and a dainty gold pendant"),
+ }
+ 
+ 
+@@ -25,12 +26,19 @@
+         raise ValueError("unknown heroine profile")
+     ref, outfit = HEROINES[heroine]
+     fixed = FIXED.replace("beige homewear", outfit).replace("③女主三视图", "③characters/" + ref)
++    if heroine == "western-mature-cast-iron":
++        fixed = fixed.replace("The Earth woman, an adult Asian woman in ", "The Earth woman, a Western adult woman in her early thirties with shoulder-length wavy honey-blonde/light caramel hair, wearing ")
++        fixed = fixed.replace("a brighter Asian female voice", "a brighter adult female voice")
++        fixed = fixed.replace("①双人标尺图1.12", "①characters/nova-western-mature-height-scale-1.12.webp")
+     return f"{fixed}\n【尺度】{scale}\n【场景】{scene}\n【镜头】{camera}\n【动作】{action}\n【台词】{dialogue}"
+ if __name__=="__main__":
+     ap=argparse.ArgumentParser(); [ap.add_argument("--"+k,required=True) for k in ("scene","action","scale","camera","dialogue")]
+     ap.add_argument("--project", type=Path, help="episode project.json")
+     a=ap.parse_args()
+     try:
+-        profile = json.loads(a.project.read_text()).get("heroine_profile", "v4") if a.project else "v4"
++        project = json.loads(a.project.read_text()) if a.project else {}
++        profile = project.get("heroine_profile", "v4")
++        if profile == "western-mature-cast-iron" and project.get("episode") != "ep-cast-iron":
++            raise ValueError("western heroine profile is restricted to ep-cast-iron")
+         print(assemble(a.scene,a.action,a.scale,a.camera,a.dialogue,profile))
+     except ValueError as e: print("FAIL",e); sys.exit(1)
+--- a/skill/alien-commerce/scripts/gate_check.py
++++ b/skill/alien-commerce/scripts/gate_check.py
+@@ -95,7 +95,10 @@
+         for key in ("episode", "title"):
+             if not filled(p.get(key)):
+                 errors.append(f"missing {key}")
+-    if p.get("heroine_profile", "v4") not in ("v4", "next"):
++    if p.get("heroine_profile", "v4") not in ("v4", "next") and not (
++        p.get("episode") == "ep-cast-iron"
++        and p.get("heroine_profile") == "western-mature-cast-iron"
++    ):
+         errors.append("unknown heroine profile")
+     errors.extend(qc_errors(p, idx))
+     for stage in STATES[:idx]:
