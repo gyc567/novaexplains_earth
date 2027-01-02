@@ -10,6 +10,7 @@ import wave
 
 from alien_check import check_nova
 from profiles import known_genre_ids, known_heroine_ids, known_voice_ids, resolve_voice
+from shot_plan import PROP_KEYWORDS, validate_shot_spec
 from timeline import measure
 
 STATES = "topic script voice firstframe video assembly publish review done".split()
@@ -39,6 +40,34 @@ def filled(value):
 
 def between(x, lo, hi):
     return type(x) in (float, int) and lo <= x <= hi
+
+
+def check_shot_alignment(shot_spec_path: Path, script_path: Path | None = None) -> list[str]:
+    """Validate shot-spec.json before firstframe/video generation to block drift & gacha waste."""
+    if not shot_spec_path.is_file() or not shot_spec_path.stat().st_size:
+        return [f"missing or empty shot_spec: {shot_spec_path}"]
+    try:
+        spec = json.loads(shot_spec_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        return [f"invalid shot_spec JSON: {exc}"]
+
+    errors = validate_shot_spec(spec)
+    if script_path is not None and script_path.is_file():
+        script_lower = script_path.read_text(encoding="utf-8").lower()
+        seg_corpus = " ".join(
+            " ".join(s.get("must_show", []))
+            + " "
+            + " ".join(ln.get("en", "") + " " + ln.get("zh", "") for ln in s.get("spoken_lines", []))
+            for s in spec.get("segments", [])
+        ).lower()
+        # Check key props mentioned in the script are reflected in shot-spec visual anchors
+        checked_descs: set[str] = set()
+        for kw, desc in PROP_KEYWORDS:
+            if kw in script_lower and desc not in checked_descs:
+                checked_descs.add(desc)
+                if kw not in seg_corpus and desc.lower() not in seg_corpus:
+                    errors.append(f"shot-alignment: script prop '{kw}' ({desc}) missing from shot-spec must_show/spoken_lines")
+    return errors
 
 
 def _expected_locks(p):
@@ -199,6 +228,12 @@ def validate_files(p, root, completing=None):
             if warnings and not filled(p["reviews"]["script"].get("warning_review")):
                 errors.append("record warning_review: " + " / ".join(warnings))
             errors.extend(issues)
+        if stage in ("firstframe", "video"):
+            shot_spec_rel = p.get("artifacts", {}).get("shot_spec")
+            if filled(shot_spec_rel):
+                sp = (root / shot_spec_rel).resolve()
+                script_p = (root / p["script_file"]).resolve() if filled(p.get("script_file")) else None
+                errors.extend(check_shot_alignment(sp, script_p))
         if stage == "review":
             with files["metrics"].open(encoding="utf-8-sig", newline="") as f:
                 rows = list(csv.DictReader(f))
@@ -241,12 +276,24 @@ def evaluate(p, root, advance=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("file", type=Path)
+    parser.add_argument("file", type=Path, nargs="?")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--next", action="store_true")
     mode.add_argument("--advance", action="store_true")
+    parser.add_argument("--shot-spec", type=Path, help="standalone shot-alignment gate check")
+    parser.add_argument("--script", type=Path, help="optional script-draft.md for --shot-spec prop coverage check")
     args = parser.parse_args()
     try:
+        if args.shot_spec:
+            issues = check_shot_alignment(args.shot_spec, args.script)
+            if issues:
+                for issue in issues:
+                    print("STOP", issue)
+                raise SystemExit(1)
+            print("PASS shot-alignment", args.shot_spec)
+            raise SystemExit(0)
+        if not args.file:
+            parser.error("provide project.json or --shot-spec <shot-spec.json>")
         original = args.file.read_text()
         project = json.loads(original)
         result, errors = evaluate(project, args.file.parent, args.next or args.advance)

@@ -283,3 +283,162 @@ Team Soap or Team Water Only? Comment your team!
     bad_cjk.write_text(script.read_text(encoding="utf-8").replace("#castiron", "#castiron 铸铁锅"), encoding="utf-8")
     with pytest.raises(ValueError, match="Chinese characters"):
         extract_copy(bad_cjk.read_text(encoding="utf-8"))
+
+
+# --- Anti-Gacha & Script-to-Visual Alignment (shot_plan / prompt_assemble / gate_check) ---
+
+from shot_plan import build_shot_spec, validate_shot_spec
+from prompt_assemble import (
+    build_aligned_firstframe_prompt,
+    build_aligned_video_prompt,
+    build_reference_stack,
+)
+from gate_check import check_shot_alignment
+
+
+SAMPLE_6SEG_SCRIPT = """## 文案（60 秒，6 段）
+
+Seg1 0–10s [Macro 后院草地：天降铁锅]（22 词）
+女主: "Dish soap ruins cast iron?" [L01 | 0.50–2.30s | 预计 1.80s | 5 词]
+中文：洗洁精会毁铁锅吗？
+Nova: "No, quick dish soap won't strip seasoned iron." [L02 | 3.00–6.60s | 预计 3.60s | 8 词]
+中文：不会，快速用洗洁精洗不掉油膜。
+动作卡：scale=Macro；camera=static；scene=美国家庭后院草地，双人全身同框；唯一主动作=黑色铸铁锅从天上砸落草地，Nova单手拎起铁锅。
+画面：起始第一帧看到黑色铸铁锅砸落草地，无洗洁精瓶。
+
+Seg2 10–20s [Transition 厨房推入微观锅面]（20 词）
+Nova: "Screenshot this cheat sheet." [L03 | 10.05–13.00s | 预计 2.95s | 4 词]
+中文：截图存下速查表。
+女主: "Is seasoning just leftover grease?" [L04 | 13.36–16.00s | 预计 2.64s | 5 词]
+中文：油膜只是残油吗？
+动作卡：scale=Transition；camera=push-in；scene=明亮厨房，台面上的黑色铸铁锅；唯一主动作=镜头推入锅面微观剖面。
+
+Seg3 20–30s [Micro 旧肥皂与现代洗洁精对照]（20 词）
+Nova: "Modern dish soap is gentle on seasoning." [L05 | 20.05–24.00s | 预计 3.95s | 7 词]
+中文：现代洗洁精很温和。
+动作卡：scale=Micro；camera=static；scene=微观锅面剖面；唯一主动作=展示肥皂与温和洗洁精对比。
+
+Seg4 30–40s [Return 厨房水槽：手洗]（20 词）
+Nova: "Wash with warm water and a soft sponge." [L06 | 30.05–34.00s | 预计 3.95s | 8 词]
+中文：温水和海绵手洗。
+动作卡：scale=Return；camera=static；scene=明亮厨房水槽；唯一主动作=用海绵在温水下轻洗铁锅。
+
+Seg5 40–50s [Macro 厨房台面：薄涂油]（20 词）
+Nova: "Dry with a towel and rub a thin coat of oil." [L07 | 40.05–45.00s | 预计 4.95s | 11 词]
+中文：擦干后薄涂一层油。
+动作卡：scale=Macro；camera=static；scene=明亮厨房台面；唯一主动作=用毛巾擦干并薄涂油。
+
+Seg6 50–60s [Return 回到开场庭院：站队]（20 词）
+Nova: "Team soap or water only?" [L08 | 50.05–53.50s | 预计 3.45s | 5 词]
+中文：你站洗洁精还是清水？
+动作卡：scale=Return；camera=static；scene=美国家庭后院草地；唯一主动作=双人同框结尾站队。
+"""
+
+
+def test_shot_plan_build_and_validate_with_manifest(tmp_path):
+    script = tmp_path / "script-draft.md"
+    script.write_text(SAMPLE_6SEG_SCRIPT, encoding="utf-8")
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(json.dumps({
+        "episode": "ep-test-iron",
+        "lines": [
+            {"id": "L01", "start_s": 0.5, "end_s": 2.24, "zh": "洗洁精会毁铁锅吗？"},
+            {"id": "L02", "start_s": 3.0, "end_s": 6.75, "zh": "不会，快速用洗洁精洗不掉油膜。"},
+        ],
+    }), encoding="utf-8")
+
+    spec = build_shot_spec(script, manifest_path=manifest, heroine="western-mature", voice_profile="nova-hollie-emma")
+    assert spec["episode"] == "ep-test-iron"
+    assert len(spec["segments"]) == 6
+    # Manifest timestamps merged into seg1
+    assert spec["segments"][0]["spoken_lines"][0]["end_s"] == 2.24
+    # Seg1 enforces >= 22% headroom & detects falling skillet safe choreography rewrite
+    assert spec["segments"][0]["framing_rules"]["cover_headroom_min_pct"] >= 22
+    assert len(spec["segments"][0]["safe_choreography_notes"]) >= 1
+    # Continuity anchor enabled for same-scene kitchen seg4 -> seg5
+    assert spec["segments"][4]["continuity"]["anchor_prev_last_frame"] is True
+    assert len(spec["segments"][4]["reference_stack"]) <= 4
+    # Clean validation pass
+    assert validate_shot_spec(spec) == []
+
+
+def test_shot_plan_validate_catches_gacha_and_drift_violations(tmp_path):
+    script = tmp_path / "script-draft.md"
+    script.write_text(SAMPLE_6SEG_SCRIPT, encoding="utf-8")
+    spec = build_shot_spec(script, heroine="western-mature")
+
+    # 1. >3 beats per 10s
+    bad_beats = json.loads(json.dumps(spec))
+    bad_beats["segments"][0]["beat_timeline"].extend([
+        {"beat": 3, "start_s": 6.0, "end_s": 8.0, "speaker": "Nova", "visual_action": "extra"},
+        {"beat": 4, "start_s": 8.0, "end_s": 10.0, "speaker": "Heroine", "visual_action": "chaos"},
+    ])
+    assert any(">3" in e for e in validate_shot_spec(bad_beats))
+
+    # 2. Positive AI-text rendering request (while negative "no readable text" is allowed)
+    bad_text = json.loads(json.dumps(spec))
+    bad_text["segments"][1]["firstframe_prompt"] = "Show title overlay and render text on screen"
+    assert any("text-free frame rule" in e for e in validate_shot_spec(bad_text))
+
+    ok_neg_text = json.loads(json.dumps(spec))
+    ok_neg_text["segments"][1]["firstframe_prompt"] = "Clean kitchen frame, no readable text, no UI overlays, no watermarks."
+    assert validate_shot_spec(ok_neg_text) == []
+
+    # 3. Missing must_show
+    bad_must = json.loads(json.dumps(spec))
+    bad_must["segments"][2]["must_show"] = []
+    assert any("missing must_show" in e for e in validate_shot_spec(bad_must))
+
+    # 4. Unannounced blocking swap
+    bad_swap = json.loads(json.dumps(spec))
+    bad_swap["segments"][2]["blocking"]["nova_side"] = "RIGHT"
+    bad_swap["segments"][2]["blocking"]["heroine_side"] = "LEFT"
+    assert any("swapped Nova/Heroine" in e for e in validate_shot_spec(bad_swap))
+
+    # 5. High-failure physics without safe choreography notes
+    bad_phys = json.loads(json.dumps(spec))
+    bad_phys["segments"][0]["safe_choreography_notes"] = []
+    assert any("high-failure physics" in e for e in validate_shot_spec(bad_phys))
+
+    # 6. Gacha budget exceeded & missing retry_log
+    bad_budget = json.loads(json.dumps(spec))
+    bad_budget["segments"][0]["gacha_budget"]["firstframe_attempts"] = 3
+    bad_budget["segments"][0]["gacha_budget"]["video_attempts"] = 2
+    errs = validate_shot_spec(bad_budget)
+    assert any("firstframe_attempts (3) exceeds" in e for e in errs)
+    assert any("video_attempts (2) exceeds" in e for e in errs)
+    assert any("retry_log" in e for e in errs)
+
+
+def test_prompt_assemble_aligned_and_gate_check_shot_alignment(tmp_path):
+    script = tmp_path / "script-draft.md"
+    script.write_text(SAMPLE_6SEG_SCRIPT, encoding="utf-8")
+    spec = build_shot_spec(script, heroine="western-mature", voice_profile="nova-hollie-emma")
+    spec_path = tmp_path / "shot-spec.json"
+    spec_path.write_text(json.dumps(spec, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    # Aligned first-frame & video prompt assembly
+    ff_prompt = build_aligned_firstframe_prompt(spec["segments"][0], heroine="western-mature")
+    assert "STRICT TEXT-FREE FRAME" in ff_prompt
+    assert "LEFT" in ff_prompt and "RIGHT" in ff_prompt
+    assert "1.12x" in ff_prompt
+    assert "MUST SHOW" in ff_prompt
+    assert ">= 22%" in ff_prompt
+
+    vid_prompt = build_aligned_video_prompt(spec["segments"][0], heroine="western-mature", voice_profile="nova-hollie-emma")
+    assert "CAMERA LOCK" in vid_prompt
+    assert "STRICT TEXT-FREE FRAME" in vid_prompt
+    assert "节拍时间轴" in vid_prompt
+    assert "British adult female voice" in vid_prompt
+
+    stack = build_reference_stack(heroine="western-mature", include_prev_last_frame=True)
+    assert len(stack) == 4
+
+    # Gate check passes valid shot-spec
+    assert check_shot_alignment(spec_path, script) == []
+
+    # Gate check catches budget violation
+    spec["segments"][3]["gacha_budget"]["firstframe_attempts"] = 4
+    spec_path.write_text(json.dumps(spec, ensure_ascii=False, indent=2), encoding="utf-8")
+    errs = check_shot_alignment(spec_path, script)
+    assert any("exceeds gacha budget" in e for e in errs)

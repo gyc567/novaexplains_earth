@@ -75,3 +75,12 @@ python3 "$S/scripts/rough_cut.py" "$E/timeline-new.json" "$E/voice/final.wav" "$
   - 双平台组装：`python3 scripts/post_production.py assemble --segments-dir segments --dry-voice voice/dry-voice.wav --manifest voice/manifest.json --bgm bgm.mp3 --out-dir assembly --cheat-en assets/cheat-sheet-en.png --cheat-bi assets/cheat-sheet-bilingual.png`（2-pass -16 LUFS，自动出 TikTok 纯英文 + 抖音双语母版与 ≤14MB 上传版 + 5 张质检帧）
   - 封面工厂：`python3 scripts/post_production.py covers --bg firstframes/ff6.jpg --out-dir covers --title-en "..." --title-zh "..."`（英文封面零中文，自动生成抖音 3:4 / 4:3 裁切安全框预警图）
 - **发布包打包与安全命令生成**：`python3 scripts/publish_pack.py --script script-draft.md --out-dir publish/package --episode xxx --tiktok-mp4 ... --douyin-mp4 ... --cover-en ... --cover-zh ...`（校验无文件名尾、TikTok 零中文、MP4 ≤14MB、生成 SHA256 清单与 Mac 串行同步 / `HTTP/1.1` 推库命令，不自动 git commit/push）
+
+### 3. 反抽卡与图频强对齐门禁（配音后、生图前必跑，详见 `references/anti-gacha-playbook.md`）
+- **生成镜头对齐契约（插在 `voice_studio.py` 与生图/生视频之间）**：
+  `python3 scripts/shot_plan.py --script script-draft.md --manifest voice/manifest.json --out shot-spec.json --heroine western-mature --voice-profile nova-hollie-emma`
+- **生图前硬门禁校验**：
+  `python3 scripts/gate_check.py --shot-spec shot-spec.json --script script-draft.md`（拦 >3 拍、AI 渲染文字、漏道具、参考图 >4 张、左右互换、高失败物理未改写、抽卡超预算）
+- **按契约导出对齐提示词**：
+  `python3 scripts/prompt_assemble.py --shot-spec shot-spec.json --mode both`（自动注入 `must_show`、逐句秒数节拍、1.12x 身高与 `LEFT/RIGHT` 站位、有序 3–4 张参考栈与严格无字条款）
+- **反抽卡硬预算与原位修图优先**：首帧每段 ≤ 2 次、视频每段 ≤ 1 次；80% 合格仅单处偏差时优先 `image_qc.py pad-turnaround` 或原位编辑（in-place edit），禁止盲目重抽；超预算须先记录 `retry_log` 并简化动作。
